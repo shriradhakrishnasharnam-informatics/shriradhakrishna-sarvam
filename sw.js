@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v5-portalicons';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v6-20261229';
 const CORE_ASSETS = [
   './',
   './index.html',
