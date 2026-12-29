@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -507,7 +507,7 @@ window.ShriMiniApps = (() => {
 
   function getCurrentSyncState() {
     return {
-      source: 'shri-sarvam',
+      source: 'shriradhakrishna-sarvam',
       type: 'SHRI_SYNC',
       lang: window.ShriI18n.getLang(),
       theme: document.documentElement.dataset.theme || 'light',
@@ -527,7 +527,7 @@ window.ShriMiniApps = (() => {
   }
 
   /**
-   * Broadcasts language & theme changes from Shri Sarvam to all open
+   * Broadcasts language & theme changes from Shriradhakrishna Sarvam to all open
    * same-origin mini-apps via postMessage AND localStorage storage event.
    */
   function broadcastSync() {

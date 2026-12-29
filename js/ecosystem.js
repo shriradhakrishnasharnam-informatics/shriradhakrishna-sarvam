@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -9,12 +9,12 @@
 window.ShriEcosystem = (() => {
   const APPS = [
     {
-      id: 'shri-panchangam',
+      id: 'shriradhakrishna-panchangam',
       glyph: 'प',
       color: '#C2410C',
       category: 'culture',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-panchangam/',
-      name: { en: 'Shri Panchangam', hi: 'श्री पञ्चाङ्गम्', sa: 'श्री पञ्चाङ्गम्' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-panchangam/',
+      name: { en: 'Shriradhakrishna Panchangam', hi: 'श्रीराधाकृष्ण पञ्चाङ्गम्', sa: 'श्रीराधाकृष्ण पञ्चाङ्गम्' },
       desc: {
         en: 'Hindu Panchang, Muhurta, Vrat Radar & Sanskrit Sankalpa generation — offline-first.',
         hi: 'हिन्दू पञ्चाङ्ग, मुहूर्त, व्रत रडार एवं 1-टैप संस्कृत संकल्प निर्माण।',
@@ -22,12 +22,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-pratispardha',
+      id: 'shriradhakrishna-pratispardha',
       glyph: 'प्र',
       color: '#1E3A5F',
       category: 'education',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-pratispardha/',
-      name: { en: 'Shri Pratispardha', hi: 'श्री प्रतिस्पर्धा', sa: 'श्री प्रतिस्पर्धा' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-pratispardha/',
+      name: { en: 'Shriradhakrishna Pratispardha', hi: 'श्रीराधाकृष्ण प्रतिस्पर्धा', sa: 'श्रीराधाकृष्ण प्रतिस्पर्धा' },
       desc: {
         en: 'All-India competitive exams preparation & Shri Form-Setu workspace.',
         hi: 'अखिल भारतीय प्रतियोगी परीक्षाएँ एवं श्री फ़ॉर्म-सेतु कार्यक्षेत्र।',
@@ -35,12 +35,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-karyalaya',
+      id: 'shriradhakrishna-karyalaya',
       glyph: 'का',
       color: '#0F6D66',
       category: 'productivity',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/',
-      name: { en: 'Shri Karyalaya', hi: 'श्री कार्यालय', sa: 'श्री कार्यालयः' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/',
+      name: { en: 'Shriradhakrishna Karyalaya', hi: 'श्रीराधाकृष्ण कार्यालय', sa: 'श्रीराधाकृष्ण कार्यालयः' },
       desc: {
         en: 'Offline Office Suite, Universal Reader, Media tools & Lipi-Setu script utilities.',
         hi: 'ऑफ़लाइन कार्यालय सुइट, सार्वभौमिक रीडर, मीडिया एवं लिपि-सेतु उपकरण।',
@@ -48,12 +48,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-vittam',
+      id: 'shriradhakrishna-vittam',
       glyph: 'वि',
       color: '#8C5A08',
       category: 'finance',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-vittam/',
-      name: { en: 'Shri Vittam', hi: 'श्री वित्तम्', sa: 'श्री वित्तम्' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-vittam/',
+      name: { en: 'Shriradhakrishna Vittam', hi: 'श्रीराधाकृष्ण वित्तम्', sa: 'श्रीराधाकृष्ण वित्तम्' },
       desc: {
         en: 'Personal finance ledger, portfolios & printable A4 Family Legacy Dossier.',
         hi: 'व्यक्तिगत वित्त खाता, पोर्टफोलियो एवं A4 पारिवारिक विरासत दस्तावेज़।',
@@ -61,12 +61,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-aarogyam',
+      id: 'shriradhakrishna-aarogyam',
       glyph: 'आ',
       color: '#126E4D',
       category: 'health',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-aarogyam/',
-      name: { en: 'Shri Aarogyam', hi: 'श्री आरोग्यम्', sa: 'श्री आरोग्यम्' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-aarogyam/',
+      name: { en: 'Shriradhakrishna Aarogyam', hi: 'श्रीराधाकृष्ण आरोग्यम्', sa: 'श्रीराधाकृष्ण आरोग्यम्' },
       desc: {
         en: 'Family vitals, medication schedules, diet planning & private clinical vault.',
         hi: 'पारिवारिक स्वास्थ्य संकेतक, औषधि समय-सारणी, आहार एवं नैदानिक तिजोरी।',
@@ -74,12 +74,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-anveshaka',
+      id: 'shriradhakrishna-anveshaka',
       glyph: 'अ',
       color: '#7A1F3D',
       category: 'browser',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-anveshaka/',
-      name: { en: 'Shri Anveshaka', hi: 'श्री अन्वेषक', sa: 'श्री अन्वेषकः' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-anveshaka/',
+      name: { en: 'Shriradhakrishna Anveshaka', hi: 'श्रीराधाकृष्ण अन्वेषक', sa: 'श्रीराधाकृष्ण-अन्वेषकः' },
       desc: {
         en: 'Privacy-hardened Android browser & Web DevTools companion.',
         hi: 'गोपनीयता-सशक्त एंड्रॉइड ब्राउज़र एवं वेब डेवलपर उपकरण सहचर।',
@@ -87,12 +87,12 @@ window.ShriEcosystem = (() => {
       }
     },
     {
-      id: 'shri-sanganaka',
+      id: 'shriradhakrishna-sanganaka',
       glyph: 'स',
       color: '#3E2E23',
       category: 'computing',
-      url: 'https://shriradhakrishnasharnam-informatics.github.io/shri-sanganaka/',
-      name: { en: 'Shri Sanganaka', hi: 'श्री संगणक', sa: 'श्री सङ्गणकः' },
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sanganaka/',
+      name: { en: 'Shriradhakrishna Sanganaka', hi: 'श्री संगणक', sa: 'श्रीराधाकृष्ण सङ्गणकः' },
       desc: {
         en: 'Offline persistent browser PC (WASM) & user-owned Cloud PC bridge.',
         hi: 'ऑफ़लाइन स्थायी ब्राउज़र संगणक (WASM) एवं स्व-स्वामित्व क्लाउड PC सेतु।',
@@ -107,8 +107,8 @@ window.ShriEcosystem = (() => {
       url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/',
       repoUrl: 'https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana',
       name: {
-        en: 'Shri Radha Krishna Naam Jaap Sadhana',
-        hi: 'श्री राधा कृष्ण नाम जप साधना',
+        en: 'Shriradhakrishna Naam Jaap Sadhana',
+        hi: 'श्रीराधाकृष्ण नाम जप साधना',
         sa: 'श्रीराधाकृष्णनामजपसाधना'
       },
       desc: {

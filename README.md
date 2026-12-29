@@ -1,12 +1,8 @@
-<p align="center">
-  <img src="assets/icons/shriradhakrishnasharnam-informatics-logo.svg" width="180" alt="Shriradhakrishnasharnam Informatics" />
-</p>
-
-# Shri Sarvam | श्री सर्वम्
+# Shriradhakrishna Sarvam | श्रीराधाकृष्ण सर्वम्
 
 **Unified Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA for the Shri Software Suite**
 
-[![Live Application](https://img.shields.io/badge/Live_App-GitHub_Pages-B45309?style=for-the-badge)](https://shriradhakrishnasharnam-informatics.github.io/shri-sarvam/)
+[![Live Application](https://img.shields.io/badge/Live_App-GitHub_Pages-B45309?style=for-the-badge)](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sarvam/)
 [![License: GNU AGPLv3](https://img.shields.io/badge/License-GNU_AGPLv3-D84315?style=for-the-badge)](./LICENSE)
 [![Architecture](https://img.shields.io/badge/Architecture-Offline--First_PWA-0F766E?style=for-the-badge)](#architecture-and-privacy)
 [![Languages](https://img.shields.io/badge/Localization-हिन्दी_%7C_English_%7C_संस्कृतम्-8C2D19?style=for-the-badge)](#trilingual-localization)
@@ -15,28 +11,28 @@
 
 ## Executive Overview
 
-**Shri Sarvam** is the central gateway, open-source ecosystem launcher, and offline-first Progressive Web App (PWA) uniting all standalone applications of **Shriradhakrishnasharnam Informatics** alongside decentralized **Long-Form Video Sharing**, **Short-Form Vertical Video Feed**, **Microblogging & Public Discourse**, and **Open Community Feeds**.
+**Shriradhakrishna Sarvam** is the central gateway, open-source ecosystem launcher, and offline-first Progressive Web App (PWA) uniting all standalone applications of **Shriradhakrishnasharnam Informatics** alongside decentralized **Long-Form Video Sharing**, **Short-Form Vertical Video Feed**, **Microblogging & Public Discourse**, and **Open Community Feeds**.
 
-Built with zero ads, zero trackers, zero algorithmic manipulation, and zero mandatory login walls, Shri Sarvam delivers seamless performance across Smartphone, Tablet, Chromebook, Googlebook, Laptop, Desktop & Cloud—in **Light**, **Dark**, and high-contrast **Grayscale** modes.
+Built with zero ads, zero trackers, zero algorithmic manipulation, and zero mandatory login walls, Shriradhakrishna Sarvam delivers seamless performance across Smartphone, Tablet, Chromebook, Googlebook, Laptop, Desktop & Cloud—in **Light**, **Dark**, and high-contrast **Grayscale** modes.
 
-**Live Application:** [https://shriradhakrishnasharnam-informatics.github.io/shri-sarvam/](https://shriradhakrishnasharnam-informatics.github.io/shri-sarvam/)
+**Live Application:** [https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sarvam/](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sarvam/)
 
 ---
 
 ## Integrated Ecosystem Modules
 
-Shri Sarvam connects all **8** independent, open-source **Shri** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, native same-tab Keep-Alive launching, and instant global search:
+Shriradhakrishna Sarvam connects all **8** independent, open-source **Shri** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, native same-tab Keep-Alive launching, and instant global search:
 
 | Module | Repository | Live App | Primary Scope |
 | :--- | :--- | :--- | :--- |
-| **Shri Panchangam** | [`shri-panchangam`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-panchangam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-panchangam/) | Hindu Panchang, Muhurta guidance, Vrat radar, and 1-tap Sanskrit Sankalpa generation |
-| **Shri Radha Krishna Naam Jaap Sadhana** | [`shriradhakrishna-naam-jaap-sadhana`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/) | Offline Naam Jaap counter, Mala tracker, sankalpa goals, and serene daily bhakti sadhana |
-| **Shri Pratispardha** | [`shri-pratispardha`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-pratispardha) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-pratispardha/) | All-India competitive examinations and Shri Form-Setu |
-| **Shri Karyalaya** | [`shri-karyalaya`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-karyalaya) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-karyalaya/) | Offline office suite, universal reader, media utilities, and Lipi-Setu |
-| **Shri Vittam** | [`shri-vittam`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-vittam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-vittam/) | Personal finance ledger, portfolios, and A4 family legacy dossier |
-| **Shri Aarogyam** | [`shri-aarogyam`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-aarogyam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-aarogyam/) | Family vitals, medication schedules, diet, and clinical record vault |
-| **Shri Anveshaka** | [`shri-anveshaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-anveshaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-anveshaka/) | Privacy-hardened Android browser and web developer tools companion |
-| **Shri Sanganaka** | [`shri-sanganaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shri-sanganaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shri-sanganaka/) | Offline persistent browser PC (WASM) and user-owned cloud PC bridge |
+| **Shriradhakrishna Panchangam** | [`shriradhakrishna-panchangam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-panchangam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-panchangam/) | Hindu Panchang, Muhurta guidance, Vrat radar, and 1-tap Sanskrit Sankalpa generation |
+| **Shriradhakrishna Naam Jaap Sadhana** | [`shriradhakrishna-naam-jaap-sadhana`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/) | Offline Naam Jaap counter, Mala tracker, sankalpa goals, and serene daily bhakti sadhana |
+| **Shriradhakrishna Pratispardha** | [`shriradhakrishna-pratispardha`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-pratispardha) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-pratispardha/) | All-India competitive examinations and Shri Form-Setu |
+| **Shriradhakrishna Karyalaya** | [`shriradhakrishna-karyalaya`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/) | Offline office suite, universal reader, media utilities, and Lipi-Setu |
+| **Shriradhakrishna Vittam** | [`shriradhakrishna-vittam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-vittam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-vittam/) | Personal finance ledger, portfolios, and A4 family legacy dossier |
+| **Shriradhakrishna Aarogyam** | [`shriradhakrishna-aarogyam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-aarogyam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-aarogyam/) | Family vitals, medication schedules, diet, and clinical record vault |
+| **Shriradhakrishna Anveshaka** | [`shriradhakrishna-anveshaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-anveshaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-anveshaka/) | Privacy-hardened Android browser and web developer tools companion |
+| **Shriradhakrishna Sanganaka** | [`shriradhakrishna-sanganaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sanganaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sanganaka/) | Offline persistent browser PC (WASM) and user-owned cloud PC bridge |
 
 ---
 
@@ -57,9 +53,9 @@ Shri Sarvam connects all **8** independent, open-source **Shri** applications un
 
 Every navigation tab, module card, video control, short-clip overlay, microblog composer button, toast, date, weekday, setting, and empty state switches instantaneously via the 1-tap top-bar selector:
 
-* **हिन्दी (Hindi)** — श्री सर्वम्
-* **English** — Shri Sarvam
-* **संस्कृतम् (Classical Sanskrit)** — श्री सर्वम्
+* **हिन्दी (Hindi)** — श्रीराधाकृष्ण सर्वम्
+* **English** — Shriradhakrishna Sarvam
+* **संस्कृतम् (Classical Sanskrit)** — श्रीराधाकृष्ण सर्वम्
 
 ---
 
@@ -83,11 +79,11 @@ Every navigation tab, module card, video control, short-clip overlay, microblog 
 
 ## Local Development and Deployment
 
-Shri Sarvam is built as a static, zero-build-step Progressive Web App and can be served locally with any standard HTTP server:
+Shriradhakrishna Sarvam is built as a static, zero-build-step Progressive Web App and can be served locally with any standard HTTP server:
 
 ```bash
-git clone https://github.com/Shriradhakrishnasharnam-Informatics/shri-sarvam.git
-cd shri-sarvam
+git clone https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sarvam.git
+cd shriradhakrishna-sarvam
 python3 -m http.server 8000
 ```
 
@@ -108,4 +104,13 @@ Then open `http://localhost:8000` in your browser. Deploy directly from the repo
 * **English:** A Shriradhakrishnasharnam Informatics Initiative
 * **हिन्दी:** श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम
 * **संस्कृतम्:** श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः
-* **Source Code (GNU AGPLv3):** [https://github.com/Shriradhakrishnasharnam-Informatics/shri-sarvam](https://github.com/Shriradhakrishnasharnam-Informatics/shri-sarvam)
+* **Source Code (GNU AGPLv3):** [https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sarvam](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sarvam)
+
+---
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/shriradhakrishnasharnam-informatics/.github/main/assets/shriradhakrishnasharnam-informatics-logo.svg" width="72" alt="Shriradhakrishnasharnam Informatics" />
+  <p><strong>An Initiative of Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem</strong><br/>
+  <span>श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम • श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः</span><br/>
+  <strong>Jai Shriradhakrishna • जय श्रीराधाकृष्णः</strong></p>
+</div>

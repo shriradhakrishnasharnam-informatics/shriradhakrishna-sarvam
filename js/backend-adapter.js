@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -198,9 +198,9 @@ class StorageAndFeedAdapter {
     };
 
     return {
-      schema: 'shri-sarvam-feed/v1',
+      schema: 'shriradhakrishna-sarvam-feed/v1',
       generatedAt: new Date().toISOString(),
-      generator: 'Shri Sarvam (GNU AGPLv3)',
+      generator: 'Shriradhakrishna Sarvam (GNU AGPLv3)',
       channel: {
         name: prefs.profile.name,
         handle: prefs.profile.handle,
@@ -223,9 +223,9 @@ class StorageAndFeedAdapter {
       data[store] = await this.db.getAll(store);
     }
     return {
-      schema: 'shri-sarvam-archive/v1',
+      schema: 'shriradhakrishna-sarvam-archive/v1',
       exportedAt: new Date().toISOString(),
-      app: 'Shri Sarvam',
+      app: 'Shriradhakrishna Sarvam',
       lang: window.ShriI18n.getLang(),
       prefs: this.db.getPrefs(),
       stores: data
@@ -233,8 +233,8 @@ class StorageAndFeedAdapter {
   }
 
   async importFullArchive(archive) {
-    if (!archive || archive.schema !== 'shri-sarvam-archive/v1' || !archive.stores) {
-      throw new Error('Invalid Shri Sarvam archive');
+    if (!archive || archive.schema !== 'shriradhakrishna-sarvam-archive/v1' || !archive.stores) {
+      throw new Error('Invalid Shriradhakrishna Sarvam archive');
     }
     for (const store of this.db.STORES) {
       if (store === 'mediaBlobs') continue;

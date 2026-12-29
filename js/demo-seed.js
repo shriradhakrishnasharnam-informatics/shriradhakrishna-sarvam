@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -95,7 +95,7 @@ window.ShriDemo = (() => {
       {
         id: 'demo_vid_1',
         title: {
-          en: 'Inside the Shri Ecosystem: Offline-First Software for Everyone',
+          en: 'Inside the Shriradhakrishna Software Ecosystem: Offline-First Software for Everyone',
           hi: 'श्री इकोसिस्टम की संरचना: सबके लिए ऑफ़लाइन-प्रथम सॉफ़्टवेयर',
           sa: 'श्री-परिस्थितितन्त्रस्य संरचना: सर्वेभ्यः ऑफ़लाइन-प्रथमं तन्त्रांशम्'
         },
@@ -114,7 +114,7 @@ window.ShriDemo = (() => {
         palette: ['#B33912', '#4F1028'],
         symbol: 'श्री',
         poster: makePosterSvg({
-          title: 'Shri Ecosystem',
+          title: 'Shriradhakrishna Software Ecosystem',
           subtitle: '8 Offline-First Open-Source Apps',
           accentA: '#D84315',
           accentB: '#5D1032',
@@ -335,9 +335,9 @@ window.ShriDemo = (() => {
         channelHandle: '@shri_informatics',
         channelName: 'Shriradhakrishnasharnam Informatics',
         text: {
-          en: 'Welcome to Shri Sarvam! Every feature—our 8-app launcher, Video Channels, Vertical Short Clips, and this chronological Microblog—runs offline with zero trackers and zero ads. Try exporting your channel as a portable shri-feed.json in Creator Studio! #ShriSarvam #OfflineFirst #OpenSource',
-          hi: 'श्री सर्वम् में आपका स्वागत है! सभी 8 श्री ऐप्स, वीडियो मंच, लघु वीडियो और यह कालक्रमानुसार विचार मंच बिना किसी ट्रैकर या विज्ञापन के ऑफ़लाइन चलते हैं। क्रिएटर स्टूडियो से अपना चैनल shri-feed.json में निर्यात करके देखें! #ShriSarvam #OfflineFirst #OpenSource',
-          sa: 'श्री सर्वम् इत्यत्र स्वागतम्! अष्ट श्री-अनुप्रयोगाः, दीर्घ-चलचित्रम्, लघु-चलचित्रम्, अयं विचार-मञ्चश्च विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
+          en: 'Welcome to Shriradhakrishna Sarvam! Every feature—our 8-app launcher, Video Channels, Vertical Short Clips, and this chronological Microblog—runs offline with zero trackers and zero ads. Try exporting your channel as a portable shri-feed.json in Creator Studio! #ShriSarvam #OfflineFirst #OpenSource',
+          hi: 'श्रीराधाकृष्ण सर्वम् में आपका स्वागत है! सभी 8 श्री ऐप्स, वीडियो मंच, लघु वीडियो और यह कालक्रमानुसार विचार मंच बिना किसी ट्रैकर या विज्ञापन के ऑफ़लाइन चलते हैं। क्रिएटर स्टूडियो से अपना चैनल shri-feed.json में निर्यात करके देखें! #ShriSarvam #OfflineFirst #OpenSource',
+          sa: 'श्रीराधाकृष्ण सर्वम् इत्यत्र स्वागतम्! अष्ट श्री-अनुप्रयोगाः, दीर्घ-चलचित्रम्, लघु-चलचित्रम्, अयं विचार-मञ्चश्च विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
         },
         likes: 128,
         reposts: 34,
@@ -521,7 +521,7 @@ window.ShriDemo = (() => {
    */
   function createCanvasPlayer(canvas, opts = {}) {
     const ctx = canvas.getContext('2d');
-    const title = opts.title || 'Shri Sarvam';
+    const title = opts.title || 'Shriradhakrishna Sarvam';
     const symbol = opts.symbol || 'श्री';
     const palette = opts.palette || ['#D84315', '#5D1032'];
     const duration = Math.max(10, Number(opts.durationSec) || 120);

@@ -1,12 +1,12 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shri-sarvam-v3-jaap';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v3-jaap';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -97,7 +97,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only intercept requests within Shri Sarvam's own scope subpath
+  // Only intercept requests within Shriradhakrishna Sarvam's own scope subpath
   const scopePath = new URL(self.registration.scope).pathname;
   if (!url.pathname.startsWith(scopePath)) return;
 

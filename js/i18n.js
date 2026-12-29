@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -12,7 +12,7 @@ window.ShriI18n = (() => {
 
   const DICT = {
     en: {
-      appName: 'Shri Sarvam',
+      appName: 'Shriradhakrishna Sarvam',
       appTagline: 'Super-App Shell & Open Media Hub',
       searchPlaceholder: 'Search 8 Shri apps, videos, short clips, posts, #tags, channels...',
       searchNoResults: 'No matching apps, media, or posts found.',
@@ -30,8 +30,8 @@ window.ShriI18n = (() => {
       sourceCodeLabel: 'Source Code (GNU AGPLv3)',
       legalNoticeLabel: 'Legal & Trademarks',
       portalLabel: 'Official Portal',
-      installTitle: 'Install Shri Sarvam PWA',
-      installSubtitle: 'Add to home screen for instant offline access across the Shri ecosystem.',
+      installTitle: 'Install Shriradhakrishna Sarvam PWA',
+      installSubtitle: 'Add to home screen for instant offline access across the Shriradhakrishna Software Ecosystem.',
       installBtn: 'Install App',
       dismiss: 'Dismiss',
       navSectionMain: 'Workspace',
@@ -50,7 +50,7 @@ window.ShriI18n = (() => {
       navVaultShort: 'Vault',
 
       // Ecosystem Home
-      homeTitle: 'Shri Ecosystem Command Center',
+      homeTitle: 'Shriradhakrishna Software Ecosystem Command Center',
       homeSubtitle: 'Unified gateway to all 8 open-source Shri applications and decentralized media channels.',
       statPinned: 'Pinned Modules',
       statVideos: 'Videos & Clips',
@@ -77,7 +77,7 @@ window.ShriI18n = (() => {
       pingOffline: 'Offline / Cached',
       pingRefresh: 'Check Status',
       pinnedHeading: 'Pinned Quick Launch',
-      allModulesHeading: 'All 8 Shri Ecosystem Modules',
+      allModulesHeading: 'All 8 Shriradhakrishna Software Ecosystem Modules',
       recentHeading: 'Recent Local Activity',
       recentEmpty: 'Watch a video, view a short clip, or publish a post to see recent activity here.',
       openStudioQuick: 'Open Creator Studio',
@@ -264,7 +264,7 @@ window.ShriI18n = (() => {
       fontMd: 'Standard',
       fontLg: 'Large',
       fontXl: 'Extra Large',
-      backupExportTitle: 'Export Full Shri Sarvam Archive',
+      backupExportTitle: 'Export Full Shriradhakrishna Sarvam Archive',
       backupExportDesc: 'Saves preferences, pinned apps, profile, playlists, watch history, bookmarks, videos, clips, posts, and subscribed feeds into one JSON archive.',
       backupPassphrase: 'Optional AES-256-GCM Encryption Passphrase',
       backupPassphraseHint: 'Leave blank for plain JSON archive, or enter a passphrase to encrypt with Web Crypto API.',
@@ -292,7 +292,7 @@ window.ShriI18n = (() => {
       clearCacheBtn: 'Clear Offline Cache',
       cacheCleared: 'Offline Service Worker cache cleared.',
       resetAllBtn: 'Reset Entire Local Vault',
-      resetConfirm: 'This will permanently delete all local Shri Sarvam data on this device. Continue?',
+      resetConfirm: 'This will permanently delete all local Shriradhakrishna Sarvam data on this device. Continue?',
       resetDone: 'Local vault reset.',
       privacyTitle: 'Privacy Guarantees',
       privacyPoints: [
@@ -322,7 +322,7 @@ window.ShriI18n = (() => {
       exitFocusMode: 'Exit Focus',
       moreOptions: 'More options',
       openStandalone: 'Open Standalone',
-      loadingApp: 'Opening module inside Shri Sarvam…',
+      loadingApp: 'Opening module inside Shriradhakrishna Sarvam…',
       loadingAppSub: 'Keep-Alive workspace caches up to 4 open apps for instant switching.',
       appOfflineTitle: 'Module Unavailable or Offline',
       appOfflineDesc: 'This Shri module could not be loaded inside the workspace right now. Check your connection or confirm the module is deployed on GitHub Pages.',
@@ -335,7 +335,7 @@ window.ShriI18n = (() => {
     },
 
     hi: {
-      appName: 'श्री सर्वम्',
+      appName: 'श्रीराधाकृष्ण सर्वम्',
       appTagline: 'सुपर-ऐप शेल एवं मुक्त मीडिया केंद्र',
       searchPlaceholder: 'सभी 8 श्री ऐप, वीडियो, लघु क्लिप, विचार, #टैग, चैनल खोजें...',
       searchNoResults: 'कोई मिलता-जुलता ऐप, वीडियो या पोस्ट नहीं मिला।',
@@ -353,7 +353,7 @@ window.ShriI18n = (() => {
       sourceCodeLabel: 'स्रोत कोड (GNU AGPLv3)',
       legalNoticeLabel: 'विधिक एवं ट्रेडमार्क सूचना',
       portalLabel: 'आधिकारिक पोर्टल',
-      installTitle: 'श्री सर्वम् PWA इंस्टॉल करें',
+      installTitle: 'श्रीराधाकृष्ण सर्वम् PWA इंस्टॉल करें',
       installSubtitle: 'संपूर्ण श्री इकोसिस्टम की त्वरित ऑफ़लाइन पहुँच के लिए होम स्क्रीन पर जोड़ें।',
       installBtn: 'ऐप इंस्टॉल करें',
       dismiss: 'बंद करें',
@@ -587,7 +587,7 @@ window.ShriI18n = (() => {
       fontMd: 'मानक',
       fontLg: 'बड़ा',
       fontXl: 'अति बड़ा',
-      backupExportTitle: 'संपूर्ण श्री सर्वम् संग्रह निर्यात करें',
+      backupExportTitle: 'संपूर्ण श्रीराधाकृष्ण सर्वम् संग्रह निर्यात करें',
       backupExportDesc: 'प्राथमिकताएँ, पिन किए ऐप, प्रोफ़ाइल, प्लेलिस्ट, इतिहास, बुकमार्क, वीडियो, क्लिप, विचार व फ़ीड को एक JSON फ़ाइल में सहेजें।',
       backupPassphrase: 'वैकल्पिक AES-256-GCM एन्क्रिप्शन पासफ़्रेज़',
       backupPassphraseHint: 'सामान्य JSON के लिए खाली छोड़ें, या Web Crypto API एन्क्रिप्शन के लिए पासफ़्रेज़ दर्ज करें।',
@@ -615,7 +615,7 @@ window.ShriI18n = (() => {
       clearCacheBtn: 'ऑफ़लाइन कैश साफ़ करें',
       cacheCleared: 'सर्विस वर्कर ऑफ़लाइन कैश साफ़ हो गया।',
       resetAllBtn: 'संपूर्ण स्थानीय तिजोरी रीसेट करें',
-      resetConfirm: 'इससे इस डिवाइस का सारा स्थानीय श्री सर्वम् डेटा स्थायी रूप से हट जाएगा। क्या आप जारी रखना चाहते हैं?',
+      resetConfirm: 'इससे इस डिवाइस का सारा स्थानीय श्रीराधाकृष्ण सर्वम् डेटा स्थायी रूप से हट जाएगा। क्या आप जारी रखना चाहते हैं?',
       resetDone: 'स्थानीय तिजोरी रीसेट हुई।',
       privacyTitle: 'गोपनीयता आश्वासन',
       privacyPoints: [
@@ -645,7 +645,7 @@ window.ShriI18n = (() => {
       exitFocusMode: 'सामान्य दृश्य',
       moreOptions: 'अन्य विकल्प',
       openStandalone: 'अलग टैब में खोलें',
-      loadingApp: 'श्री सर्वम् के भीतर मॉड्यूल खुल रहा है…',
+      loadingApp: 'श्रीराधाकृष्ण सर्वम् के भीतर मॉड्यूल खुल रहा है…',
       loadingAppSub: 'तुरंत बदलने के लिए अधिकतम 4 खुले ऐप कैश में सक्रिय रहते हैं।',
       appOfflineTitle: 'मॉड्यूल अनुपलब्ध या ऑफ़लाइन',
       appOfflineDesc: 'यह श्री मॉड्यूल अभी कार्यक्षेत्र में लोड नहीं हो सका। इंटरनेट कनेक्शन जाँचें या सुनिश्चित करें कि यह GitHub Pages पर तैनात है।',
@@ -658,7 +658,7 @@ window.ShriI18n = (() => {
     },
 
     sa: {
-      appName: 'श्री सर्वम्',
+      appName: 'श्रीराधाकृष्ण सर्वम्',
       appTagline: 'महा-अनुप्रयोग-आवरणः तथा मुक्त-माध्यम-केन्द्रम्',
       searchPlaceholder: 'अष्ट श्री-अनुप्रयोगान्, चलचित्राणि, लघुपटान्, विचारान्, #टैग् अन्विष्यतु...',
       searchNoResults: 'न किञ्चित् सदृशं अनुप्रयोगः, चलचित्रं, विचारः वा प्राप्तः।',
@@ -676,7 +676,7 @@ window.ShriI18n = (() => {
       sourceCodeLabel: 'मूलकूटः (GNU AGPLv3)',
       legalNoticeLabel: 'विधिक-चिह्न-सूचना',
       portalLabel: 'आधिकारिक-द्वारम्',
-      installTitle: 'श्री सर्वम् PWA स्थापयतु',
+      installTitle: 'श्रीराधाकृष्ण सर्वम् PWA स्थापयतु',
       installSubtitle: 'सकल-श्री-परिस्थितितन्त्रस्य त्वरित-प्रवेशाय मुख्यपृष्ठे योजयतु।',
       installBtn: 'अनुप्रयोगं स्थापयतु',
       dismiss: 'त्यजतु',
@@ -910,7 +910,7 @@ window.ShriI18n = (() => {
       fontMd: 'मानकम्',
       fontLg: 'बृहत्',
       fontXl: 'अतिबृहत्',
-      backupExportTitle: 'संपूर्णं श्री-सर्वम्-सङ्ग्रहं निर्यातयतु',
+      backupExportTitle: 'संपूर्णं श्रीराधाकृष्ण सर्वम्-सङ्ग्रहं निर्यातयतु',
       backupExportDesc: 'प्राथमिकताः, कीलिताः अनुप्रयोगाः, परिचयः, क्रमसूचयः, इतिहासः, चलचित्राणि, लघुपटाः, विचाराः धाराश्च एकस्यां JSON सञ्चिकायां रक्ष्यन्ते।',
       backupPassphrase: 'ऐच्छिकः AES-256-GCM गूढ-मन्त्रः',
       backupPassphraseHint: 'सामान्य JSON कृते रिक्तं त्यजतु, अथवा Web Crypto API गूढलेखनाय मन्त्रं प्रविशतु।',
@@ -938,7 +938,7 @@ window.ShriI18n = (() => {
       clearCacheBtn: 'अन्तर्जालरहित-कोशं शोधयतु',
       cacheCleared: 'सर्विस-वर्कर-कोशः शोधितः।',
       resetAllBtn: 'संपूर्णं स्थानीय-कोशं पुनःस्थापयतु',
-      resetConfirm: 'अनेन अस्मिन् यन्त्रे सर्वः स्थानीयः श्री-सर्वम्-दत्तांशः नश्यति। किं अनुवर्तते?',
+      resetConfirm: 'अनेन अस्मिन् यन्त्रे सर्वः स्थानीयः श्रीराधाकृष्ण सर्वम्-दत्तांशः नश्यति। किं अनुवर्तते?',
       resetDone: 'स्थानीय-कोशः पुनःस्थापितः।',
       privacyTitle: 'गोपनीयता-प्रतिज्ञा',
       privacyPoints: [
@@ -968,7 +968,7 @@ window.ShriI18n = (() => {
       exitFocusMode: 'सामान्य-दृश्यम्',
       moreOptions: 'अन्ये विकल्पाः',
       openStandalone: 'पृथक्-पटले उद्घाटयतु',
-      loadingApp: 'श्री सर्वम् अन्तः अनुप्रयोगः उद्घाट्यते…',
+      loadingApp: 'श्रीराधाकृष्ण सर्वम् अन्तः अनुप्रयोगः उद्घाट्यते…',
       loadingAppSub: 'त्वरित-परिवर्तनाय चत्वारः अनुप्रयोगाः स्मृतौ तिष्ठन्ति।',
       appOfflineTitle: 'अनुप्रयोगः अनुपलब्धः वा ऑफ़लाइन',
       appOfflineDesc: 'अयं श्री-अनुप्रयोगः अस्मिन् समये कार्यक्षेत्रे न आनीतः। संयोगं परीक्षतु वा GitHub Pages स्थापनं निश्चिनोतु।',
@@ -1011,8 +1011,8 @@ window.ShriI18n = (() => {
     try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
     document.documentElement.lang = lang;
     document.title = lang === 'en'
-      ? 'Shri Sarvam — श्री सर्वम् | Super-App Shell & Open Media Hub'
-      : 'श्री सर्वम् — Shri Sarvam';
+      ? 'Shriradhakrishna Sarvam — श्रीराधाकृष्ण सर्वम् | Super-App Shell & Open Media Hub'
+      : 'श्रीराधाकृष्ण सर्वम् — Shriradhakrishna Sarvam';
   }
 
   function t(key) {

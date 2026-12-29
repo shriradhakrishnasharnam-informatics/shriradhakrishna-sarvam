@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -112,7 +112,7 @@ window.ShriApp = (() => {
    * Renders a crisp 1-tap shareable PNG card on HTML5 Canvas
    * Used by both Microblog Posts and Short Vertical Clips.
    */
-  function generateShareCardPng({ author, handle, body, subtitle = '', filename = 'shri-sarvam-card.png' }) {
+  function generateShareCardPng({ author, handle, body, subtitle = '', filename = 'shriradhakrishna-sarvam-card.png' }) {
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
     canvas.height = 1080;
@@ -153,7 +153,7 @@ window.ShriApp = (() => {
     ctx.textBaseline = 'top';
     ctx.font = '700 34px "Noto Serif Devanagari", Georgia, serif';
     ctx.fillStyle = '#1B1815';
-    ctx.fillText(String(author || 'Shri Sarvam').slice(0, 34), 196, 118);
+    ctx.fillText(String(author || 'Shriradhakrishna Sarvam').slice(0, 34), 196, 118);
 
     ctx.font = '600 24px "Noto Sans Devanagari", sans-serif';
     ctx.fillStyle = '#70665B';
@@ -194,7 +194,7 @@ window.ShriApp = (() => {
 
     ctx.font = '700 24px "Noto Serif Devanagari", Georgia, serif';
     ctx.fillStyle = '#C23B0E';
-    ctx.fillText('Shri Sarvam • Shriradhakrishnasharnam Informatics', 96, 922);
+    ctx.fillText('Shriradhakrishna Sarvam • Shriradhakrishnasharnam Informatics', 96, 922);
 
     ctx.font = '500 19px "Noto Sans Devanagari", sans-serif';
     ctx.fillStyle = '#70665B';

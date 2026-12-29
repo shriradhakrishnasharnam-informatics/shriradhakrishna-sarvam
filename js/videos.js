@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -60,7 +60,7 @@ window.ShriVideos = (() => {
     const pct = hist && v.durationSec ? Math.min(100, Math.round(((hist.positionSec || 0) / v.durationSec) * 100)) : 0;
     const posterSrc = v.poster || window.ShriDemo.makePosterSvg({
       title: pick(v.title).slice(0, 26),
-      subtitle: v.channelName || 'Shri Sarvam',
+      subtitle: v.channelName || 'Shriradhakrishna Sarvam',
       accentA: (v.palette && v.palette[0]) || '#D84315',
       accentB: (v.palette && v.palette[1]) || '#3D1D14',
       symbol: v.symbol || '▶'

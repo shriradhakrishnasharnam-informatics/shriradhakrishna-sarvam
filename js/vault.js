@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -40,7 +40,7 @@ window.ShriVault = (() => {
     const plain = new TextEncoder().encode(JSON.stringify(obj));
     const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
     return {
-      schema: 'shri-sarvam-encrypted-archive/v1',
+      schema: 'shriradhakrishna-sarvam-encrypted-archive/v1',
       algorithm: 'AES-256-GCM',
       kdf: 'PBKDF2-SHA256-120000',
       salt: toB64(salt),
@@ -202,9 +202,9 @@ window.ShriVault = (() => {
       const stamp = new Date().toISOString().slice(0, 10);
       if (pass && pass.trim().length > 0) {
         const encrypted = await encryptJson(archive, pass.trim());
-        window.ShriApp.downloadFile(`shri-sarvam-vault-${stamp}.enc.json`, JSON.stringify(encrypted, null, 2));
+        window.ShriApp.downloadFile(`shriradhakrishna-sarvam-vault-${stamp}.enc.json`, JSON.stringify(encrypted, null, 2));
       } else {
-        window.ShriApp.downloadFile(`shri-sarvam-backup-${stamp}.json`, JSON.stringify(archive, null, 2));
+        window.ShriApp.downloadFile(`shriradhakrishna-sarvam-backup-${stamp}.json`, JSON.stringify(archive, null, 2));
       }
       window.ShriApp.toast(t('backupExported'), 'success');
     });
@@ -216,7 +216,7 @@ window.ShriVault = (() => {
       try {
         const raw = JSON.parse(await file.text());
         let data = raw;
-        if (raw.schema === 'shri-sarvam-encrypted-archive/v1') {
+        if (raw.schema === 'shriradhakrishna-sarvam-encrypted-archive/v1') {
           const pass = document.getElementById('vaultImportPass').value.trim();
           if (!pass) {
             window.ShriApp.toast(t('backupInvalid'), 'error');
@@ -251,7 +251,7 @@ window.ShriVault = (() => {
     document.getElementById('vaultClearCacheBtn').addEventListener('click', async () => {
       if ('caches' in window) {
         const keys = await caches.keys();
-        await Promise.all(keys.filter((k) => k.startsWith('shri-sarvam-')).map((k) => caches.delete(k)));
+        await Promise.all(keys.filter((k) => k.startsWith('shriradhakrishna-sarvam-')).map((k) => caches.delete(k)));
       }
       window.ShriApp.toast(t('cacheCleared'), 'success');
       render();

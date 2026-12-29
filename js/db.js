@@ -1,6 +1,6 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
- * Copyright (C) 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics
+ * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
@@ -30,7 +30,7 @@ window.ShriDB = (() => {
     defaultSpeed: 1,
     autoLoopClips: true,
     sidebarCollapsed: false,
-    pinnedApps: ['shri-panchangam', 'shri-karyalaya', 'shri-sanganaka'],
+    pinnedApps: ['shriradhakrishna-panchangam', 'shriradhakrishna-karyalaya', 'shriradhakrishna-sanganaka'],
     watchLater: [],
     likedVideos: [],
     likedClips: [],
@@ -44,7 +44,7 @@ window.ShriDB = (() => {
     profile: {
       name: 'Shri Creator',
       handle: '@my_channel',
-      bio: 'Sharing knowledge, study notes, and creative media on Shri Sarvam.',
+      bio: 'Sharing knowledge, study notes, and creative media on Shriradhakrishna Sarvam.',
       avatar: ''
     },
     postDraft: null
