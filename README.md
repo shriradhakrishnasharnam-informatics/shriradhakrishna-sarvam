@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icons/shriradhakrishnasharnam-informatics-logo.svg" width="180" alt="Shriradhakrishnasharnam Informatics" />
+</p>
+
 # Shri Sarvam | श्री सर्वम्
 
 **Unified Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA for the Shri Software Suite**

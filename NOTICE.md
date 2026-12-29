@@ -1,6 +1,6 @@
 # Shriradhakrishnasharnam Informatics — Legal, Trademark, and Licensing Notice
 
-**Copyright © 2026 B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics. All rights reserved.**
+**Copyright © 2026 B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics. All rights reserved.**
 
 ---
 
@@ -22,7 +22,7 @@ Organizations or individuals wishing to use, embed, or distribute this software 
 
 Pursuant to **Section 7(e)** of the GNU Affero General Public License v3.0, this license grants rights solely to the source code and declines to grant any rights under trademark law for the trade names, trademarks, service marks, or visual brand assets of **Shriradhakrishnasharnam Informatics**.
 
-The following names, titles, and assets remain the exclusive property of **B. R. Shriradhakrishnasharnam / Shriradhakrishnasharnam Informatics**:
+The following names, titles, and assets remain the exclusive property of **B. R. Shriradhakrishnasharnam & Shriradhakrishnasharnam Informatics**:
 
 - **"Shriradhakrishnasharnam Informatics"** and its trilingual initiative taglines
 - All **"Shri"** ecosystem product names: **"Shri Panchangam"**, **"Shri Radha Krishna Naam Jaap Sadhana"**, **"Shri Pratispardha"**, **"Shri Karyalaya"**, **"Shri Vittam"**, **"Shri Aarogyam"**, **"Shri Anveshaka"**, **"Shri Sanganaka"**, **"Shri Sarvam"**, and all future "Shri" ecosystem product names
