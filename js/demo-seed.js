@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -59,7 +59,7 @@ window.ShriDemo = (() => {
           hi: 'स्पष्टता, गरिमा और डिजिटल स्वायत्तता हेतु मुक्त-स्रोत, ऑफ़लाइन-प्रथम उपकरण।',
           sa: 'स्पष्टतायै गरिम्णे स्वायत्ततायै च मुक्तस्रोत-ऑफ़लाइन-उपकरणानि।'
         },
-        avatar: './favicon.svg',
+        avatar: './assets/icons/shriradhakrishnasharnam-informatics-logo.svg',
         verified: true,
         isDemo: true
       },
@@ -96,13 +96,13 @@ window.ShriDemo = (() => {
         id: 'demo_vid_1',
         title: {
           en: 'Inside the Shriradhakrishna Software Ecosystem: Offline-First Software for Everyone',
-          hi: 'श्री इकोसिस्टम की संरचना: सबके लिए ऑफ़लाइन-प्रथम सॉफ़्टवेयर',
+          hi: 'श्रीराधाकृष्ण सॉफ्टवेयर पारिस्थितिकी की संरचना: सबके लिए ऑफ़लाइन-प्रथम सॉफ़्टवेयर',
           sa: 'श्री-परिस्थितितन्त्रस्य संरचना: सर्वेभ्यः ऑफ़लाइन-प्रथमं तन्त्रांशम्'
         },
         description: {
-          en: 'A guided walkthrough of how all 8 Shri applications—from Panchangam, Naam Jaap Sadhana, and Pratispardha to Karyalaya, Vittam, Aarogyam, Anveshaka, and Sanganaka—run privately on your device with zero tracking and full local ownership.',
-          hi: 'पञ्चाङ्गम्, नाम जप साधना और प्रतिस्पर्धा से लेकर कार्यालय, वित्तम्, आरोग्यम्, अन्वेषक और संगणक तक—सभी 8 श्री ऐप बिना किसी ट्रैकिंग के आपके डिवाइस पर कैसे चलते हैं, इसका संपूर्ण परिचय।',
-          sa: 'पञ्चाङ्गम् नामजपसाधना प्रतिस्पर्धा कार्यालयः वित्तम् आरोग्यम् अन्वेषकः सङ्गणकः इति अष्ट श्री-अनुप्रयोगाः कथं गोपनीयतया यन्त्रे प्रवर्तन्ते इति परिचयः।'
+          en: 'A guided walkthrough of how all Shriradhakrishna Software Ecosystem applications—from Panchangam, Naam Jaap Sadhana, and Pratispardha to Karyalaya, Vittam, Aarogyam, Anveshaka, and Sanganaka—run privately on your device with zero tracking and full local ownership.',
+          hi: 'पञ्चाङ्गम्, नाम जप साधना और प्रतिस्पर्धा से लेकर कार्यालय, वित्तम्, आरोग्यम्, अन्वेषक और संगणक तक—सभी श्रीराधाकृष्ण सॉफ्टवेयर ऐप बिना किसी ट्रैकिंग के आपके डिवाइस पर कैसे चलते हैं, इसका संपूर्ण परिचय।',
+          sa: 'पञ्चाङ्गम् नामजपसाधना प्रतिस्पर्धा कार्यालयः वित्तम् आरोग्यम् अन्वेषकः सङ्गणकः इति सर्वे श्रीराधाकृष्ण-सॉफ्टवेयर-अनुप्रयोगाः कथं गोपनीयतया यन्त्रे प्रवर्तन्ते इति परिचयः।'
         },
         category: 'technology',
         channelHandle: '@shri_informatics',
@@ -115,7 +115,7 @@ window.ShriDemo = (() => {
         symbol: 'श्री',
         poster: makePosterSvg({
           title: 'Shriradhakrishna Software Ecosystem',
-          subtitle: '8 Offline-First Open-Source Apps',
+          subtitle: 'Offline-First Open-Source Apps',
           accentA: '#D84315',
           accentB: '#5D1032',
           symbol: 'श्री'
@@ -254,9 +254,9 @@ window.ShriDemo = (() => {
         channelHandle: '@shri_informatics',
         channelName: 'Shriradhakrishnasharnam Informatics',
         caption: {
-          en: 'Did you know? All 8 Shri apps work offline with zero ads and zero trackers. Host your own channel with one JSON file! #ShriSarvam #OfflineFirst #OpenSource',
-          hi: 'क्या आप जानते हैं? सभी 8 श्री ऐप बिना विज्ञापन और बिना ट्रैकर के ऑफ़लाइन चलते हैं। एक JSON फ़ाइल से अपना चैनल शुरू करें! #ShriSarvam #OfflineFirst #OpenSource',
-          sa: 'किं भवन्तः जानन्ति? सर्वाणि अष्ट श्री-उपकरणानि विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
+          en: 'Did you know? All Shriradhakrishna apps work offline with zero ads and zero trackers. Host your own channel with one JSON file! #ShriSarvam #OfflineFirst #OpenSource',
+          hi: 'क्या आप जानते हैं? सभी श्रीराधाकृष्ण सॉफ्टवेयर ऐप बिना विज्ञापन और बिना ट्रैकर के ऑफ़लाइन चलते हैं। एक JSON फ़ाइल से अपना चैनल शुरू करें! #ShriSarvam #OfflineFirst #OpenSource',
+          sa: 'किं भवन्तः जानन्ति? सर्वाणि श्रीराधाकृष्ण-सॉफ्टवेयर-उपकरणानि विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
         },
         durationSec: 18,
         likes: 318,
@@ -264,7 +264,7 @@ window.ShriDemo = (() => {
         symbol: 'श्री',
         poster: makePosterSvg({
           title: 'Zero Trackers',
-          subtitle: '8 Offline Shri Apps in One Shell',
+          subtitle: 'All Shriradhakrishna Apps in One Shell',
           accentA: '#D84315',
           accentB: '#541229',
           symbol: 'श्री',
@@ -335,9 +335,9 @@ window.ShriDemo = (() => {
         channelHandle: '@shri_informatics',
         channelName: 'Shriradhakrishnasharnam Informatics',
         text: {
-          en: 'Welcome to Shriradhakrishna Sarvam! Every feature—our 8-app launcher, Video Channels, Vertical Short Clips, and this chronological Microblog—runs offline with zero trackers and zero ads. Try exporting your channel as a portable shri-feed.json in Creator Studio! #ShriSarvam #OfflineFirst #OpenSource',
-          hi: 'श्रीराधाकृष्ण सर्वम् में आपका स्वागत है! सभी 8 श्री ऐप्स, वीडियो मंच, लघु वीडियो और यह कालक्रमानुसार विचार मंच बिना किसी ट्रैकर या विज्ञापन के ऑफ़लाइन चलते हैं। क्रिएटर स्टूडियो से अपना चैनल shri-feed.json में निर्यात करके देखें! #ShriSarvam #OfflineFirst #OpenSource',
-          sa: 'श्रीराधाकृष्ण सर्वम् इत्यत्र स्वागतम्! अष्ट श्री-अनुप्रयोगाः, दीर्घ-चलचित्रम्, लघु-चलचित्रम्, अयं विचार-मञ्चश्च विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
+          en: 'Welcome to Shriradhakrishna Sarvam! Every feature—our ecosystem launcher, Video Channels, Vertical Short Clips, and this chronological Microblog—runs offline with zero trackers and zero ads. Try exporting your channel as a portable shri-feed.json in Creator Studio! #ShriSarvam #OfflineFirst #OpenSource',
+          hi: 'श्रीराधाकृष्ण सर्वम् में आपका स्वागत है! सभी श्रीराधाकृष्ण सॉफ्टवेयर ऐप्स, वीडियो मंच, लघु वीडियो और यह कालक्रमानुसार विचार मंच बिना किसी ट्रैकर या विज्ञापन के ऑफ़लाइन चलते हैं। क्रिएटर स्टूडियो से अपना चैनल shri-feed.json में निर्यात करके देखें! #ShriSarvam #OfflineFirst #OpenSource',
+          sa: 'श्रीराधाकृष्ण सर्वम् इत्यत्र स्वागतम्! सर्वे श्रीराधाकृष्ण-सॉफ्टवेयर-अनुप्रयोगाः, दीर्घ-चलचित्रम्, लघु-चलचित्रम्, अयं विचार-मञ्चश्च विज्ञापनान् विना ऑफ़लाइन प्रवर्तन्ते। #ShriSarvam #OfflineFirst #OpenSource'
         },
         likes: 128,
         reposts: 34,
@@ -345,7 +345,7 @@ window.ShriDemo = (() => {
         linkPreview: {
           url: 'https://shriradhakrishnasharnam-informatics.github.io/',
           title: 'Shriradhakrishnasharnam Informatics Portal',
-          description: 'Explore all 8 open-source GNU AGPLv3 applications.'
+          description: 'Explore all open-source GNU AGPLv3 Shriradhakrishna applications.'
         },
         poll: null,
         image: '',
@@ -471,7 +471,7 @@ window.ShriDemo = (() => {
     const playlists = [
       {
         id: 'demo_pl_1',
-        name: 'Shri Fundamentals',
+        name: 'Shriradhakrishna Fundamentals',
         videoIds: ['demo_vid_1', 'demo_vid_4'],
         isDemo: true,
         createdAt: hrs(24)

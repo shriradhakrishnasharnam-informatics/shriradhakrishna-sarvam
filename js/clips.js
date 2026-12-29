@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -177,7 +177,7 @@ window.ShriClips = (() => {
 
           <div class="clip-overlay-info">
             <div class="clip-creator-row">
-              ${window.ShriApp.avatarHtml(c.channelName, c.channelHandle === '@shri_informatics' ? './favicon.svg' : '', 'avatar-sm')}
+              ${window.ShriApp.avatarHtml(c.channelName, c.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
               <span class="clip-handle">${esc(c.channelHandle)}</span>
             </div>
             <div class="clip-caption" title="${esc(t('clipExpandedHint'))}">${linkifyCaption(pick(c.caption))}</div>

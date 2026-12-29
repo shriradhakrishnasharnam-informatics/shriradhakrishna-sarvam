@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -42,7 +42,7 @@ window.ShriMiniApps = (() => {
     initialized = true;
 
     stage.innerHTML = `
-      <div class="miniapp-topbar" role="toolbar" aria-label="Active Shri mini-app bar">
+      <div class="miniapp-topbar" role="toolbar" aria-label="Active Shriradhakrishna mini-app bar">
         <div class="miniapp-bar-left">
           <button type="button" class="miniapp-back-btn" id="maBackBtn">
             ${ICONS.back}

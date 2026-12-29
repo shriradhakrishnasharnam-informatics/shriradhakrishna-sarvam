@@ -1,6 +1,6 @@
 # Shriradhakrishnasharnam Informatics — Legal, Trademark, and Licensing Notice
 
-**Copyright © 2026 Shriradhakrishnasharnam Informatics. All rights reserved.**
+**© 2026 Shriradhakrishnasharnam Informatics · Founder: B. R. Shriradhakrishnasharnam**
 
 ---
 
@@ -26,7 +26,7 @@ The following names, titles, and assets remain the exclusive property of **Shrir
 
 - **"Shriradhakrishnasharnam Informatics"** and its trilingual initiative taglines
 - All **"Shri"** ecosystem product names: **"Shriradhakrishna Panchangam"**, **"Shriradhakrishna Naam Jaap Sadhana"**, **"Shriradhakrishna Pratispardha"**, **"Shriradhakrishna Karyalaya"**, **"Shriradhakrishna Vittam"**, **"Shriradhakrishna Aarogyam"**, **"Shriradhakrishna Anveshaka"**, **"Shriradhakrishna Sanganaka"**, **"Shriradhakrishna Sarvam"**, and all future "Shri" ecosystem product names
-- The Devanagari **"श्री"** emblem, saffron-vermilion badge favicon (`favicon.svg`), and associated iconography
+- The official **Shriradhakrishnasharnam Informatics** organization emblem (`assets/icons/shriradhakrishnasharnam-informatics-logo.svg`) and associated iconography
 
 Third-party forks, modified builds, or independent network deployments must remove these brand assets and use distinct naming so as not to imply official affiliation, sponsorship, or endorsement by Shriradhakrishnasharnam Informatics.
 

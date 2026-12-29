@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -14,7 +14,7 @@ window.ShriI18n = (() => {
     en: {
       appName: 'Shriradhakrishna Sarvam',
       appTagline: 'Super-App Shell & Open Media Hub',
-      searchPlaceholder: 'Search 8 Shri apps, videos, short clips, posts, #tags, channels...',
+      searchPlaceholder: 'Search Shriradhakrishna apps, videos, short clips, posts, #tags, channels...',
       searchNoResults: 'No matching apps, media, or posts found.',
       searchClear: 'Clear search',
       themeLight: 'Light Mode',
@@ -51,12 +51,12 @@ window.ShriI18n = (() => {
 
       // Ecosystem Home
       homeTitle: 'Shriradhakrishna Software Ecosystem Command Center',
-      homeSubtitle: 'Unified gateway to all 8 open-source Shri applications and decentralized media channels.',
+      homeSubtitle: 'Unified gateway to all {n} open-source Shriradhakrishna applications and decentralized media channels.',
       statPinned: 'Pinned Modules',
       statVideos: 'Videos & Clips',
       statPosts: 'Microblog Posts',
       statFeeds: 'Community Feeds',
-      statOfSeven: 'of 8 Shri apps',
+      statOfSeven: 'of {n} Shriradhakrishna apps',
       statLocalCatalog: 'Local & subscribed',
       statChronological: 'Chronological stream',
       statDecentralized: 'Open JSON feeds',
@@ -77,7 +77,7 @@ window.ShriI18n = (() => {
       pingOffline: 'Offline / Cached',
       pingRefresh: 'Check Status',
       pinnedHeading: 'Pinned Quick Launch',
-      allModulesHeading: 'All 8 Shriradhakrishna Software Ecosystem Modules',
+      allModulesHeading: 'All {n} Shriradhakrishna Software Ecosystem Modules',
       recentHeading: 'Recent Local Activity',
       recentEmpty: 'Watch a video, view a short clip, or publish a post to see recent activity here.',
       openStudioQuick: 'Open Creator Studio',
@@ -315,7 +315,7 @@ window.ShriI18n = (() => {
       backToHome: 'Home',
       appSwitcher: 'Switch Shri App',
       runningApps: 'Running in Memory',
-      allApps: 'All 8 Shri Apps',
+      allApps: 'All Shriradhakrishna Apps',
       closeMiniApp: 'Close app',
       reloadApp: 'Reload',
       focusMode: 'Focus Mode',
@@ -354,7 +354,7 @@ window.ShriI18n = (() => {
       legalNoticeLabel: 'विधिक एवं ट्रेडमार्क सूचना',
       portalLabel: 'आधिकारिक पोर्टल',
       installTitle: 'श्रीराधाकृष्ण सर्वम् PWA इंस्टॉल करें',
-      installSubtitle: 'संपूर्ण श्री इकोसिस्टम की त्वरित ऑफ़लाइन पहुँच के लिए होम स्क्रीन पर जोड़ें।',
+      installSubtitle: 'संपूर्ण श्रीराधाकृष्ण सॉफ्टवेयर पारिस्थितिकी की त्वरित ऑफ़लाइन पहुँच के लिए होम स्क्रीन पर जोड़ें।',
       installBtn: 'ऐप इंस्टॉल करें',
       dismiss: 'बंद करें',
       navSectionMain: 'कार्यक्षेत्र',
@@ -373,13 +373,13 @@ window.ShriI18n = (() => {
       navVaultShort: 'तिजोरी',
 
       // Ecosystem Home
-      homeTitle: 'श्री इकोसिस्टम कमांड सेंटर',
+      homeTitle: 'श्रीराधाकृष्ण सॉफ्टवेयर कमांड सेंटर',
       homeSubtitle: 'सभी 8 मुक्त-स्रोत श्री अनुप्रयोगों और विकेंद्रीकृत मीडिया चैनलों का एकीकृत प्रवेश द्वार।',
       statPinned: 'पिन किए गए मॉड्यूल',
       statVideos: 'वीडियो व क्लिप',
       statPosts: 'विचार पोस्ट',
       statFeeds: 'समुदाय फ़ीड',
-      statOfSeven: '8 श्री ऐप्स में से',
+      statOfSeven: '{n} श्रीराधाकृष्ण ऐप्स में से',
       statLocalCatalog: 'स्थानीय एवं सदस्यता प्राप्त',
       statChronological: 'कालक्रमानुसार प्रवाह',
       statDecentralized: 'मुक्त JSON फ़ीड',
@@ -400,7 +400,7 @@ window.ShriI18n = (() => {
       pingOffline: 'ऑफ़लाइन / कैश्ड',
       pingRefresh: 'स्थिति जाँचें',
       pinnedHeading: 'त्वरित लॉन्च (पिन किए गए)',
-      allModulesHeading: 'सभी 8 श्री इकोसिस्टम मॉड्यूल',
+      allModulesHeading: 'सभी {n} श्रीराधाकृष्ण सॉफ्टवेयर मॉड्यूल',
       recentHeading: 'हाल की स्थानीय गतिविधि',
       recentEmpty: 'हाल की गतिविधि देखने के लिए कोई वीडियो देखें, लघु क्लिप चलाएँ या पोस्ट लिखें।',
       openStudioQuick: 'क्रिएटर स्टूडियो खोलें',
@@ -638,7 +638,7 @@ window.ShriI18n = (() => {
       backToHome: 'मुख्य',
       appSwitcher: 'श्री ऐप बदलें',
       runningApps: 'सक्रिय (मेमोरी में)',
-      allApps: 'सभी 8 श्री ऐप',
+      allApps: 'सभी श्रीराधाकृष्ण ऐप',
       closeMiniApp: 'ऐप बंद करें',
       reloadApp: 'पुनः लोड करें',
       focusMode: 'फ़ोकस मोड',
@@ -660,7 +660,7 @@ window.ShriI18n = (() => {
     sa: {
       appName: 'श्रीराधाकृष्ण सर्वम्',
       appTagline: 'महा-अनुप्रयोग-आवरणः तथा मुक्त-माध्यम-केन्द्रम्',
-      searchPlaceholder: 'अष्ट श्री-अनुप्रयोगान्, चलचित्राणि, लघुपटान्, विचारान्, #टैग् अन्विष्यतु...',
+      searchPlaceholder: 'श्रीराधाकृष्ण-अनुप्रयोगान्, चलचित्राणि, लघुपटान्, विचारान्, #टैग् अन्विष्यतु...',
       searchNoResults: 'न किञ्चित् सदृशं अनुप्रयोगः, चलचित्रं, विचारः वा प्राप्तः।',
       searchClear: 'अन्वेषणं शोधयतु',
       themeLight: 'प्रकाश-विधिः',
@@ -677,7 +677,7 @@ window.ShriI18n = (() => {
       legalNoticeLabel: 'विधिक-चिह्न-सूचना',
       portalLabel: 'आधिकारिक-द्वारम्',
       installTitle: 'श्रीराधाकृष्ण सर्वम् PWA स्थापयतु',
-      installSubtitle: 'सकल-श्री-परिस्थितितन्त्रस्य त्वरित-प्रवेशाय मुख्यपृष्ठे योजयतु।',
+      installSubtitle: 'सकल-श्रीराधाकृष्ण-सॉफ्टवेयर-परिवारस्य त्वरित-प्रवेशाय मुख्यपृष्ठे योजयतु।',
       installBtn: 'अनुप्रयोगं स्थापयतु',
       dismiss: 'त्यजतु',
       navSectionMain: 'कार्यक्षेत्रम्',
@@ -696,13 +696,13 @@ window.ShriI18n = (() => {
       navVaultShort: 'कोशः',
 
       // Ecosystem Home
-      homeTitle: 'श्री परिस्थितितन्त्र-नियन्त्रण-केन्द्रम्',
-      homeSubtitle: 'अष्ट-मुक्तस्रोत-श्री-अनुप्रयोगेभ्यः विकेन्द्रीकृत-माध्यम-धाराभ्यश्च एकं प्रवेशद्वारम्।',
+      homeTitle: 'श्रीराधाकृष्ण-सॉफ्टवेयर-नियन्त्रण-केन्द्रम्',
+      homeSubtitle: '{n}-मुक्तस्रोत-श्रीराधाकृष्ण-अनुप्रयोगेभ्यः विकेन्द्रीकृत-माध्यम-धाराभ्यश्च एकं प्रवेशद्वारम्।',
       statPinned: 'कीलितानि उपकरणानि',
       statVideos: 'चलचित्राणि च लघुपटाः',
       statPosts: 'विचार-लेखाः',
       statFeeds: 'समुदाय-धाराः',
-      statOfSeven: 'अष्टसु श्री-अनुप्रयोगेषु',
+      statOfSeven: '{n} श्रीराधाकृष्ण-अनुप्रयोगेषु',
       statLocalCatalog: 'स्थानीयाः सदस्यता-युक्ताः च',
       statChronological: 'कालक्रमानुसार-प्रवाहः',
       statDecentralized: 'मुक्ताः JSON धाराः',
@@ -723,7 +723,7 @@ window.ShriI18n = (() => {
       pingOffline: 'अन्तर्जालरहितम् / रक्षितम्',
       pingRefresh: 'स्थितिं परीक्षतु',
       pinnedHeading: 'त्वरित-प्रारम्भः (कीलितानि)',
-      allModulesHeading: 'सर्वे ८ श्री-इकोसिस्टम-मॉड्यूलाः',
+      allModulesHeading: 'सर्वे {n} श्रीराधाकृष्ण-सॉफ्टवेयर-मॉड्यूलाः',
       recentHeading: 'साम्प्रतिकी स्थानीय-क्रिया',
       recentEmpty: 'साम्प्रतिकीं क्रियां द्रष्टुं चलचित्रं पश्यतु, लघु-पटं चालयतु, विचारं वा लिखतु।',
       openStudioQuick: 'स्रष्टृ-शालां उद्घाटयतु',
@@ -961,7 +961,7 @@ window.ShriI18n = (() => {
       backToHome: 'मुख्यम्',
       appSwitcher: 'श्री-अनुप्रयोगं परिवर्तयतु',
       runningApps: 'सक्रियाः (स्मृतौ)',
-      allApps: 'सर्वाणि अष्ट श्री-उपकरणानि',
+      allApps: 'सर्वाणि श्रीराधाकृष्ण-उपकरणानि',
       closeMiniApp: 'अनुप्रयोगं पिदधातु',
       reloadApp: 'पुनः आनयतु',
       focusMode: 'एकाग्र-विधिः',

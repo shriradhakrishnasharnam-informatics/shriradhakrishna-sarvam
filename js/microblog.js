@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -139,7 +139,7 @@ window.ShriMicroblog = (() => {
       <article class="post-card" id="postCard-${esc(post.id)}">
         ${isReposted ? `<div class="post-repost-banner">${window.ShriApp.ICONS.repost} ${esc(t('mbReposted'))}</div>` : ''}
         <div class="post-header">
-          ${window.ShriApp.avatarHtml(post.channelName, post.channelHandle === '@shri_informatics' ? './favicon.svg' : '')}
+          ${window.ShriApp.avatarHtml(post.channelName, post.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
           <div class="post-author-wrap">
             <div class="post-author-name">${esc(post.channelName)}</div>
             <div class="post-author-meta">${esc(post.channelHandle)} · ${esc(window.ShriI18n.formatRelative(post.createdAt))}</div>

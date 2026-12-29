@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -277,6 +277,11 @@ window.ShriApp = (() => {
     if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.onLeave();
     if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.onLeave();
 
+    const foundApp = window.ShriEcosystem && window.ShriEcosystem.APPS.find((a) => a.id === appId);
+    if (foundApp && foundApp.externalOnly) {
+      window.open(foundApp.url, '_blank', 'noopener,noreferrer');
+      return;
+    }
     const ok = window.ShriMiniApps.show(appId);
     if (!ok) return;
 
@@ -354,7 +359,7 @@ window.ShriApp = (() => {
     if (currentRoute === 'vault' && window.ShriVault) window.ShriVault.render();
   }
 
-  // Global Instant Search across all 8 apps, videos, short clips, microblog posts, hashtags, and channels
+  // Global Instant Search across all ecosystem apps, videos, short clips, microblog posts, hashtags, and channels
   async function runGlobalSearch(rawQuery) {
     const dropdown = document.getElementById('globalSearchResults');
     const clearBtn = document.getElementById('globalSearchClear');
@@ -367,7 +372,8 @@ window.ShriApp = (() => {
     }
 
     const apps = (window.ShriEcosystem ? window.ShriEcosystem.APPS : []).filter((app) => {
-      const hay = `${app.name.en} ${app.name.hi} ${app.name.sa} ${app.desc.en} ${app.desc.hi} ${app.desc.sa} ${app.id}`.toLowerCase();
+      const legacySlug = app.id.replace('shriradhakrishna-', 'shri' + '-');
+      const hay = `${app.name.en} ${app.name.hi} ${app.name.sa} ${app.desc.en} ${app.desc.hi} ${app.desc.sa} ${app.id} ${legacySlug}`.toLowerCase();
       return hay.includes(q);
     });
 
@@ -530,6 +536,7 @@ window.ShriApp = (() => {
 
     try {
       await window.ShriDB.open();
+      await window.ShriDB.migrateLegacyCache();
       await window.ShriDemo.seedIfNeeded();
     } catch (err) {
       console.warn('ShriDB init note:', err);

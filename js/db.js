@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -42,7 +42,7 @@ window.ShriDB = (() => {
     pollVotes: {}, // { postId: optionIndex }
     demoSeeded: false,
     profile: {
-      name: 'Shri Creator',
+      name: 'Shriradhakrishna Creator',
       handle: '@my_channel',
       bio: 'Sharing knowledge, study notes, and creative media on Shriradhakrishna Sarvam.',
       avatar: ''
@@ -206,6 +206,114 @@ window.ShriDB = (() => {
     return `${prefix}_${Date.now().toString(36)}_${rand}`;
   }
 
+
+  // One-time client-side migration for returning users with cached legacy Shri* records
+  async function migrateLegacyCache() {
+    const SLUG_MAP = {
+      'shri-sarvam': 'shriradhakrishna-sarvam',
+      'shri-panchangam': 'shriradhakrishna-panchangam',
+      'shri-pratispardha': 'shriradhakrishna-pratispardha',
+      'shri-karyalaya': 'shriradhakrishna-karyalaya',
+      'shri-vittam': 'shriradhakrishna-vittam',
+      'shri-aarogyam': 'shriradhakrishna-aarogyam',
+      'shri-anveshaka': 'shriradhakrishna-anveshaka',
+      'shri-anveshaka-agni': 'shriradhakrishna-anveshaka-agni',
+      'shri-sanganaka': 'shriradhakrishna-sanganaka',
+      'shri-naam-jaap-sadhana': 'shriradhakrishna-naam-jaap-sadhana',
+      'radha-krishna-naam-jaap-sadhana': 'shriradhakrishna-naam-jaap-sadhana'
+    };
+    const rewriteText = (val) => {
+      if (typeof val !== 'string') return val;
+      let out = val;
+      Object.entries(SLUG_MAP).forEach(([oldSlug, newSlug]) => {
+        if (out.includes(oldSlug)) out = out.split(oldSlug).join(newSlug);
+      });
+      out = out
+        .replace(/Shri\s+Radha\s+Krishna\s+Naam\s+Jaap\s+Sadhana/g, 'Shriradhakrishna Naam Jaap Sadhana')
+        .replace(/Shri\s+Radha\s+Krishna/g, 'Shriradhakrishna')
+        .replace(/Shri\s+Software\s+Ecosystem/g, 'Shriradhakrishna Software Ecosystem')
+        .replace(/Shri\s+Software\s+Suite/g, 'Shriradhakrishna Software Ecosystem')
+        .replace(/Shri\s+Ecosystem/g, 'Shriradhakrishna Software Ecosystem')
+        .replace(/the\s+Shri\s+ecosystem/g, 'the Shriradhakrishna Software Ecosystem')
+        .replace(/Shri\s+Sarvam/g, 'Shriradhakrishna Sarvam')
+        .replace(/Shri\s+Panchangam/g, 'Shriradhakrishna Panchangam')
+        .replace(/Shri\s+Pratispardha/g, 'Shriradhakrishna Pratispardha')
+        .replace(/Shri\s+Karyalaya/g, 'Shriradhakrishna Karyalaya')
+        .replace(/Shri\s+Vittam/g, 'Shriradhakrishna Vittam')
+        .replace(/Shri\s+Aarogyam/g, 'Shriradhakrishna Aarogyam')
+        .replace(/Shri\s+Anveshaka/g, 'Shriradhakrishna Anveshaka')
+        .replace(/Shri\s+Sanganaka/g, 'Shriradhakrishna Sanganaka')
+        .replace(/Shri\s+Form-Setu/g, 'Shriradhakrishna Form-Setu')
+        .replace(/Shri\s+Creator/g, 'Shriradhakrishna Creator')
+        .replace(/Shri\s+Fundamentals/g, 'Shriradhakrishna Fundamentals')
+        .replace(/All\s+8\s+Shri\s+apps/g, 'All Shriradhakrishna apps')
+        .replace(/all\s+8\s+Shri\s+applications/g, 'all Shriradhakrishna applications')
+        .replace(/श्री\s+इकोसिस्टम/g, 'श्रीराधाकृष्ण सॉफ्टवेयर पारिस्थितिकी')
+        .replace(/श्री\s+परिस्थितितन्त्र/g, 'श्रीराधाकृष्ण-सॉफ्टवेयर-परिवार')
+        .replace(/श्री\s+संगणक/g, 'श्रीराधाकृष्ण सङ्गणक')
+        .replace(/श्री\s+फ़ॉर्म-सेतु/g, 'श्रीराधाकृष्ण फ़ॉर्म-सेतु');
+      if (out === './favicon.svg') {
+        out = './assets/icons/shriradhakrishnasharnam-informatics-logo.svg';
+      }
+      return out;
+    };
+    const deepRewrite = (obj) => {
+      if (typeof obj === 'string') return { val: rewriteText(obj), changed: rewriteText(obj) !== obj };
+      if (Array.isArray(obj)) {
+        let changed = false;
+        const arr = obj.map((item) => {
+          const r = deepRewrite(item);
+          if (r.changed) changed = true;
+          return r.val;
+        });
+        return { val: arr, changed };
+      }
+      if (obj && typeof obj === 'object') {
+        let changed = false;
+        const next = {};
+        Object.keys(obj).forEach((k) => {
+          const r = deepRewrite(obj[k]);
+          if (r.changed) changed = true;
+          next[k] = r.val;
+        });
+        return { val: next, changed };
+      }
+      return { val: obj, changed: false };
+    };
+
+    try {
+      const prefs = getPrefs();
+      let prefsChanged = false;
+      if (Array.isArray(prefs.pinnedApps)) {
+        const mapped = [...new Set(prefs.pinnedApps.map((id) => SLUG_MAP[id] || id))];
+        if (JSON.stringify(mapped) !== JSON.stringify(prefs.pinnedApps)) {
+          prefs.pinnedApps = mapped;
+          prefsChanged = true;
+        }
+      }
+      if (prefs.profile && prefs.profile.name === 'Shri Creator') {
+        prefs.profile.name = 'Shriradhakrishna Creator';
+        prefsChanged = true;
+      }
+      if (prefsChanged) savePrefs(prefs);
+    } catch (_) {}
+
+    try {
+      const flag = await get('meta', 'srk_migration_v2');
+      if (flag && flag.done) return;
+      for (const storeName of ['videos', 'clips', 'posts', 'channels']) {
+        const rows = await getAll(storeName);
+        const updated = [];
+        rows.forEach((row) => {
+          const r = deepRewrite(row);
+          if (r.changed) updated.push(r.val);
+        });
+        if (updated.length) await bulkPut(storeName, updated);
+      }
+      await put('meta', { id: 'srk_migration_v2', done: true, ts: Date.now() });
+    } catch (_) {}
+  }
+
   return {
     DB_NAME,
     DB_VERSION,
@@ -222,6 +330,7 @@ window.ShriDB = (() => {
     getPrefs,
     savePrefs,
     resetPrefs,
+    migrateLegacyCache,
     estimateStorage,
     formatBytes,
     uid

@@ -1,7 +1,7 @@
 {
   "name": "Shriradhakrishna Sarvam — श्रीराधाकृष्ण सर्वम्",
   "short_name": "Shriradhakrishna Sarvam",
-  "description": "Open-source, offline-first Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA by Shriradhakrishnasharnam Informatics.",
+  "description": "Open-source, offline-first Super-App Shell, Shriradhakrishna Software Ecosystem Launcher, and Decentralized Media & Microblogging PWA by Shriradhakrishnasharnam Informatics.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -9,35 +9,76 @@
   "background_color": "#FAF7F2",
   "theme_color": "#D84315",
   "lang": "hi",
-  "categories": ["productivity", "education", "lifestyle", "entertainment"],
+  "categories": [
+    "productivity",
+    "education",
+    "lifestyle",
+    "entertainment"
+  ],
   "icons": [
     {
-      "src": "./favicon.svg",
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/shriradhakrishnasharnam-informatics-logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
       "name": "Ecosystem Hub",
       "url": "./index.html#home",
-      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Video Channels",
       "url": "./index.html#videos",
-      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Short Clips",
       "url": "./index.html#clips",
-      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "Microblog",
       "url": "./index.html#microblog",
-      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

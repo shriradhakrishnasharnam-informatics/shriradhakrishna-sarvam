@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -73,7 +73,7 @@ window.ShriVideos = (() => {
         ${pct > 0 ? `<div class="video-progress-bar"><span style="width:${pct}%"></span></div>` : ''}
       </div>
       <div class="video-card-body">
-        ${window.ShriApp.avatarHtml(v.channelName, v.channelHandle === '@shri_informatics' ? './favicon.svg' : '', 'avatar-sm')}
+        ${window.ShriApp.avatarHtml(v.channelName, v.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
         <div class="video-card-meta">
           <div class="video-card-title">${esc(pick(v.title))}</div>
           <div class="video-card-sub">${esc(v.channelName)}</div>
@@ -204,7 +204,7 @@ window.ShriVideos = (() => {
 
             <div class="player-channel-row">
               <div style="display:flex;align-items:center;gap:0.65rem;">
-                ${window.ShriApp.avatarHtml(video.channelName, video.channelHandle === '@shri_informatics' ? './favicon.svg' : '')}
+                ${window.ShriApp.avatarHtml(video.channelName, video.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
                 <div>
                   <div style="font-weight:700;">${esc(video.channelName)}</div>
                   <div class="field-hint">${esc(video.channelHandle)}</div>

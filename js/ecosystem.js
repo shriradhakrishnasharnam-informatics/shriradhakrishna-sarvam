@@ -1,7 +1,7 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
@@ -29,9 +29,9 @@ window.ShriEcosystem = (() => {
       url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-pratispardha/',
       name: { en: 'Shriradhakrishna Pratispardha', hi: 'श्रीराधाकृष्ण प्रतिस्पर्धा', sa: 'श्रीराधाकृष्ण प्रतिस्पर्धा' },
       desc: {
-        en: 'All-India competitive exams preparation & Shri Form-Setu workspace.',
-        hi: 'अखिल भारतीय प्रतियोगी परीक्षाएँ एवं श्री फ़ॉर्म-सेतु कार्यक्षेत्र।',
-        sa: 'अखिलभारतीय-प्रतियोगि-परीक्षाः तथा श्री-पत्र-सेतु-कार्यक्षेत्रम्।'
+        en: 'All-India competitive exams preparation & Shriradhakrishna Form-Setu workspace.',
+        hi: 'अखिल भारतीय प्रतियोगी परीक्षाएँ एवं श्रीराधाकृष्ण फ़ॉर्म-सेतु कार्यक्षेत्र।',
+        sa: 'अखिलभारतीय-प्रतियोगि-परीक्षाः तथा श्रीराधाकृष्ण-पत्र-सेतु-कार्यक्षेत्रम्।'
       }
     },
     {
@@ -40,7 +40,7 @@ window.ShriEcosystem = (() => {
       color: '#0F6D66',
       category: 'productivity',
       url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/',
-      name: { en: 'Shriradhakrishna Karyalaya', hi: 'श्रीराधाकृष्ण कार्यालय', sa: 'श्रीराधाकृष्ण कार्यालयः' },
+      name: { en: 'Shriradhakrishna Karyalaya', hi: 'श्रीराधाकृष्ण कार्यालयः', sa: 'श्रीराधाकृष्ण कार्यालयः' },
       desc: {
         en: 'Offline Office Suite, Universal Reader, Media tools & Lipi-Setu script utilities.',
         hi: 'ऑफ़लाइन कार्यालय सुइट, सार्वभौमिक रीडर, मीडिया एवं लिपि-सेतु उपकरण।',
@@ -81,9 +81,38 @@ window.ShriEcosystem = (() => {
       url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-anveshaka/',
       name: { en: 'Shriradhakrishna Anveshaka', hi: 'श्रीराधाकृष्ण अन्वेषक', sa: 'श्रीराधाकृष्ण-अन्वेषकः' },
       desc: {
-        en: 'Privacy-hardened Android browser & Web DevTools companion.',
-        hi: 'गोपनीयता-सशक्त एंड्रॉइड ब्राउज़र एवं वेब डेवलपर उपकरण सहचर।',
-        sa: 'गोपनीयता-दृढः एंड्रॉइड-गवेषकः तथा जाल-विकासक-उपकरण-सहचरः।'
+        en: 'Privacy-hardened Chromium Desktop-Android browser with full Chrome DevTools & Web companion toolkit.',
+        hi: 'गोपनीयता-सशक्त Chromium डेस्कटॉप-एंड्रॉइड ब्राउज़र एवं पूर्ण Chrome DevTools सहचर।',
+        sa: 'गोपनीयता-दृढः Chromium डेस्कटॉप-एंड्रॉइड-गवेषकः तथा पूर्ण-Chrome-DevTools-सहचरः।'
+      }
+    },
+    {
+      id: 'shriradhakrishna-anveshaka-agni',
+      glyph: 'अग्नि',
+      color: '#B8340B',
+      category: 'browser',
+      externalOnly: true,
+      url: 'https://github.com/shriradhakrishnasharnam-informatics/shriradhakrishna-anveshaka-agni',
+      repoUrl: 'https://github.com/shriradhakrishnasharnam-informatics/shriradhakrishna-anveshaka-agni',
+      name: { en: 'Shriradhakrishna Anveshaka Agni', hi: 'श्रीराधाकृष्ण अन्वेषक अग्नि', sa: 'श्रीराधाकृष्ण-अन्वेषक-अग्निः' },
+      desc: {
+        en: 'Privacy-first GeckoView Android/Tablet browser with WebExtensions, VPN routing & on-device DevTools.',
+        hi: 'गोपनीयता-प्रथम GeckoView एंड्रॉइड/टैबलेट ब्राउज़र, WebExtensions, VPN रूटिंग एवं ऑन-डिवाइस DevTools सहित।',
+        sa: 'गोपनीयता-प्रथमः GeckoView एंड्रॉइड/फलक-गवेषकः, WebExtensions, VPN-मार्गदर्शनं तथा यन्त्रस्थ-DevTools।'
+      }
+    },
+    {
+      id: 'shriradhakrishna-srishti-kalachakra',
+      glyph: 'काल',
+      color: '#2A4365',
+      category: 'education',
+      url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-srishti-kalachakra/',
+      repoUrl: 'https://github.com/shriradhakrishnasharnam-informatics/shriradhakrishna-srishti-kalachakra',
+      name: { en: 'Shriradhakrishna Srishti Kalachakra', hi: 'श्रीराधाकृष्ण सृष्टि कालचक्र', sa: 'श्रीराधाकृष्ण-सृष्टि-कालचक्रम्' },
+      desc: {
+        en: 'Interactive cosmology & astronomical timescale calculator exploring cosmic expansion, redshifts, and CMB.',
+        hi: 'ब्रह्माण्ड-विस्तार, रेडशिफ्ट एवं खगोलीय काल-गणना हेतु संवादात्मक वैज्ञानिक सिम्युलेटर।',
+        sa: 'ब्रह्माण्ड-विस्तार-रेडशिफ्ट-खगोलीय-कालगणनायै संवादात्मकं वैज्ञानिकं गणकयन्त्रम्।'
       }
     },
     {
@@ -92,7 +121,7 @@ window.ShriEcosystem = (() => {
       color: '#3E2E23',
       category: 'computing',
       url: 'https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sanganaka/',
-      name: { en: 'Shriradhakrishna Sanganaka', hi: 'श्री संगणक', sa: 'श्रीराधाकृष्ण सङ्गणकः' },
+      name: { en: 'Shriradhakrishna Sanganaka', hi: 'श्रीराधाकृष्ण सङ्गणक', sa: 'श्रीराधाकृष्ण-सङ्गणकः' },
       desc: {
         en: 'Offline persistent browser PC (WASM) & user-owned Cloud PC bridge.',
         hi: 'ऑफ़लाइन स्थायी ब्राउज़र संगणक (WASM) एवं स्व-स्वामित्व क्लाउड PC सेतु।',
@@ -255,7 +284,7 @@ window.ShriEcosystem = (() => {
       <div class="view-header">
         <div>
           <h1>${esc(t('homeTitle'))}</h1>
-          <p class="view-subtitle">${esc(t('homeSubtitle'))}</p>
+          <p class="view-subtitle">${esc(t('homeSubtitle').replace('{n}', String(APPS.length)))}</p>
         </div>
         <div class="view-header-actions">
           ${hasDemo ? `<button type="button" class="btn btn-sm" id="ecoManageDemoBtn"><span class="status-dot online"></span>${esc(t('demoBadge'))}</button>` : ''}
@@ -267,7 +296,7 @@ window.ShriEcosystem = (() => {
       ${installPrompt ? `
         <div class="pwa-banner">
           <div class="pwa-banner-info">
-            <img src="./favicon.svg" alt="श्री" width="36" height="36">
+            <img src="./assets/icons/shriradhakrishnasharnam-informatics-logo.svg" alt="Shriradhakrishnasharnam Informatics" width="40" height="40" style="border-radius:10px;object-fit:cover;">
             <div>
               <strong>${esc(t('installTitle'))}</strong>
               <div class="field-hint">${esc(t('installSubtitle'))}</div>
@@ -284,7 +313,7 @@ window.ShriEcosystem = (() => {
         <div class="activity-tile">
           <span class="activity-tile-label">${esc(t('statPinned'))}</span>
           <span class="activity-tile-value">${pinnedIds.length}</span>
-          <span class="activity-tile-sub">${esc(t('statOfSeven'))}</span>
+          <span class="activity-tile-sub">${esc(t('statOfSeven').replace('{n}', String(APPS.length)))}</span>
         </div>
         <div class="activity-tile">
           <span class="activity-tile-label">${esc(t('statVideos'))}</span>
@@ -322,7 +351,7 @@ window.ShriEcosystem = (() => {
       ` : ''}
 
       <div class="section-heading-row">
-        <h2>${esc(t('allModulesHeading'))}</h2>
+        <h2>${esc(t('allModulesHeading').replace('{n}', String(APPS.length)))}</h2>
       </div>
 
       <div class="filter-row-scroll" role="tablist" aria-label="Module categories">

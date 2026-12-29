@@ -1,17 +1,20 @@
 /*
  * Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
  * Copyright (C) 2026 Shriradhakrishnasharnam Informatics
- *
+ * Founder: B. R. Shriradhakrishnasharnam
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v3-jaap';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v4-ecosystem';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './favicon.svg',
+  './assets/icons/shriradhakrishnasharnam-informatics-logo.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
   './css/theme.css',
   './css/layout.css',
   './css/modules.css',

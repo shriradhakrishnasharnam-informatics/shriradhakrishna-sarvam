@@ -1,6 +1,6 @@
 # Shriradhakrishna Sarvam | श्रीराधाकृष्ण सर्वम्
 
-**Unified Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA for the Shri Software Suite**
+**Unified Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA for the Shriradhakrishna Software Ecosystem**
 
 [![Live Application](https://img.shields.io/badge/Live_App-GitHub_Pages-B45309?style=for-the-badge)](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sarvam/)
 [![License: GNU AGPLv3](https://img.shields.io/badge/License-GNU_AGPLv3-D84315?style=for-the-badge)](./LICENSE)
@@ -21,25 +21,27 @@ Built with zero ads, zero trackers, zero algorithmic manipulation, and zero mand
 
 ## Integrated Ecosystem Modules
 
-Shriradhakrishna Sarvam connects all **8** independent, open-source **Shri** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, native same-tab Keep-Alive launching, and instant global search:
+Shriradhakrishna Sarvam connects all **10** independent, open-source **Shriradhakrishna** applications under one unified shell with category filtering, pin-to-favorites, live reachability indicators, native same-tab Keep-Alive launching, and instant global search:
 
 | Module | Repository | Live App | Primary Scope |
 | :--- | :--- | :--- | :--- |
 | **Shriradhakrishna Panchangam** | [`shriradhakrishna-panchangam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-panchangam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-panchangam/) | Hindu Panchang, Muhurta guidance, Vrat radar, and 1-tap Sanskrit Sankalpa generation |
 | **Shriradhakrishna Naam Jaap Sadhana** | [`shriradhakrishna-naam-jaap-sadhana`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-naam-jaap-sadhana) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-naam-jaap-sadhana/) | Offline Naam Jaap counter, Mala tracker, sankalpa goals, and serene daily bhakti sadhana |
-| **Shriradhakrishna Pratispardha** | [`shriradhakrishna-pratispardha`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-pratispardha) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-pratispardha/) | All-India competitive examinations and Shri Form-Setu |
+| **Shriradhakrishna Pratispardha** | [`shriradhakrishna-pratispardha`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-pratispardha) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-pratispardha/) | All-India competitive examinations and Shriradhakrishna Form-Setu |
 | **Shriradhakrishna Karyalaya** | [`shriradhakrishna-karyalaya`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-karyalaya) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-karyalaya/) | Offline office suite, universal reader, media utilities, and Lipi-Setu |
 | **Shriradhakrishna Vittam** | [`shriradhakrishna-vittam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-vittam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-vittam/) | Personal finance ledger, portfolios, and A4 family legacy dossier |
 | **Shriradhakrishna Aarogyam** | [`shriradhakrishna-aarogyam`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-aarogyam) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-aarogyam/) | Family vitals, medication schedules, diet, and clinical record vault |
-| **Shriradhakrishna Anveshaka** | [`shriradhakrishna-anveshaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-anveshaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-anveshaka/) | Privacy-hardened Android browser and web developer tools companion |
+| **Shriradhakrishna Anveshaka** | [`shriradhakrishna-anveshaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-anveshaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-anveshaka/) | Privacy-hardened Chromium Desktop-Android browser with full Chrome DevTools & Web companion toolkit |
+| **Shriradhakrishna Anveshaka Agni** | [`shriradhakrishna-anveshaka-agni`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-anveshaka-agni) | [GitHub](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-anveshaka-agni) | Privacy-first GeckoView Android/Tablet browser with WebExtensions, VPN routing & on-device DevTools |
+| **Shriradhakrishna Srishti Kalachakra** | [`shriradhakrishna-srishti-kalachakra`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-srishti-kalachakra) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-srishti-kalachakra/) | Interactive cosmology & astronomical timescale calculator exploring cosmic expansion, redshifts, and CMB |
 | **Shriradhakrishna Sanganaka** | [`shriradhakrishna-sanganaka`](https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sanganaka) | [Launch](https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sanganaka/) | Offline persistent browser PC (WASM) and user-owned cloud PC bridge |
 
 ---
 
 ## Core Capabilities & Media Modules
 
-* **Unified Ecosystem Command Center:** Visual launcher uniting all 8 Shri applications inside a native same-tab Keep-Alive workspace with category tags, trilingual descriptions, pin-to-favorites, online reachability pings, activity strip, and PWA install prompt.
-* **Global Instant Search & Shared Preferences:** Searches instantaneously across all 8 Shri apps, long-form videos, short clips, microblog posts, hashtags, and creator channels. Synchronizes language, Light/Dark/Grayscale theme, font scale, and playback defaults via `localStorage`.
+* **Unified Ecosystem Command Center:** Visual launcher uniting all 10 Shriradhakrishna applications inside a native same-tab Keep-Alive workspace with category tags, trilingual descriptions, pin-to-favorites, online reachability pings, activity strip, and PWA install prompt.
+* **Global Instant Search & Shared Preferences:** Searches instantaneously across all 10 Shriradhakrishna apps, long-form videos, short clips, microblog posts, hashtags, and creator channels. Synchronizes language, Light/Dark/Grayscale theme, font scale, and playback defaults via `localStorage`.
 * **Long-Form Video Sharing (`Video Channels`):** Category-filtered discovery grid, creator channel profiles, and a full **Theater Watch View** supporting local video files, direct `.mp4`/`.webm` stream URLs, offline procedural canvas playback demos, clickable **Chapter Timestamps**, playback speed (`0.5x`–`2.0x`), Picture-in-Picture, Theater Mode, `.vtt`/`.srt` subtitles, Watch Later queue, custom playlists, watch history with resume timestamps, likes, and threaded comments.
 * **Short-Form Vertical Video Feed (`Short Clips`):** Full-height **9:16 vertical scroll-snap feed** engineered for touch swiping on mobile and centered theater framing with keyboard Up/Down navigation on tablets. Includes a clean right-side action rail (like, comment drawer, bookmark, mute/unmute, speed, share card PNG), tap-to-pause/play, subtle scrubber, creator badge, expandable `#hashtag` captions, and seamless looping.
 * **Microblogging & Public Discourse (`Microblog`):** Clean chronological and topic-filtered timeline (Latest, Following, Bookmarks, Trending Tags) with zero algorithmic manipulation. Features a rich composer (500-character counter, `#hashtag` auto-linking, client-side canvas image compression, link preview cards, **2–4 option interactive polls**, and drafts), threaded replies, reposts/quote-posts, likes, bookmarks, and **1-tap shareable Post Card PNG** export.
