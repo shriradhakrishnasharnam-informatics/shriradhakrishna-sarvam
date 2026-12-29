@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/icons/shriradhakrishna-sarvam-logo.svg" width="144" height="144" alt="Shriradhakrishna Sarvam" />
+</p>
+
 # Shriradhakrishna Sarvam | श्रीराधाकृष्ण सर्वम्
 
 **Unified Super-App Shell, Ecosystem Launcher, and Decentralized Media & Microblogging PWA for the Shriradhakrishna Software Ecosystem**
@@ -111,7 +115,7 @@ Then open `http://localhost:8000` in your browser. Deploy directly from the repo
 ---
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/shriradhakrishnasharnam-informatics/.github/main/assets/shriradhakrishnasharnam-informatics-logo.svg" width="72" alt="Shriradhakrishnasharnam Informatics" />
+  <img src="./assets/org/shriradhakrishnasharnam-informatics-logo.svg" width="56" height="56" alt="Shriradhakrishnasharnam Informatics" />
   <p><strong>An Initiative of Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem</strong><br/>
   <span>श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स का एक उपक्रम • श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य उपक्रमः</span><br/>
   <strong>Jai Shriradhakrishna • जय श्रीराधाकृष्णः</strong></p>
