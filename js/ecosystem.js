@@ -211,6 +211,8 @@ window.ShriEcosystem = (() => {
     'shriradhakrishna-karyalaya',
     'shriradhakrishna-vittam',
     'shriradhakrishna-aarogyam',
+    'shriradhakrishna-anveshaka',
+    'shriradhakrishna-anveshaka-agni',
     'shriradhakrishna-sanganaka'
   ]);
 

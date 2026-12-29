@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v7-appicons';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v8-all11-themeorg';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,13 +19,18 @@ const CORE_ASSETS = [
   './assets/icons/shriradhakrishna-karyalaya-icon.svg',
   './assets/icons/shriradhakrishna-vittam-icon.svg',
   './assets/icons/shriradhakrishna-aarogyam-icon.svg',
+  './assets/icons/shriradhakrishna-anveshaka-icon.svg',
+  './assets/icons/shriradhakrishna-anveshaka-agni-icon.svg',
   './assets/icons/shriradhakrishna-sanganaka-icon.svg',
   './assets/icons/shriradhakrishna-naam-jaap-sadhana-icon.svg',
   './assets/icons/shriradhakrishna-srishti-kalachakra-icon.svg',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/org/shriradhakrishnasharnam-informatics-logo.svg',
+  './assets/org/shriradhakrishnasharnam-informatics-logo-dark.svg',
+  './assets/org/shriradhakrishnasharnam-informatics-logo-light.svg',
+  './assets/org/shriradhakrishnasharnam-informatics-logo-parchment.svg',
+  './assets/org/shriradhakrishnasharnam-informatics-logo-mono.svg',
   './css/theme.css',
   './css/layout.css',
   './css/modules.css',
