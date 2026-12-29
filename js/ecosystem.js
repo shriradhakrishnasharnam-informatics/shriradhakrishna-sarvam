@@ -202,6 +202,49 @@ window.ShriEcosystem = (() => {
     });
   }
 
+  const STAGED_APP_ICONS = new Set([
+    'shriradhakrishna-sarvam',
+    'shriradhakrishna-panchangam',
+    'shriradhakrishna-naam-jaap-sadhana',
+    'shriradhakrishna-srishti-kalachakra',
+    'shriradhakrishna-pratispardha',
+    'shriradhakrishna-karyalaya',
+    'shriradhakrishna-vittam',
+    'shriradhakrishna-aarogyam',
+    'shriradhakrishna-sanganaka'
+  ]);
+
+  function getAppIconUrl(appId) {
+    return STAGED_APP_ICONS.has(appId)
+      ? `./assets/icons/${appId}-icon.svg?v=20261229`
+      : '';
+  }
+
+  function renderAppIcon(app, baseClass = 'app-icon-tile', inlineStyle = '') {
+    const esc = window.ShriApp.esc;
+    const url = getAppIconUrl(app && app.id);
+    if (url) {
+      return `<span class="${baseClass} has-app-icon" style="${inlineStyle}" data-fallback-glyph="${esc(app.glyph)}" data-fallback-bg="${esc(app.color)}" aria-hidden="true"><img src="${esc(url)}" alt="" loading="lazy" decoding="async" /></span>`;
+    }
+    const bgStyle = baseClass === 'app-icon-tile'
+      ? `--app-accent:${esc(app.color)};${inlineStyle}`
+      : `background:${esc(app.color)};${inlineStyle}`;
+    return `<span class="${baseClass}" style="${bgStyle}" aria-hidden="true">${esc(app.glyph)}</span>`;
+  }
+
+  function bindIconFallbacks(root) {
+    if (!root) return;
+    root.querySelectorAll('.has-app-icon img').forEach((img) => {
+      img.addEventListener('error', () => {
+        const box = img.parentElement;
+        if (!box) return;
+        box.classList.remove('has-app-icon');
+        if (box.dataset.fallbackBg) box.style.background = box.dataset.fallbackBg;
+        box.textContent = box.dataset.fallbackGlyph || '';
+      }, { once: true });
+    });
+  }
+
   function renderAppCard(app, pinnedIds, runningIds) {
     const t = window.ShriI18n.t;
     const pick = window.ShriI18n.pick;
@@ -213,7 +256,7 @@ window.ShriEcosystem = (() => {
 
     return `<article class="app-card app-card-clickable ${isPinned ? 'pinned' : ''}" data-launch-card="${esc(app.id)}" role="button" tabindex="0" aria-label="${esc(t('openApp'))}: ${esc(pick(app.name))}">
       <div class="app-card-top">
-        <span class="app-icon-tile" style="--app-accent:${esc(app.color)}">${esc(app.glyph)}</span>
+        ${renderAppIcon(app, 'app-icon-tile')}
         <div class="app-card-title-wrap">
           <div class="app-card-title">${esc(pick(app.name))}${isRunning ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</div>
           <div class="app-card-cat">${esc(t(CAT_LABELS[app.category] || 'catAll'))}</div>
@@ -296,7 +339,7 @@ window.ShriEcosystem = (() => {
       ${installPrompt ? `
         <div class="pwa-banner">
           <div class="pwa-banner-info">
-            <img src="./assets/icons/shriradhakrishnasharnam-informatics-logo.svg" alt="Shriradhakrishnasharnam Informatics" width="40" height="40" style="border-radius:10px;object-fit:cover;">
+            <img src="./assets/icons/shriradhakrishna-sarvam-icon.svg?v=20261229" alt="Shriradhakrishna Sarvam" width="40" height="40" style="border-radius:10px;object-fit:cover;">
             <div>
               <strong>${esc(t('installTitle'))}</strong>
               <div class="field-hint">${esc(t('installSubtitle'))}</div>
@@ -339,7 +382,7 @@ window.ShriEcosystem = (() => {
         <div class="recent-strip" style="margin-bottom:1.25rem;">
           ${pinnedApps.map((app) => `
             <button type="button" class="recent-item-card launch-module-btn" data-module-id="${esc(app.id)}">
-              <span class="app-icon-tile" style="width:40px;height:40px;font-size:1.1rem;--app-accent:${esc(app.color)}">${esc(app.glyph)}</span>
+              ${renderAppIcon(app, 'app-icon-tile', 'width:40px;height:40px;font-size:1.1rem;')}
               <span style="min-width:0;flex:1;">
                 <strong style="display:block;font-size:var(--fs-sm);color:var(--text-primary);">${esc(pick(app.name))}${runningIds.includes(app.id) ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</strong>
                 <span class="field-hint">${esc(t(CAT_LABELS[app.category]))}</span>
@@ -451,11 +494,13 @@ window.ShriEcosystem = (() => {
     const dismissBtn = document.getElementById('pwaDismissBtn');
     if (dismissBtn) dismissBtn.addEventListener('click', () => window.ShriApp.dismissInstallBanner());
 
+    bindIconFallbacks(panel);
+
     // Kick off gentle initial ping once per session
     if (Object.keys(statusMap).length === 0) {
       pingAll();
     }
   }
 
-  return { APPS, render, pingAll };
+  return { APPS, render, pingAll, renderAppIcon, getAppIconUrl };
 })();

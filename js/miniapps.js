@@ -151,8 +151,18 @@ window.ShriMiniApps = (() => {
     const title = document.getElementById('maActiveTitle');
     const count = document.getElementById('maRunningCount');
     if (app && glyph && title) {
-      glyph.textContent = app.glyph;
-      glyph.style.background = app.color;
+      const iconUrl = window.ShriEcosystem && window.ShriEcosystem.getAppIconUrl
+        ? window.ShriEcosystem.getAppIconUrl(app.id)
+        : '';
+      if (iconUrl) {
+        glyph.classList.add('has-app-icon');
+        glyph.style.background = 'transparent';
+        glyph.innerHTML = `<img src="${esc(iconUrl)}" alt="" />`;
+      } else {
+        glyph.classList.remove('has-app-icon');
+        glyph.textContent = app.glyph;
+        glyph.style.background = app.color;
+      }
       title.textContent = pick(app.name);
     }
     if (count) {
@@ -215,13 +225,17 @@ window.ShriMiniApps = (() => {
 
     if (switcherOpen) {
       const runningIds = [...slots.keys()];
+      const iconFor = (a) => window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
+        ? window.ShriEcosystem.renderAppIcon(a, 'miniapp-active-glyph')
+        : `<span class="miniapp-active-glyph" style="background:${esc(a.color)}">${esc(a.glyph)}</span>`;
+
       const runningHtml = runningIds.map((id) => {
         const a = findApp(id);
         if (!a) return '';
         return `
           <div class="miniapp-dd-row">
             <button type="button" class="miniapp-dd-item ${id === activeAppId ? 'active' : ''}" data-ma-jump="${esc(id)}">
-              <span class="miniapp-active-glyph" style="background:${esc(a.color)}">${esc(a.glyph)}</span>
+              ${iconFor(a)}
               <span class="miniapp-dd-item-name">${esc(pick(a.name))}</span>
               ${id === activeAppId ? '<span class="status-dot online"></span>' : ''}
             </button>
@@ -232,7 +246,7 @@ window.ShriMiniApps = (() => {
       const otherApps = getApps().filter((a) => !slots.has(a.id));
       const allHtml = otherApps.map((a) => `
         <button type="button" class="miniapp-dd-item" data-ma-jump="${esc(a.id)}">
-          <span class="miniapp-active-glyph" style="background:${esc(a.color)}">${esc(a.glyph)}</span>
+          ${iconFor(a)}
           <span class="miniapp-dd-item-name">${esc(pick(a.name))}</span>
         </button>
       `).join('');
@@ -311,9 +325,13 @@ window.ShriMiniApps = (() => {
     slot.loadOverlay.hidden = slot.status !== 'loading';
     slot.errOverlay.hidden = slot.status !== 'error';
 
+    const overlayIcon = (sz, fsz) => window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
+      ? window.ShriEcosystem.renderAppIcon(app, 'miniapp-active-glyph', `width:${sz}px;height:${sz}px;font-size:${fsz};border-radius:14px;`)
+      : `<span class="miniapp-active-glyph" style="width:${sz}px;height:${sz}px;font-size:${fsz};border-radius:14px;background:${esc(app.color)}">${esc(app.glyph)}</span>`;
+
     if (slot.status === 'loading') {
       slot.loadOverlay.innerHTML = `
-        <span class="miniapp-active-glyph" style="width:52px;height:52px;font-size:1.45rem;border-radius:14px;background:${esc(app.color)}">${esc(app.glyph)}</span>
+        ${overlayIcon(52, '1.45rem')}
         <div class="miniapp-spinner" aria-hidden="true"></div>
         <strong style="font-family:var(--font-serif);font-size:var(--fs-md);">${esc(pick(app.name))}</strong>
         <p class="field-hint" style="max-width:340px;">${esc(t('loadingApp'))}</p>
@@ -329,7 +347,7 @@ window.ShriMiniApps = (() => {
     if (slot.status === 'error') {
       slot.errOverlay.innerHTML = `
         <div class="miniapp-fallback-card">
-          <span class="miniapp-active-glyph" style="width:54px;height:54px;font-size:1.5rem;border-radius:14px;background:${esc(app.color)}">${esc(app.glyph)}</span>
+          ${overlayIcon(54, '1.5rem')}
           <h2>${esc(t('appOfflineTitle'))}</h2>
           <p class="field-hint" style="font-size:var(--fs-sm);line-height:1.6;">${esc(t('appOfflineDesc'))}</p>
           <div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-top:0.35rem;">

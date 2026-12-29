@@ -1674,3 +1674,22 @@ body.miniapp-active.miniapp-focus-mode .miniapp-focus-peek {
   border-right-color: #333333;
 }
 
+
+/* SVG app icon tiles */
+.app-icon-tile.has-app-icon,
+.miniapp-active-glyph.has-app-icon,
+.avatar.has-app-icon {
+  background: transparent !important;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.app-icon-tile.has-app-icon img,
+.miniapp-active-glyph.has-app-icon img,
+.avatar.has-app-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}

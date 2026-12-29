@@ -411,8 +411,11 @@ window.ShriApp = (() => {
     if (apps.length) {
       html += `<div class="search-group-title">${esc(t('navHome'))}</div>`;
       apps.forEach((a) => {
+        const iconHtml = window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
+          ? window.ShriEcosystem.renderAppIcon(a, 'avatar avatar-sm')
+          : `<span class="avatar avatar-sm" style="background:${esc(a.color)}">${esc(a.glyph)}</span>`;
         html += `<button type="button" class="search-hit" data-hit-type="app" data-app-id="${esc(a.id)}">
-          <span class="avatar avatar-sm" style="background:${esc(a.color)}">${esc(a.glyph)}</span>
+          ${iconHtml}
           <span class="search-hit-body">
             <span class="search-hit-title">${esc(pick(a.name))}</span>
             <span class="search-hit-meta">${esc(pick(a.desc))}</span>
