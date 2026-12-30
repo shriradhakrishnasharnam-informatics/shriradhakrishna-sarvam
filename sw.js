@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v9-divya-chaturanga';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v10-connect';
 const CORE_ASSETS = [
   './',
   './index.html',
