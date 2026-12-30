@@ -29,7 +29,7 @@ window.ShriMiniApps = (() => {
   };
 
   function getApps() {
-    return window.ShriEcosystem ? window.ShriEcosystem.APPS : [];
+    return window.ShriradhakrishnaEcosystem ? window.ShriradhakrishnaEcosystem.APPS : [];
   }
 
   function findApp(appId) {
@@ -80,7 +80,7 @@ window.ShriMiniApps = (() => {
 
     document.getElementById('maBackBtn').addEventListener('click', () => {
       closeMenus();
-      if (window.ShriApp) window.ShriApp.exitMiniAppViaBack();
+      if (window.ShriradhakrishnaApp) window.ShriradhakrishnaApp.exitMiniAppViaBack();
     });
 
     document.getElementById('maSwitcherBtn').addEventListener('click', (e) => {
@@ -140,8 +140,8 @@ window.ShriMiniApps = (() => {
   }
 
   function updateBarLabels() {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
     const app = activeAppId ? findApp(activeAppId) : null;
 
     const backLbl = document.getElementById('maBackLabel');
@@ -151,8 +151,8 @@ window.ShriMiniApps = (() => {
     const title = document.getElementById('maActiveTitle');
     const count = document.getElementById('maRunningCount');
     if (app && glyph && title) {
-      const iconUrl = window.ShriEcosystem && window.ShriEcosystem.getAppIconUrl
-        ? window.ShriEcosystem.getAppIconUrl(app.id)
+      const iconUrl = window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.getAppIconUrl
+        ? window.ShriradhakrishnaEcosystem.getAppIconUrl(app.id)
         : '';
       if (iconUrl) {
         glyph.classList.add('has-app-icon');
@@ -209,9 +209,9 @@ window.ShriMiniApps = (() => {
   }
 
   function renderMenus() {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
     const sw = document.getElementById('maSwitcherMenu');
     const ov = document.getElementById('maOverflowMenu');
     const swBtn = document.getElementById('maSwitcherBtn');
@@ -225,8 +225,8 @@ window.ShriMiniApps = (() => {
 
     if (switcherOpen) {
       const runningIds = [...slots.keys()];
-      const iconFor = (a) => window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
-        ? window.ShriEcosystem.renderAppIcon(a, 'miniapp-active-glyph')
+      const iconFor = (a) => window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.renderAppIcon
+        ? window.ShriradhakrishnaEcosystem.renderAppIcon(a, 'miniapp-active-glyph')
         : `<span class="miniapp-active-glyph" style="background:${esc(a.color)}">${esc(a.glyph)}</span>`;
 
       const runningHtml = runningIds.map((id) => {
@@ -261,7 +261,7 @@ window.ShriMiniApps = (() => {
       sw.querySelectorAll('[data-ma-jump]').forEach((btn) => {
         btn.addEventListener('click', () => {
           closeMenus();
-          window.ShriApp.openMiniApp(btn.dataset.maJump);
+          window.ShriradhakrishnaApp.openMiniApp(btn.dataset.maJump);
         });
       });
 
@@ -275,13 +275,13 @@ window.ShriMiniApps = (() => {
 
     if (overflowOpen) {
       const app = activeAppId ? findApp(activeAppId) : null;
-      const curLang = window.ShriI18n.getLang();
+      const curLang = window.ShriradhakrishnaI18n.getLang();
       const curTheme = document.documentElement.dataset.theme || 'light';
       const themeLabel = curTheme === 'dark' ? t('themeDark') : (curTheme === 'grayscale' ? t('themeGray') : t('themeLight'));
       ov.innerHTML = `
         <button type="button" class="miniapp-dd-item" id="maOvReload">${ICONS.reload} <span class="miniapp-dd-item-name">${esc(t('reloadApp'))}</span></button>
         <button type="button" class="miniapp-dd-item" id="maOvFocus">${focusMode ? ICONS.compress : ICONS.expand} <span class="miniapp-dd-item-name">${esc(t(focusMode ? 'exitFocusMode' : 'focusMode'))}</span></button>
-        <button type="button" class="miniapp-dd-item" id="maOvTheme">${window.ShriApp.ICONS.contrast} <span class="miniapp-dd-item-name">${esc(themeLabel)}</span></button>
+        <button type="button" class="miniapp-dd-item" id="maOvTheme">${window.ShriradhakrishnaApp.ICONS.contrast} <span class="miniapp-dd-item-name">${esc(themeLabel)}</span></button>
         <div style="display:flex;gap:4px;padding:0.35rem 0.45rem;">
           <button type="button" class="lang-btn ${curLang === 'hi' ? 'active' : ''}" style="flex:1;border:1px solid var(--border-subtle);" data-ma-lang="hi">हिन्दी</button>
           <button type="button" class="lang-btn ${curLang === 'en' ? 'active' : ''}" style="flex:1;border:1px solid var(--border-subtle);" data-ma-lang="en">EN</button>
@@ -298,14 +298,14 @@ window.ShriMiniApps = (() => {
       if (tBtn) tBtn.addEventListener('click', () => {
         const themes = ['light', 'dark', 'grayscale'];
         const next = themes[(themes.indexOf(curTheme) + 1) % themes.length];
-        window.ShriApp.applyTheme(next);
-        window.ShriDB.savePrefs({ theme: next });
+        window.ShriradhakrishnaApp.applyTheme(next);
+        window.ShriradhakrishnaDB.savePrefs({ theme: next });
         renderMenus();
       });
       ov.querySelectorAll('[data-ma-lang]').forEach((lb) => {
         lb.addEventListener('click', () => {
-          window.ShriI18n.setLang(lb.dataset.maLang);
-          window.ShriApp.refreshAllLanguage();
+          window.ShriradhakrishnaI18n.setLang(lb.dataset.maLang);
+          window.ShriradhakrishnaApp.refreshAllLanguage();
           renderMenus();
         });
       });
@@ -317,16 +317,16 @@ window.ShriMiniApps = (() => {
   }
 
   function updateSlotOverlays(slot) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
     const app = slot.app;
 
     slot.loadOverlay.hidden = slot.status !== 'loading';
     slot.errOverlay.hidden = slot.status !== 'error';
 
-    const overlayIcon = (sz, fsz) => window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
-      ? window.ShriEcosystem.renderAppIcon(app, 'miniapp-active-glyph', `width:${sz}px;height:${sz}px;font-size:${fsz};border-radius:14px;`)
+    const overlayIcon = (sz, fsz) => window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.renderAppIcon
+      ? window.ShriradhakrishnaEcosystem.renderAppIcon(app, 'miniapp-active-glyph', `width:${sz}px;height:${sz}px;font-size:${fsz};border-radius:14px;`)
       : `<span class="miniapp-active-glyph" style="width:${sz}px;height:${sz}px;font-size:${fsz};border-radius:14px;background:${esc(app.color)}">${esc(app.glyph)}</span>`;
 
     if (slot.status === 'loading') {
@@ -360,7 +360,7 @@ window.ShriMiniApps = (() => {
       const retry = slot.errOverlay.querySelector('[data-slot-retry]');
       if (retry) retry.addEventListener('click', () => reload(app.id));
       const home = slot.errOverlay.querySelector('[data-slot-home]');
-      if (home) home.addEventListener('click', () => window.ShriApp.exitMiniAppViaBack());
+      if (home) home.addEventListener('click', () => window.ShriradhakrishnaApp.exitMiniAppViaBack());
     }
   }
 
@@ -410,7 +410,7 @@ window.ShriMiniApps = (() => {
 
     const iframeEl = document.createElement('iframe');
     iframeEl.className = 'miniapp-iframe';
-    iframeEl.title = window.ShriI18n.pick(app.name);
+    iframeEl.title = window.ShriradhakrishnaI18n.pick(app.name);
     iframeEl.setAttribute('loading', 'eager');
     iframeEl.setAttribute('allow', 'clipboard-read; clipboard-write; fullscreen; camera; microphone; geolocation');
     iframeEl.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
@@ -513,9 +513,9 @@ window.ShriMiniApps = (() => {
     if (wasActive) {
       const remaining = [...slots.keys()];
       if (remaining.length > 0) {
-        window.ShriApp.openMiniApp(remaining[remaining.length - 1], { replaceHistory: true });
+        window.ShriradhakrishnaApp.openMiniApp(remaining[remaining.length - 1], { replaceHistory: true });
       } else {
-        window.ShriApp.exitMiniAppViaBack();
+        window.ShriradhakrishnaApp.exitMiniAppViaBack();
       }
     } else {
       updateBarLabels();
@@ -527,7 +527,7 @@ window.ShriMiniApps = (() => {
     return {
       source: 'shriradhakrishna-sarvam',
       type: 'SHRI_SYNC',
-      lang: window.ShriI18n.getLang(),
+      lang: window.ShriradhakrishnaI18n.getLang(),
       theme: document.documentElement.dataset.theme || 'light',
       fontScale: document.documentElement.dataset.fontScale || 'md',
       ts: Date.now()

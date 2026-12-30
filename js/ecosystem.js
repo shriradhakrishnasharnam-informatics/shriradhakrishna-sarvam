@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriEcosystem = (() => {
+window.ShriradhakrishnaEcosystem = (() => {
   const APPS = [
     {
       id: 'shriradhakrishna-panchangam',
@@ -212,7 +212,7 @@ window.ShriEcosystem = (() => {
   }
 
   function updateStatusDom(appId) {
-    const t = window.ShriI18n.t;
+    const t = window.ShriradhakrishnaI18n.t;
     const st = statusMap[appId] || (navigator.onLine ? 'online' : 'offline');
     document.querySelectorAll(`[data-ping-app="${appId}"]`).forEach((el) => {
       const dot = el.querySelector('.status-dot');
@@ -248,7 +248,7 @@ window.ShriEcosystem = (() => {
   }
 
   function renderAppIcon(app, baseClass = 'app-icon-tile', inlineStyle = '') {
-    const esc = window.ShriApp.esc;
+    const esc = window.ShriradhakrishnaApp.esc;
     const url = getAppIconUrl(app && app.id);
     if (url) {
       return `<span class="${baseClass} has-app-icon" style="${inlineStyle}" data-fallback-glyph="${esc(app.glyph)}" data-fallback-bg="${esc(app.color)}" aria-hidden="true"><img src="${esc(url)}" alt="" loading="lazy" decoding="async" /></span>`;
@@ -273,9 +273,9 @@ window.ShriEcosystem = (() => {
   }
 
   function renderAppCard(app, pinnedIds, runningIds) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
     const isPinned = pinnedIds.includes(app.id);
     const isRunning = runningIds.includes(app.id);
     const st = statusMap[app.id] || (navigator.onLine ? 'online' : 'offline');
@@ -289,7 +289,7 @@ window.ShriEcosystem = (() => {
           <div class="app-card-cat">${esc(t(CAT_LABELS[app.category] || 'catAll'))}</div>
         </div>
         <button type="button" class="app-pin-btn ${isPinned ? 'active' : ''}" data-pin-id="${esc(app.id)}" title="${esc(t(isPinned ? 'unpinApp' : 'pinApp'))}" aria-label="${esc(t(isPinned ? 'unpinApp' : 'pinApp'))}">
-          ${window.ShriApp.ICONS.pin}
+          ${window.ShriradhakrishnaApp.ICONS.pin}
         </button>
       </div>
       <p class="app-card-desc">${esc(pick(app.desc))}</p>
@@ -299,7 +299,7 @@ window.ShriEcosystem = (() => {
           <span class="status-text">${esc(stLabel)}</span>
         </span>
         <button type="button" class="btn btn-primary btn-sm launch-module-btn" data-module-id="${esc(app.id)}">
-          ${esc(t('openApp'))} ${window.ShriApp.ICONS.arrowRight}
+          ${esc(t('openApp'))} ${window.ShriradhakrishnaApp.ICONS.arrowRight}
         </button>
       </div>
     </article>`;
@@ -308,22 +308,22 @@ window.ShriEcosystem = (() => {
   async function render() {
     const panel = document.getElementById('view-home');
     if (!panel) return;
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     const pinnedIds = Array.isArray(prefs.pinnedApps) ? prefs.pinnedApps : [];
 
     const [videos, clips, posts, feeds, history] = await Promise.all([
-      window.ShriDB.getAll('videos'),
-      window.ShriDB.getAll('clips'),
-      window.ShriDB.getAll('posts'),
-      window.ShriDB.getAll('feeds'),
-      window.ShriDB.getAll('history')
+      window.ShriradhakrishnaDB.getAll('videos'),
+      window.ShriradhakrishnaDB.getAll('clips'),
+      window.ShriradhakrishnaDB.getAll('posts'),
+      window.ShriradhakrishnaDB.getAll('feeds'),
+      window.ShriradhakrishnaDB.getAll('history')
     ]);
 
     const hasDemo = videos.some((v) => v.isDemo) || posts.some((p) => p.isDemo) || clips.some((c) => c.isDemo);
-    const installPrompt = window.ShriApp.getInstallPrompt();
+    const installPrompt = window.ShriradhakrishnaApp.getInstallPrompt();
 
     const filteredApps = APPS.filter((a) => {
       if (activeCat === 'all') return true;
@@ -340,13 +340,13 @@ window.ShriEcosystem = (() => {
         type: 'video',
         id: h.videoId || h.id,
         title: pick(h.title),
-        meta: `${t('resumeFrom')} ${window.ShriApp.formatDuration(h.positionSec || 0)}`
+        meta: `${t('resumeFrom')} ${window.ShriradhakrishnaApp.formatDuration(h.positionSec || 0)}`
       })),
       ...posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 3).map((p) => ({
         type: 'post',
         id: p.id,
         title: pick(p.text).slice(0, 68),
-        meta: `${p.channelHandle} · ${window.ShriI18n.formatRelative(p.createdAt)}`
+        meta: `${p.channelHandle} · ${window.ShriradhakrishnaI18n.formatRelative(p.createdAt)}`
       }))
     ].slice(0, 4);
 
@@ -414,7 +414,7 @@ window.ShriEcosystem = (() => {
                 <strong style="display:block;font-size:var(--fs-sm);color:var(--text-primary);">${esc(pick(app.name))}${runningIds.includes(app.id) ? `<span class="app-card-running-pill">${esc(t('runningBadge'))}</span>` : ''}</strong>
                 <span class="field-hint">${esc(t(CAT_LABELS[app.category]))}</span>
               </span>
-              ${window.ShriApp.ICONS.arrowRight}
+              ${window.ShriradhakrishnaApp.ICONS.arrowRight}
             </button>
           `).join('')}
         </div>
@@ -464,9 +464,9 @@ window.ShriEcosystem = (() => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const id = btn.dataset.pinId;
-        const cur = window.ShriDB.getPrefs().pinnedApps || [];
+        const cur = window.ShriradhakrishnaDB.getPrefs().pinnedApps || [];
         const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
-        window.ShriDB.savePrefs({ pinnedApps: next });
+        window.ShriradhakrishnaDB.savePrefs({ pinnedApps: next });
         render();
       });
     });
@@ -495,9 +495,9 @@ window.ShriEcosystem = (() => {
     panel.querySelectorAll('[data-recent-type]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn.dataset.recentType === 'video') {
-          window.ShriApp.navigate('videos', { watchId: btn.dataset.recentId });
+          window.ShriradhakrishnaApp.navigate('videos', { watchId: btn.dataset.recentId });
         } else {
-          window.ShriApp.navigate('microblog');
+          window.ShriradhakrishnaApp.navigate('microblog');
         }
       });
     });
@@ -506,20 +506,20 @@ window.ShriEcosystem = (() => {
     if (pingBtn) pingBtn.addEventListener('click', pingAll);
 
     const studioBtn = document.getElementById('ecoOpenStudioBtn');
-    if (studioBtn) studioBtn.addEventListener('click', () => window.ShriApp.navigate('studio'));
+    if (studioBtn) studioBtn.addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio'));
 
     const demoBtn = document.getElementById('ecoManageDemoBtn');
-    if (demoBtn) demoBtn.addEventListener('click', () => window.ShriApp.navigate('vault'));
+    if (demoBtn) demoBtn.addEventListener('click', () => window.ShriradhakrishnaApp.navigate('vault'));
 
     const installBtn = document.getElementById('pwaInstallBtn');
     if (installBtn) {
       installBtn.addEventListener('click', async () => {
-        await window.ShriApp.triggerInstall();
+        await window.ShriradhakrishnaApp.triggerInstall();
         render();
       });
     }
     const dismissBtn = document.getElementById('pwaDismissBtn');
-    if (dismissBtn) dismissBtn.addEventListener('click', () => window.ShriApp.dismissInstallBanner());
+    if (dismissBtn) dismissBtn.addEventListener('click', () => window.ShriradhakrishnaApp.dismissInstallBanner());
 
     bindIconFallbacks(panel);
 

@@ -1341,7 +1341,7 @@
   };
 
   function lang() {
-    if (global.ShriI18n && global.ShriI18n.getLang) return global.ShriI18n.getLang();
+    if (global.ShriradhakrishnaI18n && global.ShriradhakrishnaI18n.getLang) return global.ShriradhakrishnaI18n.getLang();
     return 'hi';
   }
 
@@ -1350,7 +1350,7 @@
   }
 
   function esc(str) {
-    if (global.ShriApp && global.ShriApp.esc) return global.ShriApp.esc(str);
+    if (global.ShriradhakrishnaApp && global.ShriradhakrishnaApp.esc) return global.ShriradhakrishnaApp.esc(str);
     return String(str ?? '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
@@ -1360,7 +1360,7 @@
   }
 
   function toast(msg, type = 'info') {
-    if (global.ShriApp && global.ShriApp.toast) global.ShriApp.toast(msg, type);
+    if (global.ShriradhakrishnaApp && global.ShriradhakrishnaApp.toast) global.ShriradhakrishnaApp.toast(msg, type);
   }
 
   function loadPrefs() {
@@ -1798,15 +1798,15 @@
         </ul>
       </div>
     `;
-    if (global.ShriApp && global.ShriApp.openModal) {
-      global.ShriApp.openModal({
+    if (global.ShriradhakrishnaApp && global.ShriradhakrishnaApp.openModal) {
+      global.ShriradhakrishnaApp.openModal({
         title: d.rulesTitle,
         bodyHtml,
         large: true,
         footerHtml: `<button type="button" class="btn btn-primary btn-sm" id="chRulesCloseBtn">${esc(d.close)}</button>`,
         onMount: () => {
           const btn = document.getElementById('chRulesCloseBtn');
-          if (btn) btn.addEventListener('click', () => global.ShriApp.closeModal());
+          if (btn) btn.addEventListener('click', () => global.ShriradhakrishnaApp.closeModal());
         }
       });
     }
@@ -2488,8 +2488,8 @@
         return;
       }
       const pgn = engine.exportPGN();
-      if (global.ShriApp && global.ShriApp.downloadFile) {
-        global.ShriApp.downloadFile('shriradhakrishna-divya-chaturanga.pgn', pgn, 'application/x-chess-pgn');
+      if (global.ShriradhakrishnaApp && global.ShriradhakrishnaApp.downloadFile) {
+        global.ShriradhakrishnaApp.downloadFile('shriradhakrishna-divya-chaturanga.pgn', pgn, 'application/x-chess-pgn');
       }
     });
   }
@@ -2516,7 +2516,7 @@
     TEXT
   };
 
-  global.ShriChess = api;
+  global.ShriradhakrishnaChess = api;
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   }

@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriI18n = (() => {
+window.ShriradhakrishnaI18n = (() => {
   const LANG_KEY = 'shri_sarvam_lang';
   const SUPPORTED = ['hi', 'en', 'sa'];
 

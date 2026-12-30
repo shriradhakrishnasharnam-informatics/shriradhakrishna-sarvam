@@ -22,7 +22,7 @@ window.ShriMicroblog = (() => {
   }
 
   function linkifyPostText(text) {
-    const esc = window.ShriApp.esc;
+    const esc = window.ShriradhakrishnaApp.esc;
     return esc(text).replace(/(#[\p{L}\p{N}_]+)/gu, (tag) =>
       `<button type="button" class="hashtag-link" data-mb-tag="${esc(tag)}">${esc(tag)}</button>`
     );
@@ -57,9 +57,9 @@ window.ShriMicroblog = (() => {
   }
 
   function renderPostCard(post, commentsByPost, prefs) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
     const isLiked = (prefs.likedPosts || []).includes(post.id);
     const isReposted = (prefs.repostedPosts || []).includes(post.id);
     const isBookmarked = (prefs.bookmarkedPosts || []).includes(post.id);
@@ -119,14 +119,14 @@ window.ShriMicroblog = (() => {
           <div class="comment-item">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
               <strong style="font-size:var(--fs-xs);">${esc(r.authorName)} <span class="field-hint">${esc(r.authorHandle)}</span></strong>
-              <span class="field-hint">${esc(window.ShriI18n.formatRelative(r.createdAt))}</span>
+              <span class="field-hint">${esc(window.ShriradhakrishnaI18n.formatRelative(r.createdAt))}</span>
             </div>
             <div style="font-size:var(--fs-sm);">${esc(pick(r.text))}</div>
             <div><button type="button" class="post-action-btn" data-subreply-btn="${esc(r.id)}" data-post-id="${esc(post.id)}">${esc(t('reply'))}</button></div>
             <div class="comment-replies" id="mbSub-${esc(r.id)}">
               ${(byParent[r.id] || []).map((sr) => `
                 <div class="comment-item" style="background:var(--bg-surface);">
-                  <strong style="font-size:var(--fs-xs);">${esc(sr.authorName)} <span class="field-hint">${esc(sr.authorHandle)} · ${esc(window.ShriI18n.formatRelative(sr.createdAt))}</span></strong>
+                  <strong style="font-size:var(--fs-xs);">${esc(sr.authorName)} <span class="field-hint">${esc(sr.authorHandle)} · ${esc(window.ShriradhakrishnaI18n.formatRelative(sr.createdAt))}</span></strong>
                   <div style="font-size:var(--fs-sm);">${esc(pick(sr.text))}</div>
                 </div>
               `).join('')}
@@ -137,14 +137,14 @@ window.ShriMicroblog = (() => {
 
     return `
       <article class="post-card" id="postCard-${esc(post.id)}">
-        ${isReposted ? `<div class="post-repost-banner">${window.ShriApp.ICONS.repost} ${esc(t('mbReposted'))}</div>` : ''}
+        ${isReposted ? `<div class="post-repost-banner">${window.ShriradhakrishnaApp.ICONS.repost} ${esc(t('mbReposted'))}</div>` : ''}
         <div class="post-header">
-          ${window.ShriApp.avatarHtml(post.channelName, post.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
+          ${window.ShriradhakrishnaApp.avatarHtml(post.channelName, post.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
           <div class="post-author-wrap">
             <div class="post-author-name">${esc(post.channelName)}</div>
-            <div class="post-author-meta">${esc(post.channelHandle)} · ${esc(window.ShriI18n.formatRelative(post.createdAt))}</div>
+            <div class="post-author-meta">${esc(post.channelHandle)} · ${esc(window.ShriradhakrishnaI18n.formatRelative(post.createdAt))}</div>
           </div>
-          ${post.isLocal && !post.isDemo ? `<button type="button" class="btn btn-ghost btn-icon" data-del-post="${esc(post.id)}" title="${esc(t('mbDelete'))}" aria-label="${esc(t('mbDelete'))}">${window.ShriApp.ICONS.trash}</button>` : ''}
+          ${post.isLocal && !post.isDemo ? `<button type="button" class="btn btn-ghost btn-icon" data-del-post="${esc(post.id)}" title="${esc(t('mbDelete'))}" aria-label="${esc(t('mbDelete'))}">${window.ShriradhakrishnaApp.ICONS.trash}</button>` : ''}
         </div>
         <div class="post-body">${linkifyPostText(postText)}</div>
         ${post.image ? `<img class="post-image" src="${esc(post.image)}" alt="" loading="lazy">` : ''}
@@ -153,25 +153,25 @@ window.ShriMicroblog = (() => {
         ${quoteHtml}
         <div class="post-actions">
           <button type="button" class="post-action-btn ${threadOpen ? 'active' : ''}" data-thread-toggle="${esc(post.id)}">
-            ${window.ShriApp.ICONS.comment} <span>${replies.length}</span>
+            ${window.ShriradhakrishnaApp.ICONS.comment} <span>${replies.length}</span>
           </button>
           <button type="button" class="post-action-btn ${isReposted ? 'active' : ''}" data-repost-post="${esc(post.id)}">
-            ${window.ShriApp.ICONS.repost} <span>${(post.reposts || 0) + (isReposted ? 1 : 0)}</span>
+            ${window.ShriradhakrishnaApp.ICONS.repost} <span>${(post.reposts || 0) + (isReposted ? 1 : 0)}</span>
           </button>
           <button type="button" class="post-action-btn" data-quote-post="${esc(post.id)}">
-            ${window.ShriApp.ICONS.quote} <span class="hide-xs">${esc(t('mbQuote'))}</span>
+            ${window.ShriradhakrishnaApp.ICONS.quote} <span class="hide-xs">${esc(t('mbQuote'))}</span>
           </button>
           <button type="button" class="post-action-btn ${isLiked ? 'active' : ''}" data-like-post="${esc(post.id)}">
-            ${window.ShriApp.ICONS.heart} <span>${(post.likes || 0) + (isLiked ? 1 : 0)}</span>
+            ${window.ShriradhakrishnaApp.ICONS.heart} <span>${(post.likes || 0) + (isLiked ? 1 : 0)}</span>
           </button>
           <button type="button" class="post-action-btn ${isBookmarked ? 'active' : ''}" data-bm-post="${esc(post.id)}" title="${esc(t(isBookmarked ? 'mbBookmarked' : 'mbBookmark'))}">
-            ${window.ShriApp.ICONS.bookmark}
+            ${window.ShriradhakrishnaApp.ICONS.bookmark}
           </button>
           <button type="button" class="post-action-btn" data-copy-post="${esc(post.id)}" title="${esc(t('mbCopy'))}">
-            ${window.ShriApp.ICONS.copy}
+            ${window.ShriradhakrishnaApp.ICONS.copy}
           </button>
           <button type="button" class="post-action-btn" data-card-post="${esc(post.id)}">
-            ${window.ShriApp.ICONS.share} <span>${esc(t('mbShareCard'))}</span>
+            ${window.ShriradhakrishnaApp.ICONS.share} <span>${esc(t('mbShareCard'))}</span>
           </button>
         </div>
         ${threadHtml}
@@ -179,11 +179,11 @@ window.ShriMicroblog = (() => {
   }
 
   function openQuoteModal(post) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
 
-    window.ShriApp.openModal({
+    window.ShriradhakrishnaApp.openModal({
       title: t('mbQuoteTitle'),
       bodyHtml: `
         <div class="field" style="margin-bottom:0.85rem;">
@@ -197,13 +197,13 @@ window.ShriMicroblog = (() => {
         <button type="button" class="btn btn-sm" id="quoteCancelBtn">${esc(t('cancelBtn'))}</button>
         <button type="button" class="btn btn-primary btn-sm" id="quotePublishBtn">${esc(t('mbPublish'))}</button>`,
       onMount: (bodyEl, footerEl) => {
-        footerEl.querySelector('#quoteCancelBtn').addEventListener('click', window.ShriApp.closeModal);
+        footerEl.querySelector('#quoteCancelBtn').addEventListener('click', window.ShriradhakrishnaApp.closeModal);
         footerEl.querySelector('#quotePublishBtn').addEventListener('click', async () => {
           const val = bodyEl.querySelector('#quoteCommentInput').value.trim();
           if (!val) return;
-          const p = window.ShriDB.getPrefs().profile;
+          const p = window.ShriradhakrishnaDB.getPrefs().profile;
           await window.ShriAdapter.upsert('posts', {
-            id: window.ShriDB.uid('post'),
+            id: window.ShriradhakrishnaDB.uid('post'),
             channelName: p.name,
             channelHandle: p.handle,
             text: val,
@@ -220,7 +220,7 @@ window.ShriMicroblog = (() => {
             isDemo: false,
             createdAt: new Date().toISOString()
           });
-          window.ShriApp.closeModal();
+          window.ShriradhakrishnaApp.closeModal();
           render();
         });
       }
@@ -238,14 +238,14 @@ window.ShriMicroblog = (() => {
       openThreads.add(opts.highlightPostId);
     }
 
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     const [posts, allComments, channels] = await Promise.all([
-      window.ShriDB.getAll('posts'),
-      window.ShriDB.getAll('comments'),
-      window.ShriDB.getAll('channels')
+      window.ShriradhakrishnaDB.getAll('posts'),
+      window.ShriradhakrishnaDB.getAll('comments'),
+      window.ShriradhakrishnaDB.getAll('channels')
     ]);
 
     posts.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -294,7 +294,7 @@ window.ShriMicroblog = (() => {
           <!-- Rich Micro-Post Composer -->
           <div class="composer-card">
             <div class="composer-row">
-              ${window.ShriApp.avatarHtml(prefs.profile.name, prefs.profile.avatar)}
+              ${window.ShriradhakrishnaApp.avatarHtml(prefs.profile.name, prefs.profile.avatar)}
               <textarea class="textarea" id="mbComposerText" maxlength="${MAX_CHARS}" placeholder="${esc(t('mbComposerPlaceholder'))}"></textarea>
             </div>
 
@@ -326,11 +326,11 @@ window.ShriMicroblog = (() => {
             <div class="composer-tools">
               <div class="composer-tool-btns">
                 <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
-                  ${window.ShriApp.ICONS.image} ${esc(t('mbAttachImage'))}
+                  ${window.ShriradhakrishnaApp.ICONS.image} ${esc(t('mbAttachImage'))}
                   <input type="file" id="mbImageInput" accept="image/*" hidden>
                 </label>
-                <button type="button" class="btn btn-sm btn-ghost" id="mbToggleLinkBtn">${window.ShriApp.ICONS.link} ${esc(t('mbAddLink'))}</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="mbTogglePollBtn">${window.ShriApp.ICONS.poll} ${esc(t('mbAddPoll'))}</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="mbToggleLinkBtn">${window.ShriradhakrishnaApp.ICONS.link} ${esc(t('mbAddLink'))}</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="mbTogglePollBtn">${window.ShriradhakrishnaApp.ICONS.poll} ${esc(t('mbAddPoll'))}</button>
                 <button type="button" class="btn btn-sm btn-ghost" id="mbSaveDraftBtn">${esc(t('mbSaveDraft'))}</button>
                 ${prefs.postDraft ? `<button type="button" class="btn btn-sm" id="mbLoadDraftBtn">${esc(t('mbLoadDraft'))}</button>` : ''}
               </div>
@@ -374,7 +374,7 @@ window.ShriMicroblog = (() => {
             ${channels.map((ch) => {
               const isFol = following.has(ch.handle);
               return `<div style="display:flex;align-items:center;gap:0.55rem;">
-                ${window.ShriApp.avatarHtml(ch.name, ch.avatar, 'avatar-sm')}
+                ${window.ShriradhakrishnaApp.avatarHtml(ch.name, ch.avatar, 'avatar-sm')}
                 <div style="min-width:0;flex:1;">
                   <div style="font-size:var(--fs-xs);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ch.name)}</div>
                   <div class="field-hint">${esc(ch.handle)}</div>
@@ -403,13 +403,13 @@ window.ShriMicroblog = (() => {
       if (!file) return;
       try {
         composerImage = await compressImage(file);
-        window.ShriApp.toast(t('mbImageCompressed'), 'success');
+        window.ShriradhakrishnaApp.toast(t('mbImageCompressed'), 'success');
         const savedVal = txtEl.value;
         await render();
         const restored = document.getElementById('mbComposerText');
         if (restored) { restored.value = savedVal; restored.dispatchEvent(new Event('input')); }
       } catch (_) {
-        window.ShriApp.toast(t('errorGeneric'), 'error');
+        window.ShriradhakrishnaApp.toast(t('errorGeneric'), 'error');
       }
     });
 
@@ -444,25 +444,25 @@ window.ShriMicroblog = (() => {
     });
 
     document.getElementById('mbSaveDraftBtn').addEventListener('click', () => {
-      window.ShriDB.savePrefs({ postDraft: { text: txtEl.value, image: composerImage } });
-      window.ShriApp.toast(t('mbDraftSaved'), 'success');
+      window.ShriradhakrishnaDB.savePrefs({ postDraft: { text: txtEl.value, image: composerImage } });
+      window.ShriradhakrishnaApp.toast(t('mbDraftSaved'), 'success');
       render();
     });
 
     const loadDraftBtn = document.getElementById('mbLoadDraftBtn');
     if (loadDraftBtn) loadDraftBtn.addEventListener('click', () => {
-      const d = window.ShriDB.getPrefs().postDraft;
+      const d = window.ShriradhakrishnaDB.getPrefs().postDraft;
       if (!d) return;
       txtEl.value = d.text || '';
       composerImage = d.image || '';
       updateCount();
-      window.ShriApp.toast(t('mbDraftLoaded'));
+      window.ShriradhakrishnaApp.toast(t('mbDraftLoaded'));
     });
 
     document.getElementById('mbPublishBtn').addEventListener('click', async () => {
       const body = txtEl.value.trim();
       if (!body) return;
-      const curPrefs = window.ShriDB.getPrefs();
+      const curPrefs = window.ShriradhakrishnaDB.getPrefs();
       let linkPreview = null;
       if (showLinkBuilder) {
         const u = document.getElementById('mbLinkUrl')?.value.trim();
@@ -485,7 +485,7 @@ window.ShriMicroblog = (() => {
       }
 
       await window.ShriAdapter.upsert('posts', {
-        id: window.ShriDB.uid('post'),
+        id: window.ShriradhakrishnaDB.uid('post'),
         channelName: curPrefs.profile.name,
         channelHandle: curPrefs.profile.handle,
         text: body,
@@ -502,7 +502,7 @@ window.ShriMicroblog = (() => {
       composerImage = '';
       showPollBuilder = false;
       showLinkBuilder = false;
-      window.ShriDB.savePrefs({ postDraft: null });
+      window.ShriradhakrishnaDB.savePrefs({ postDraft: null });
       activeTab = 'latest';
       activeTag = '';
       render();
@@ -530,8 +530,8 @@ window.ShriMicroblog = (() => {
 
     panel.querySelectorAll('[data-mb-follow]').forEach((b) => b.addEventListener('click', () => {
       const h = b.dataset.mbFollow;
-      const cur = window.ShriDB.getPrefs().followingChannels || [];
-      window.ShriDB.savePrefs({
+      const cur = window.ShriradhakrishnaDB.getPrefs().followingChannels || [];
+      window.ShriradhakrishnaDB.savePrefs({
         followingChannels: cur.includes(h) ? cur.filter((x) => x !== h) : [...cur, h]
       });
       render();
@@ -541,30 +541,30 @@ window.ShriMicroblog = (() => {
     panel.querySelectorAll('[data-poll-post]').forEach((btn) => btn.addEventListener('click', () => {
       const pid = btn.dataset.pollPost;
       const idx = Number(btn.dataset.pollIdx);
-      const curVotes = { ...(window.ShriDB.getPrefs().pollVotes || {}) };
+      const curVotes = { ...(window.ShriradhakrishnaDB.getPrefs().pollVotes || {}) };
       curVotes[pid] = idx;
-      window.ShriDB.savePrefs({ pollVotes: curVotes });
+      window.ShriradhakrishnaDB.savePrefs({ pollVotes: curVotes });
       render();
     }));
 
     panel.querySelectorAll('[data-like-post]').forEach((btn) => btn.addEventListener('click', () => {
       const id = btn.dataset.likePost;
-      const cur = window.ShriDB.getPrefs().likedPosts || [];
-      window.ShriDB.savePrefs({ likedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
+      const cur = window.ShriradhakrishnaDB.getPrefs().likedPosts || [];
+      window.ShriradhakrishnaDB.savePrefs({ likedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
       render();
     }));
 
     panel.querySelectorAll('[data-repost-post]').forEach((btn) => btn.addEventListener('click', () => {
       const id = btn.dataset.repostPost;
-      const cur = window.ShriDB.getPrefs().repostedPosts || [];
-      window.ShriDB.savePrefs({ repostedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
+      const cur = window.ShriradhakrishnaDB.getPrefs().repostedPosts || [];
+      window.ShriradhakrishnaDB.savePrefs({ repostedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
       render();
     }));
 
     panel.querySelectorAll('[data-bm-post]').forEach((btn) => btn.addEventListener('click', () => {
       const id = btn.dataset.bmPost;
-      const cur = window.ShriDB.getPrefs().bookmarkedPosts || [];
-      window.ShriDB.savePrefs({ bookmarkedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
+      const cur = window.ShriradhakrishnaDB.getPrefs().bookmarkedPosts || [];
+      window.ShriradhakrishnaDB.savePrefs({ bookmarkedPosts: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
       render();
     }));
 
@@ -573,18 +573,18 @@ window.ShriMicroblog = (() => {
       if (!p) return;
       try {
         await navigator.clipboard.writeText(`${p.channelName} (${p.channelHandle}):\n${pick(p.text)}`);
-        window.ShriApp.toast(t('mbCopied'), 'success');
+        window.ShriradhakrishnaApp.toast(t('mbCopied'), 'success');
       } catch (_) {}
     }));
 
     panel.querySelectorAll('[data-card-post]').forEach((btn) => btn.addEventListener('click', () => {
       const p = posts.find((x) => x.id === btn.dataset.cardPost);
       if (!p) return;
-      window.ShriApp.generateShareCardPng({
+      window.ShriradhakrishnaApp.generateShareCardPng({
         author: p.channelName,
         handle: p.channelHandle,
         body: pick(p.text),
-        subtitle: window.ShriI18n.formatDate(p.createdAt),
+        subtitle: window.ShriradhakrishnaI18n.formatDate(p.createdAt),
         filename: `shri-post-${p.id}.png`
       });
     }));
@@ -610,9 +610,9 @@ window.ShriMicroblog = (() => {
       const val = form.querySelector('input').value.trim();
       if (!val) return;
       const pid = form.dataset.replyForm;
-      const p = window.ShriDB.getPrefs().profile;
-      await window.ShriDB.put('comments', {
-        id: window.ShriDB.uid('cmt'),
+      const p = window.ShriradhakrishnaDB.getPrefs().profile;
+      await window.ShriradhakrishnaDB.put('comments', {
+        id: window.ShriradhakrishnaDB.uid('cmt'),
         targetType: 'post',
         targetId: pid,
         parentId: null,
@@ -639,9 +639,9 @@ window.ShriMicroblog = (() => {
         ev.preventDefault();
         const val = f.querySelector('input').value.trim();
         if (!val) return;
-        const p = window.ShriDB.getPrefs().profile;
-        await window.ShriDB.put('comments', {
-          id: window.ShriDB.uid('cmt'),
+        const p = window.ShriradhakrishnaDB.getPrefs().profile;
+        await window.ShriradhakrishnaDB.put('comments', {
+          id: window.ShriradhakrishnaDB.uid('cmt'),
           targetType: 'post',
           targetId: postId,
           parentId,

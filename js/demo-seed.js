@@ -482,7 +482,7 @@ window.ShriDemo = (() => {
   }
 
   async function seedIfNeeded() {
-    const prefs = window.ShriDB.getPrefs();
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     if (prefs.demoSeeded) return false;
     await loadDemo();
     return true;
@@ -491,27 +491,27 @@ window.ShriDemo = (() => {
   async function loadDemo() {
     const data = buildSeedData();
     await Promise.all([
-      window.ShriDB.bulkPut('channels', data.channels),
-      window.ShriDB.bulkPut('videos', data.videos),
-      window.ShriDB.bulkPut('clips', data.clips),
-      window.ShriDB.bulkPut('posts', data.posts),
-      window.ShriDB.bulkPut('comments', data.comments),
-      window.ShriDB.bulkPut('playlists', data.playlists)
+      window.ShriradhakrishnaDB.bulkPut('channels', data.channels),
+      window.ShriradhakrishnaDB.bulkPut('videos', data.videos),
+      window.ShriradhakrishnaDB.bulkPut('clips', data.clips),
+      window.ShriradhakrishnaDB.bulkPut('posts', data.posts),
+      window.ShriradhakrishnaDB.bulkPut('comments', data.comments),
+      window.ShriradhakrishnaDB.bulkPut('playlists', data.playlists)
     ]);
-    window.ShriDB.savePrefs({ demoSeeded: true });
+    window.ShriradhakrishnaDB.savePrefs({ demoSeeded: true });
   }
 
   async function clearDemo() {
     const stores = ['channels', 'videos', 'clips', 'posts', 'comments', 'playlists'];
     for (const store of stores) {
-      const items = await window.ShriDB.getAll(store);
+      const items = await window.ShriradhakrishnaDB.getAll(store);
       for (const item of items) {
         if (item.isDemo) {
-          await window.ShriDB.remove(store, item.id);
+          await window.ShriradhakrishnaDB.remove(store, item.id);
         }
       }
     }
-    window.ShriDB.savePrefs({ demoSeeded: true });
+    window.ShriradhakrishnaDB.savePrefs({ demoSeeded: true });
   }
 
   /**
@@ -599,7 +599,7 @@ window.ShriDemo = (() => {
         if (ch) {
           ctx.font = `600 ${Math.round(w * 0.021)}px "Noto Sans Devanagari", sans-serif`;
           ctx.fillStyle = '#FFD54F';
-          ctx.fillText(window.ShriI18n.pick(ch.label), cx, h * 0.82);
+          ctx.fillText(window.ShriradhakrishnaI18n.pick(ch.label), cx, h * 0.82);
         }
 
         // Progress bar inside canvas

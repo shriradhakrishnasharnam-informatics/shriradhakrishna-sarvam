@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriVault = (() => {
+window.ShriradhakrishnaVault = (() => {
   // Web Crypto API AES-256-GCM encryption & decryption helpers
   async function deriveKey(passphrase, salt) {
     const enc = new TextEncoder();
@@ -61,12 +61,12 @@ window.ShriVault = (() => {
   async function render() {
     const panel = document.getElementById('view-vault');
     if (!panel) return;
-    const t = window.ShriI18n.t;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
-    const est = await window.ShriDB.estimateStorage();
-    const usedStr = window.ShriDB.formatBytes(est.usage);
-    const quotaStr = est.quota ? window.ShriDB.formatBytes(est.quota) : '—';
+    const t = window.ShriradhakrishnaI18n.t;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
+    const est = await window.ShriradhakrishnaDB.estimateStorage();
+    const usedStr = window.ShriradhakrishnaDB.formatBytes(est.usage);
+    const quotaStr = est.quota ? window.ShriradhakrishnaDB.formatBytes(est.quota) : '—';
     const pct = est.quota ? Math.min(100, Math.max(1, (est.usage / est.quota) * 100)) : 2;
     const privacyPoints = Array.isArray(t('privacyPoints')) ? t('privacyPoints') : [];
 
@@ -179,18 +179,18 @@ window.ShriVault = (() => {
 
     // Preferences bindings
     document.getElementById('vaultThemeSel').addEventListener('change', (e) => {
-      window.ShriApp.applyTheme(e.target.value);
-      window.ShriDB.savePrefs({ theme: e.target.value });
+      window.ShriradhakrishnaApp.applyTheme(e.target.value);
+      window.ShriradhakrishnaDB.savePrefs({ theme: e.target.value });
     });
     document.getElementById('vaultFontSel').addEventListener('change', (e) => {
-      window.ShriApp.applyFontScale(e.target.value);
-      window.ShriDB.savePrefs({ fontScale: e.target.value });
+      window.ShriradhakrishnaApp.applyFontScale(e.target.value);
+      window.ShriradhakrishnaDB.savePrefs({ fontScale: e.target.value });
     });
     document.getElementById('vaultSpeedSel').addEventListener('change', (e) => {
-      window.ShriDB.savePrefs({ defaultSpeed: Number(e.target.value) || 1 });
+      window.ShriradhakrishnaDB.savePrefs({ defaultSpeed: Number(e.target.value) || 1 });
     });
     document.getElementById('vaultLoopToggle').addEventListener('change', (e) => {
-      window.ShriDB.savePrefs({ autoLoopClips: e.target.checked });
+      window.ShriradhakrishnaDB.savePrefs({ autoLoopClips: e.target.checked });
     });
 
     document.getElementById('vaultRefreshQuota').addEventListener('click', () => render());
@@ -202,11 +202,11 @@ window.ShriVault = (() => {
       const stamp = new Date().toISOString().slice(0, 10);
       if (pass && pass.trim().length > 0) {
         const encrypted = await encryptJson(archive, pass.trim());
-        window.ShriApp.downloadFile(`shriradhakrishna-sarvam-vault-${stamp}.enc.json`, JSON.stringify(encrypted, null, 2));
+        window.ShriradhakrishnaApp.downloadFile(`shriradhakrishna-sarvam-vault-${stamp}.enc.json`, JSON.stringify(encrypted, null, 2));
       } else {
-        window.ShriApp.downloadFile(`shriradhakrishna-sarvam-backup-${stamp}.json`, JSON.stringify(archive, null, 2));
+        window.ShriradhakrishnaApp.downloadFile(`shriradhakrishna-sarvam-backup-${stamp}.json`, JSON.stringify(archive, null, 2));
       }
-      window.ShriApp.toast(t('backupExported'), 'success');
+      window.ShriradhakrishnaApp.toast(t('backupExported'), 'success');
     });
 
     // Import archive
@@ -219,31 +219,31 @@ window.ShriVault = (() => {
         if (raw.schema === 'shriradhakrishna-sarvam-encrypted-archive/v1') {
           const pass = document.getElementById('vaultImportPass').value.trim();
           if (!pass) {
-            window.ShriApp.toast(t('backupInvalid'), 'error');
+            window.ShriradhakrishnaApp.toast(t('backupInvalid'), 'error');
             return;
           }
           data = await decryptJson(raw, pass);
         }
         await window.ShriAdapter.importFullArchive(data);
-        const np = window.ShriDB.getPrefs();
-        window.ShriApp.applyTheme(np.theme);
-        window.ShriApp.applyFontScale(np.fontScale);
-        window.ShriApp.refreshAllLanguage();
-        window.ShriApp.toast(t('backupImported'), 'success');
+        const np = window.ShriradhakrishnaDB.getPrefs();
+        window.ShriradhakrishnaApp.applyTheme(np.theme);
+        window.ShriradhakrishnaApp.applyFontScale(np.fontScale);
+        window.ShriradhakrishnaApp.refreshAllLanguage();
+        window.ShriradhakrishnaApp.toast(t('backupImported'), 'success');
       } catch (_) {
-        window.ShriApp.toast(t('backupInvalid'), 'error');
+        window.ShriradhakrishnaApp.toast(t('backupInvalid'), 'error');
       }
     });
 
     // Demo controls
     document.getElementById('vaultLoadDemoBtn').addEventListener('click', async () => {
       await window.ShriDemo.loadDemo();
-      window.ShriApp.toast(t('demoLoaded'), 'success');
+      window.ShriradhakrishnaApp.toast(t('demoLoaded'), 'success');
       render();
     });
     document.getElementById('vaultClearDemoBtn').addEventListener('click', async () => {
       await window.ShriDemo.clearDemo();
-      window.ShriApp.toast(t('demoCleared'), 'success');
+      window.ShriradhakrishnaApp.toast(t('demoCleared'), 'success');
       render();
     });
 
@@ -253,17 +253,17 @@ window.ShriVault = (() => {
         const keys = await caches.keys();
         await Promise.all(keys.filter((k) => k.startsWith('shriradhakrishna-sarvam-')).map((k) => caches.delete(k)));
       }
-      window.ShriApp.toast(t('cacheCleared'), 'success');
+      window.ShriradhakrishnaApp.toast(t('cacheCleared'), 'success');
       render();
     });
     document.getElementById('vaultResetAllBtn').addEventListener('click', async () => {
       if (!window.confirm(t('resetConfirm'))) return;
-      await window.ShriDB.clearAll();
-      window.ShriDB.resetPrefs();
-      window.ShriApp.applyTheme('light');
-      window.ShriApp.applyFontScale('md');
-      window.ShriApp.toast(t('resetDone'), 'success');
-      window.ShriApp.navigate('home');
+      await window.ShriradhakrishnaDB.clearAll();
+      window.ShriradhakrishnaDB.resetPrefs();
+      window.ShriradhakrishnaApp.applyTheme('light');
+      window.ShriradhakrishnaApp.applyFontScale('md');
+      window.ShriradhakrishnaApp.toast(t('resetDone'), 'success');
+      window.ShriradhakrishnaApp.navigate('home');
     });
   }
 

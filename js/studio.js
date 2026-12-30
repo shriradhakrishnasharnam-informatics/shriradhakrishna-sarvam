@@ -46,16 +46,16 @@ window.ShriStudio = (() => {
     if (!panel) return;
     if (opts.tab) publishTab = opts.tab;
 
-    const t = window.ShriI18n.t;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     const profile = prefs.profile;
 
     const [feeds, videos, clips, posts] = await Promise.all([
-      window.ShriDB.getAll('feeds'),
-      window.ShriDB.getAll('videos'),
-      window.ShriDB.getAll('clips'),
-      window.ShriDB.getAll('posts')
+      window.ShriradhakrishnaDB.getAll('feeds'),
+      window.ShriradhakrishnaDB.getAll('videos'),
+      window.ShriradhakrishnaDB.getAll('clips'),
+      window.ShriradhakrishnaDB.getAll('posts')
     ]);
 
     const localCount =
@@ -251,8 +251,8 @@ window.ShriStudio = (() => {
         handle,
         bio: document.getElementById('profBio').value.trim()
       };
-      window.ShriDB.savePrefs({ profile: updated });
-      await window.ShriDB.put('channels', {
+      window.ShriradhakrishnaDB.savePrefs({ profile: updated });
+      await window.ShriradhakrishnaDB.put('channels', {
         id: handle,
         name: updated.name,
         handle,
@@ -260,7 +260,7 @@ window.ShriStudio = (() => {
         avatar: updated.avatar || '',
         isLocal: true
       });
-      window.ShriApp.toast(t('profileSaved'), 'success');
+      window.ShriradhakrishnaApp.toast(t('profileSaved'), 'success');
       render();
     });
 
@@ -269,7 +269,7 @@ window.ShriStudio = (() => {
     if (vidForm) {
       vidForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const curProf = window.ShriDB.getPrefs().profile;
+        const curProf = window.ShriradhakrishnaDB.getPrefs().profile;
         const title = document.getElementById('svTitle').value.trim();
         const desc = document.getElementById('svDesc').value.trim();
         const cat = document.getElementById('svCat').value;
@@ -280,7 +280,7 @@ window.ShriStudio = (() => {
         const chapters = parseChapters(document.getElementById('svChapters').value);
         const tags = parseTags(document.getElementById('svTags').value);
 
-        const vidId = window.ShriDB.uid('vid');
+        const vidId = window.ShriradhakrishnaDB.uid('vid');
         let blobId = '';
         if (file) {
           blobId = `blob_${vidId}`;
@@ -309,8 +309,8 @@ window.ShriStudio = (() => {
           isDemo: false,
           createdAt: new Date().toISOString()
         });
-        window.ShriApp.toast(t('videoPublished'), 'success');
-        window.ShriApp.navigate('videos', { watchId: vidId });
+        window.ShriradhakrishnaApp.toast(t('videoPublished'), 'success');
+        window.ShriradhakrishnaApp.navigate('videos', { watchId: vidId });
       });
     }
 
@@ -319,14 +319,14 @@ window.ShriStudio = (() => {
     if (clipForm) {
       clipForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const curProf = window.ShriDB.getPrefs().profile;
+        const curProf = window.ShriradhakrishnaDB.getPrefs().profile;
         const caption = document.getElementById('scCaption').value.trim();
         const mediaUrl = document.getElementById('scMediaUrl').value.trim();
         const durStr = document.getElementById('scDur').value.trim() || '00:25';
         const file = document.getElementById('scFile').files?.[0];
         const tags = parseTags(`${document.getElementById('scTags').value} ${(caption.match(/#[\p{L}\p{N}_]+/gu) || []).join(' ')}`);
 
-        const clipId = window.ShriDB.uid('clip');
+        const clipId = window.ShriradhakrishnaDB.uid('clip');
         let blobId = '';
         if (file) {
           blobId = `blob_${clipId}`;
@@ -349,8 +349,8 @@ window.ShriStudio = (() => {
           isDemo: false,
           createdAt: new Date().toISOString()
         });
-        window.ShriApp.toast(t('clipPublished'), 'success');
-        window.ShriApp.navigate('clips', { focusClipId: clipId });
+        window.ShriradhakrishnaApp.toast(t('clipPublished'), 'success');
+        window.ShriradhakrishnaApp.navigate('clips', { focusClipId: clipId });
       });
     }
 
@@ -359,11 +359,11 @@ window.ShriStudio = (() => {
     if (postForm) {
       postForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const curProf = window.ShriDB.getPrefs().profile;
+        const curProf = window.ShriradhakrishnaDB.getPrefs().profile;
         const text = document.getElementById('spText').value.trim();
         if (!text) return;
         await window.ShriAdapter.upsert('posts', {
-          id: window.ShriDB.uid('post'),
+          id: window.ShriradhakrishnaDB.uid('post'),
           channelName: curProf.name,
           channelHandle: curProf.handle,
           text,
@@ -374,8 +374,8 @@ window.ShriStudio = (() => {
           isDemo: false,
           createdAt: new Date().toISOString()
         });
-        window.ShriApp.toast(t('mbPublish'), 'success');
-        window.ShriApp.navigate('microblog');
+        window.ShriradhakrishnaApp.toast(t('mbPublish'), 'success');
+        window.ShriradhakrishnaApp.navigate('microblog');
       });
     }
 
@@ -385,20 +385,20 @@ window.ShriStudio = (() => {
       const url = document.getElementById('feedUrlInput').value.trim();
       try {
         await window.ShriAdapter.subscribeFeed(url);
-        window.ShriApp.toast(t('feedSubscribedOk'), 'success');
+        window.ShriradhakrishnaApp.toast(t('feedSubscribedOk'), 'success');
         render();
       } catch (_) {
-        window.ShriApp.toast(t('feedError'), 'error');
+        window.ShriradhakrishnaApp.toast(t('feedError'), 'error');
       }
     });
 
     panel.querySelectorAll('[data-feed-refresh]').forEach((btn) => btn.addEventListener('click', async () => {
       try {
         await window.ShriAdapter.refreshFeed(btn.dataset.feedRefresh);
-        window.ShriApp.toast(t('feedRefreshedOk'), 'success');
+        window.ShriradhakrishnaApp.toast(t('feedRefreshedOk'), 'success');
         render();
       } catch (_) {
-        window.ShriApp.toast(t('feedError'), 'error');
+        window.ShriradhakrishnaApp.toast(t('feedError'), 'error');
       }
     }));
 
@@ -410,8 +410,8 @@ window.ShriStudio = (() => {
     // Export Portable Channel Feed JSON
     document.getElementById('exportFeedJsonBtn').addEventListener('click', async () => {
       const payload = await window.ShriAdapter.buildPortableChannelFeed();
-      window.ShriApp.downloadFile('shri-feed.json', JSON.stringify(payload, null, 2), 'application/json');
-      window.ShriApp.toast(t('exportFeedDone'), 'success');
+      window.ShriradhakrishnaApp.downloadFile('shri-feed.json', JSON.stringify(payload, null, 2), 'application/json');
+      window.ShriradhakrishnaApp.toast(t('exportFeedDone'), 'success');
     });
   }
 

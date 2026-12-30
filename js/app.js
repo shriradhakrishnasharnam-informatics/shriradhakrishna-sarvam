@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriApp = (() => {
+window.ShriradhakrishnaApp = (() => {
   const ROUTES = ['home', 'videos', 'clips', 'microblog', 'chess', 'studio', 'vault'];
   const THEMES = ['light', 'dark', 'grayscale'];
   let currentRoute = 'home';
@@ -203,7 +203,7 @@ window.ShriApp = (() => {
     canvas.toBlob((blob) => {
       if (!blob) return;
       downloadFile(filename, blob, 'image/png');
-      toast(window.ShriI18n.t('mbCardSaved'), 'success');
+      toast(window.ShriradhakrishnaI18n.t('mbCardSaved'), 'success');
     }, 'image/png');
   }
 
@@ -239,13 +239,13 @@ window.ShriApp = (() => {
       dot.classList.toggle('offline', !online);
     }
     if (txt) {
-      txt.textContent = window.ShriI18n.t(online ? 'onlineStatus' : 'offlineStatus');
+      txt.textContent = window.ShriradhakrishnaI18n.t(online ? 'onlineStatus' : 'offlineStatus');
     }
   }
 
   function updateSidebarDate() {
     const el = document.getElementById('sidebarTodayDate');
-    if (el) el.textContent = window.ShriI18n.formatDate(Date.now());
+    if (el) el.textContent = window.ShriradhakrishnaI18n.formatDate(Date.now());
   }
 
   function getInstallPrompt() {
@@ -265,8 +265,8 @@ window.ShriApp = (() => {
 
   function dismissInstallBanner() {
     installDismissed = true;
-    if (currentRoute === 'home' && window.ShriEcosystem) {
-      window.ShriEcosystem.render();
+    if (currentRoute === 'home' && window.ShriradhakrishnaEcosystem) {
+      window.ShriradhakrishnaEcosystem.render();
     }
   }
 
@@ -274,11 +274,11 @@ window.ShriApp = (() => {
 
   function openMiniApp(appId, opts = {}) {
     if (!window.ShriMiniApps) return;
-    if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.onLeave();
-    if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.onLeave();
-    if (currentRoute === 'chess' && window.ShriChess) window.ShriChess.onLeave();
+    if (currentRoute === 'clips' && window.ShriradhakrishnaClips) window.ShriradhakrishnaClips.onLeave();
+    if (currentRoute === 'videos' && window.ShriradhakrishnaVideos) window.ShriradhakrishnaVideos.onLeave();
+    if (currentRoute === 'chess' && window.ShriradhakrishnaChess) window.ShriradhakrishnaChess.onLeave();
 
-    const foundApp = window.ShriEcosystem && window.ShriEcosystem.APPS.find((a) => a.id === appId);
+    const foundApp = window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.APPS.find((a) => a.id === appId);
     if (foundApp && foundApp.nativeRoute) {
       navigate(foundApp.nativeRoute, opts);
       return;
@@ -320,14 +320,14 @@ window.ShriApp = (() => {
     if (window.ShriMiniApps && window.ShriMiniApps.isActive()) {
       window.ShriMiniApps.hide();
     }
-    if (currentRoute === 'clips' && target !== 'clips' && window.ShriClips) {
-      window.ShriClips.onLeave();
+    if (currentRoute === 'clips' && target !== 'clips' && window.ShriradhakrishnaClips) {
+      window.ShriradhakrishnaClips.onLeave();
     }
-    if (currentRoute === 'videos' && target !== 'videos' && window.ShriVideos) {
-      window.ShriVideos.onLeave();
+    if (currentRoute === 'videos' && target !== 'videos' && window.ShriradhakrishnaVideos) {
+      window.ShriradhakrishnaVideos.onLeave();
     }
-    if (currentRoute === 'chess' && target !== 'chess' && window.ShriChess) {
-      window.ShriChess.onLeave();
+    if (currentRoute === 'chess' && target !== 'chess' && window.ShriradhakrishnaChess) {
+      window.ShriradhakrishnaChess.onLeave();
     }
     currentRoute = target;
     pushedMiniAppHistory = false;
@@ -342,13 +342,13 @@ window.ShriApp = (() => {
       btn.classList.toggle('active', btn.dataset.route === target);
     });
 
-    if (target === 'home' && window.ShriEcosystem) window.ShriEcosystem.render();
-    if (target === 'videos' && window.ShriVideos) window.ShriVideos.render(opts);
-    if (target === 'clips' && window.ShriClips) window.ShriClips.render(opts);
+    if (target === 'home' && window.ShriradhakrishnaEcosystem) window.ShriradhakrishnaEcosystem.render();
+    if (target === 'videos' && window.ShriradhakrishnaVideos) window.ShriradhakrishnaVideos.render(opts);
+    if (target === 'clips' && window.ShriradhakrishnaClips) window.ShriradhakrishnaClips.render(opts);
     if (target === 'microblog' && window.ShriMicroblog) window.ShriMicroblog.render(opts);
-    if (target === 'chess' && window.ShriChess) window.ShriChess.render();
+    if (target === 'chess' && window.ShriradhakrishnaChess) window.ShriradhakrishnaChess.render();
     if (target === 'studio' && window.ShriStudio) window.ShriStudio.render(opts);
-    if (target === 'vault' && window.ShriVault) window.ShriVault.render();
+    if (target === 'vault' && window.ShriradhakrishnaVault) window.ShriradhakrishnaVault.render();
 
     if (target !== 'clips') {
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -356,17 +356,17 @@ window.ShriApp = (() => {
   }
 
   function refreshAllLanguage() {
-    window.ShriI18n.applyDom();
+    window.ShriradhakrishnaI18n.applyDom();
     updateNetworkIndicator();
     updateSidebarDate();
     if (window.ShriMiniApps) window.ShriMiniApps.broadcastSync();
-    if (currentRoute === 'home' && window.ShriEcosystem) window.ShriEcosystem.render();
-    if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.render();
-    if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.render();
+    if (currentRoute === 'home' && window.ShriradhakrishnaEcosystem) window.ShriradhakrishnaEcosystem.render();
+    if (currentRoute === 'videos' && window.ShriradhakrishnaVideos) window.ShriradhakrishnaVideos.render();
+    if (currentRoute === 'clips' && window.ShriradhakrishnaClips) window.ShriradhakrishnaClips.render();
     if (currentRoute === 'microblog' && window.ShriMicroblog) window.ShriMicroblog.render();
-    if (currentRoute === 'chess' && window.ShriChess) window.ShriChess.render();
+    if (currentRoute === 'chess' && window.ShriradhakrishnaChess) window.ShriradhakrishnaChess.render();
     if (currentRoute === 'studio' && window.ShriStudio) window.ShriStudio.render();
-    if (currentRoute === 'vault' && window.ShriVault) window.ShriVault.render();
+    if (currentRoute === 'vault' && window.ShriradhakrishnaVault) window.ShriradhakrishnaVault.render();
   }
 
   // Global Instant Search across all ecosystem apps, videos, short clips, microblog posts, hashtags, and channels
@@ -381,17 +381,17 @@ window.ShriApp = (() => {
       return;
     }
 
-    const apps = (window.ShriEcosystem ? window.ShriEcosystem.APPS : []).filter((app) => {
+    const apps = (window.ShriradhakrishnaEcosystem ? window.ShriradhakrishnaEcosystem.APPS : []).filter((app) => {
       const legacySlug = app.id.replace('shriradhakrishna-', 'shri' + '-');
       const hay = `${app.name.en} ${app.name.hi} ${app.name.sa} ${app.desc.en} ${app.desc.hi} ${app.desc.sa} ${app.id} ${legacySlug}`.toLowerCase();
       return hay.includes(q);
     });
 
     const [videos, clips, posts, channels] = await Promise.all([
-      window.ShriDB.getAll('videos'),
-      window.ShriDB.getAll('clips'),
-      window.ShriDB.getAll('posts'),
-      window.ShriDB.getAll('channels')
+      window.ShriradhakrishnaDB.getAll('videos'),
+      window.ShriradhakrishnaDB.getAll('clips'),
+      window.ShriradhakrishnaDB.getAll('posts'),
+      window.ShriradhakrishnaDB.getAll('channels')
     ]);
 
     const vidHits = videos.filter((v) => {
@@ -414,15 +414,15 @@ window.ShriApp = (() => {
       return hay.includes(q);
     }).slice(0, 4);
 
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
     let html = '';
 
     if (apps.length) {
       html += `<div class="search-group-title">${esc(t('navHome'))}</div>`;
       apps.forEach((a) => {
-        const iconHtml = window.ShriEcosystem && window.ShriEcosystem.renderAppIcon
-          ? window.ShriEcosystem.renderAppIcon(a, 'avatar avatar-sm')
+        const iconHtml = window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.renderAppIcon
+          ? window.ShriradhakrishnaEcosystem.renderAppIcon(a, 'avatar avatar-sm')
           : `<span class="avatar avatar-sm" style="background:${esc(a.color)}">${esc(a.glyph)}</span>`;
         html += `<button type="button" class="search-hit" data-hit-type="app" data-app-id="${esc(a.id)}">
           ${iconHtml}
@@ -516,7 +516,7 @@ window.ShriApp = (() => {
     const raw = window.location.hash.replace(/^#/, '');
     if (raw.startsWith('app/')) {
       const slug = raw.slice(4);
-      if (window.ShriEcosystem && window.ShriEcosystem.APPS.some((a) => a.id === slug)) {
+      if (window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.APPS.some((a) => a.id === slug)) {
         openMiniApp(slug, { skipHistory });
         return;
       }
@@ -536,23 +536,23 @@ window.ShriApp = (() => {
   }
 
   async function init() {
-    const prefs = window.ShriDB.getPrefs();
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     applyTheme(prefs.theme);
     applyFontScale(prefs.fontScale);
 
     const sidebar = document.getElementById('appSidebar');
     if (sidebar && prefs.sidebarCollapsed) sidebar.classList.add('collapsed');
 
-    window.ShriI18n.applyDom();
+    window.ShriradhakrishnaI18n.applyDom();
     updateNetworkIndicator();
     updateSidebarDate();
 
     try {
-      await window.ShriDB.open();
-      await window.ShriDB.migrateLegacyCache();
+      await window.ShriradhakrishnaDB.open();
+      await window.ShriradhakrishnaDB.migrateLegacyCache();
       await window.ShriDemo.seedIfNeeded();
     } catch (err) {
-      console.warn('ShriDB init note:', err);
+      console.warn('ShriradhakrishnaDB init note:', err);
     }
 
     // Bind navigation
@@ -565,13 +565,13 @@ window.ShriApp = (() => {
     // Sidebar toggle
     document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
       const collapsed = sidebar.classList.toggle('collapsed');
-      window.ShriDB.savePrefs({ sidebarCollapsed: collapsed });
+      window.ShriradhakrishnaDB.savePrefs({ sidebarCollapsed: collapsed });
     });
 
     // 1-tap Trilingual switcher
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        window.ShriI18n.setLang(btn.dataset.lang);
+        window.ShriradhakrishnaI18n.setLang(btn.dataset.lang);
         refreshAllLanguage();
       });
     });
@@ -581,10 +581,10 @@ window.ShriApp = (() => {
       const cur = document.documentElement.dataset.theme || 'light';
       const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       applyTheme(next);
-      window.ShriDB.savePrefs({ theme: next });
+      window.ShriradhakrishnaDB.savePrefs({ theme: next });
       const labelKey = next === 'dark' ? 'themeDark' : (next === 'grayscale' ? 'themeGray' : 'themeLight');
-      toast(window.ShriI18n.t(labelKey));
-      if (currentRoute === 'vault' && window.ShriVault) window.ShriVault.render();
+      toast(window.ShriradhakrishnaI18n.t(labelKey));
+      if (currentRoute === 'vault' && window.ShriradhakrishnaVault) window.ShriradhakrishnaVault.render();
     });
 
     // Global Search
@@ -629,14 +629,14 @@ window.ShriApp = (() => {
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (currentRoute === 'home' && window.ShriEcosystem) {
-        window.ShriEcosystem.render();
+      if (currentRoute === 'home' && window.ShriradhakrishnaEcosystem) {
+        window.ShriradhakrishnaEcosystem.render();
       }
     });
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      if (currentRoute === 'home' && window.ShriEcosystem) {
-        window.ShriEcosystem.render();
+      if (currentRoute === 'home' && window.ShriradhakrishnaEcosystem) {
+        window.ShriradhakrishnaEcosystem.render();
       }
     });
 

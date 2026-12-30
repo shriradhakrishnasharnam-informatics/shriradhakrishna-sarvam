@@ -226,7 +226,7 @@ class StorageAndFeedAdapter {
       schema: 'shriradhakrishna-sarvam-archive/v1',
       exportedAt: new Date().toISOString(),
       app: 'Shriradhakrishna Sarvam',
-      lang: window.ShriI18n.getLang(),
+      lang: window.ShriradhakrishnaI18n.getLang(),
       prefs: this.db.getPrefs(),
       stores: data
     };
@@ -247,9 +247,9 @@ class StorageAndFeedAdapter {
       this.db.savePrefs(archive.prefs);
     }
     if (archive.lang) {
-      window.ShriI18n.setLang(archive.lang);
+      window.ShriradhakrishnaI18n.setLang(archive.lang);
     }
   }
 }
 
-window.ShriAdapter = new StorageAndFeedAdapter(window.ShriDB);
+window.ShriAdapter = new StorageAndFeedAdapter(window.ShriradhakrishnaDB);

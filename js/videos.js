@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriVideos = (() => {
+window.ShriradhakrishnaVideos = (() => {
   let subTab = 'explore'; // explore | watchlater | playlists | history | channels
   let activeCategory = 'all';
   let watchId = null;
@@ -53,9 +53,9 @@ window.ShriVideos = (() => {
   }
 
   function buildVideoCard(v, historyMap) {
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const t = window.ShriI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const t = window.ShriradhakrishnaI18n.t;
     const hist = historyMap[v.id];
     const pct = hist && v.durationSec ? Math.min(100, Math.round(((hist.positionSec || 0) / v.durationSec) * 100)) : 0;
     const posterSrc = v.poster || window.ShriDemo.makePosterSvg({
@@ -69,25 +69,25 @@ window.ShriVideos = (() => {
     return `<article class="video-card" data-watch-id="${esc(v.id)}">
       <div class="video-thumb-wrap">
         <img src="${esc(posterSrc)}" alt="${esc(pick(v.title))}" loading="lazy">
-        <span class="video-duration-badge">${esc(v.duration || window.ShriApp.formatDuration(v.durationSec || 0))}</span>
+        <span class="video-duration-badge">${esc(v.duration || window.ShriradhakrishnaApp.formatDuration(v.durationSec || 0))}</span>
         ${pct > 0 ? `<div class="video-progress-bar"><span style="width:${pct}%"></span></div>` : ''}
       </div>
       <div class="video-card-body">
-        ${window.ShriApp.avatarHtml(v.channelName, v.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
+        ${window.ShriradhakrishnaApp.avatarHtml(v.channelName, v.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
         <div class="video-card-meta">
           <div class="video-card-title">${esc(pick(v.title))}</div>
           <div class="video-card-sub">${esc(v.channelName)}</div>
-          <div class="video-card-sub">${window.ShriI18n.formatCount(v.views || 0)} ${esc(t('views'))} · ${esc(window.ShriI18n.formatRelative(v.createdAt))}</div>
+          <div class="video-card-sub">${window.ShriradhakrishnaI18n.formatCount(v.views || 0)} ${esc(t('views'))} · ${esc(window.ShriradhakrishnaI18n.formatRelative(v.createdAt))}</div>
         </div>
       </div>
     </article>`;
   }
 
   async function renderCommentsBlock(videoId) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const allComments = (await window.ShriDB.getAll('comments'))
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const allComments = (await window.ShriradhakrishnaDB.getAll('comments'))
       .filter((c) => c.targetType === 'video' && c.targetId === videoId)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
@@ -102,7 +102,7 @@ window.ShriVideos = (() => {
       <div class="comment-item">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
           <strong style="font-size:var(--fs-sm);">${esc(c.authorName)} <span class="field-hint">${esc(c.authorHandle)}</span></strong>
-          <span class="field-hint">${esc(window.ShriI18n.formatRelative(c.createdAt))}</span>
+          <span class="field-hint">${esc(window.ShriradhakrishnaI18n.formatRelative(c.createdAt))}</span>
         </div>
         <div style="font-size:var(--fs-sm);">${esc(pick(c.text))}</div>
         <div>
@@ -111,7 +111,7 @@ window.ShriVideos = (() => {
         <div class="comment-replies" id="vidReplies-${esc(c.id)}">
           ${(byParent[c.id] || []).map((r) => `
             <div class="comment-item" style="background:var(--bg-surface);">
-              <strong style="font-size:var(--fs-xs);">${esc(r.authorName)} <span class="field-hint">${esc(r.authorHandle)} · ${esc(window.ShriI18n.formatRelative(r.createdAt))}</span></strong>
+              <strong style="font-size:var(--fs-xs);">${esc(r.authorName)} <span class="field-hint">${esc(r.authorHandle)} · ${esc(window.ShriradhakrishnaI18n.formatRelative(r.createdAt))}</span></strong>
               <div style="font-size:var(--fs-sm);">${esc(pick(r.text))}</div>
             </div>
           `).join('')}
@@ -137,10 +137,10 @@ window.ShriVideos = (() => {
       return render();
     }
 
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     const isLiked = (prefs.likedVideos || []).includes(video.id);
     const isSaved = (prefs.watchLater || []).includes(video.id);
     const isFollowing = (prefs.followingChannels || []).includes(video.channelHandle);
@@ -180,7 +180,7 @@ window.ShriVideos = (() => {
           <div class="player-controls-bar">
             <button type="button" class="btn btn-primary btn-sm" id="ctrlPlayPause">${esc(t('playPause'))}</button>
             <input type="range" id="ctrlScrubber" min="0" max="${Math.max(10, video.durationSec || 120)}" value="${Math.floor(startSec)}" style="flex:1;min-width:120px;accent-color:var(--brand-primary);" aria-label="Seek">
-            <span id="ctrlTimeReadout" class="field-hint" style="font-variant-numeric:tabular-nums;min-width:96px;text-align:center;">${window.ShriApp.formatDuration(startSec)} / ${window.ShriApp.formatDuration(video.durationSec || 120)}</span>
+            <span id="ctrlTimeReadout" class="field-hint" style="font-variant-numeric:tabular-nums;min-width:96px;text-align:center;">${window.ShriradhakrishnaApp.formatDuration(startSec)} / ${window.ShriradhakrishnaApp.formatDuration(video.durationSec || 120)}</span>
             <label class="field-hint" style="display:inline-flex;align-items:center;gap:0.35rem;">
               ${esc(t('speedLabel'))}
               <select id="ctrlSpeed" class="select" style="width:auto;padding:0.25rem 0.45rem;font-size:var(--fs-xs);">
@@ -199,12 +199,12 @@ window.ShriVideos = (() => {
           <div class="player-meta-card">
             <div>
               <h2>${esc(pick(video.title))}</h2>
-              <p class="field-hint" style="margin-top:0.25rem;">${window.ShriI18n.formatCount(video.views || 0)} ${esc(t('views'))} · ${esc(window.ShriI18n.formatDate(video.createdAt))}</p>
+              <p class="field-hint" style="margin-top:0.25rem;">${window.ShriradhakrishnaI18n.formatCount(video.views || 0)} ${esc(t('views'))} · ${esc(window.ShriradhakrishnaI18n.formatDate(video.createdAt))}</p>
             </div>
 
             <div class="player-channel-row">
               <div style="display:flex;align-items:center;gap:0.65rem;">
-                ${window.ShriApp.avatarHtml(video.channelName, video.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
+                ${window.ShriradhakrishnaApp.avatarHtml(video.channelName, video.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '')}
                 <div>
                   <div style="font-weight:700;">${esc(video.channelName)}</div>
                   <div class="field-hint">${esc(video.channelHandle)}</div>
@@ -214,10 +214,10 @@ window.ShriVideos = (() => {
 
               <div class="view-header-actions">
                 <button type="button" class="btn btn-sm ${isLiked ? 'btn-primary' : ''}" id="theaterLikeBtn">
-                  ${window.ShriApp.ICONS.heart} ${esc(t(isLiked ? 'liked' : 'like'))} (${(video.likes || 0) + (isLiked ? 1 : 0)})
+                  ${window.ShriradhakrishnaApp.ICONS.heart} ${esc(t(isLiked ? 'liked' : 'like'))} (${(video.likes || 0) + (isLiked ? 1 : 0)})
                 </button>
                 <button type="button" class="btn btn-sm ${isSaved ? 'btn-primary' : ''}" id="theaterSaveBtn">
-                  ${window.ShriApp.ICONS.bookmark} ${esc(t(isSaved ? 'savedWatchLater' : 'saveWatchLater'))}
+                  ${window.ShriradhakrishnaApp.ICONS.bookmark} ${esc(t(isSaved ? 'savedWatchLater' : 'saveWatchLater'))}
                 </button>
                 <button type="button" class="btn btn-sm" id="theaterPlaylistBtn">+ ${esc(t('addToPlaylist'))}</button>
               </div>
@@ -231,7 +231,7 @@ window.ShriVideos = (() => {
                 <div class="chapters-list">
                   ${video.chapters.map((ch) => `
                     <button type="button" class="chapter-btn" data-seek-sec="${Number(ch.time) || 0}">
-                      <span class="chapter-time">${window.ShriApp.formatDuration(ch.time)}</span>
+                      <span class="chapter-time">${window.ShriradhakrishnaApp.formatDuration(ch.time)}</span>
                       <span>${esc(pick(ch.label))}</span>
                     </button>
                   `).join('')}
@@ -270,7 +270,7 @@ window.ShriVideos = (() => {
     const canvasEl = document.getElementById('theaterCanvasEl');
 
     const saveHistory = async (posSec, durSec) => {
-      await window.ShriDB.put('history', {
+      await window.ShriradhakrishnaDB.put('history', {
         id: video.id,
         videoId: video.id,
         title: video.title,
@@ -285,7 +285,7 @@ window.ShriVideos = (() => {
         scrubber.max = Math.max(10, Math.floor(dur));
         scrubber.value = Math.floor(cur);
       }
-      if (readout) readout.textContent = `${window.ShriApp.formatDuration(cur)} / ${window.ShriApp.formatDuration(dur)}`;
+      if (readout) readout.textContent = `${window.ShriradhakrishnaApp.formatDuration(cur)} / ${window.ShriradhakrishnaApp.formatDuration(dur)}`;
     };
 
     const seekTo = (sec) => {
@@ -307,7 +307,7 @@ window.ShriVideos = (() => {
       scrubber.addEventListener('input', () => seekTo(Number(scrubber.value)));
       speedSel.addEventListener('change', () => {
         videoEl.playbackRate = Number(speedSel.value) || 1;
-        window.ShriDB.savePrefs({ defaultSpeed: Number(speedSel.value) || 1 });
+        window.ShriradhakrishnaDB.savePrefs({ defaultSpeed: Number(speedSel.value) || 1 });
       });
       historySaveTimer = setInterval(() => {
         if (!videoEl.paused) saveHistory(videoEl.currentTime, videoEl.duration);
@@ -328,7 +328,7 @@ window.ShriVideos = (() => {
       speedSel.addEventListener('change', () => {
         const sp = Number(speedSel.value) || 1;
         activeCanvasPlayer.setSpeed(sp);
-        window.ShriDB.savePrefs({ defaultSpeed: sp });
+        window.ShriradhakrishnaDB.savePrefs({ defaultSpeed: sp });
       });
       historySaveTimer = setInterval(() => {
         if (activeCanvasPlayer && activeCanvasPlayer.isPlaying()) {
@@ -371,9 +371,9 @@ window.ShriVideos = (() => {
         track.src = trackUrl;
         track.default = true;
         targetV.appendChild(track);
-        window.ShriApp.toast(t('subtitleLoaded'), 'success');
+        window.ShriradhakrishnaApp.toast(t('subtitleLoaded'), 'success');
       } else {
-        window.ShriApp.toast(t('subtitleLoaded'), 'info');
+        window.ShriradhakrishnaApp.toast(t('subtitleLoaded'), 'info');
       }
     });
 
@@ -384,10 +384,10 @@ window.ShriVideos = (() => {
           if (document.pictureInPictureElement) await document.exitPictureInPicture();
           else await targetV.requestPictureInPicture();
         } catch (_) {
-          window.ShriApp.toast(t('noPipSupport'), 'warn');
+          window.ShriradhakrishnaApp.toast(t('noPipSupport'), 'warn');
         }
       } else {
-        window.ShriApp.toast(t('noPipSupport'), 'info');
+        window.ShriradhakrishnaApp.toast(t('noPipSupport'), 'info');
       }
     });
 
@@ -415,25 +415,25 @@ window.ShriVideos = (() => {
     });
 
     document.getElementById('theaterLikeBtn').addEventListener('click', () => {
-      const cur = window.ShriDB.getPrefs().likedVideos || [];
+      const cur = window.ShriradhakrishnaDB.getPrefs().likedVideos || [];
       const next = cur.includes(video.id) ? cur.filter((x) => x !== video.id) : [...cur, video.id];
-      window.ShriDB.savePrefs({ likedVideos: next });
+      window.ShriradhakrishnaDB.savePrefs({ likedVideos: next });
       render();
     });
 
     document.getElementById('theaterSaveBtn').addEventListener('click', () => {
-      const cur = window.ShriDB.getPrefs().watchLater || [];
+      const cur = window.ShriradhakrishnaDB.getPrefs().watchLater || [];
       const next = cur.includes(video.id) ? cur.filter((x) => x !== video.id) : [...cur, video.id];
-      window.ShriDB.savePrefs({ watchLater: next });
+      window.ShriradhakrishnaDB.savePrefs({ watchLater: next });
       render();
     });
 
     document.getElementById('theaterFollowBtn').addEventListener('click', () => {
-      const cur = window.ShriDB.getPrefs().followingChannels || [];
+      const cur = window.ShriradhakrishnaDB.getPrefs().followingChannels || [];
       const next = cur.includes(video.channelHandle)
         ? cur.filter((x) => x !== video.channelHandle)
         : [...cur, video.channelHandle];
-      window.ShriDB.savePrefs({ followingChannels: next });
+      window.ShriradhakrishnaDB.savePrefs({ followingChannels: next });
       render();
     });
 
@@ -447,9 +447,9 @@ window.ShriVideos = (() => {
         const input = document.getElementById('videoCommentInput');
         const txt = input.value.trim();
         if (!txt) return;
-        const p = window.ShriDB.getPrefs().profile;
-        await window.ShriDB.put('comments', {
-          id: window.ShriDB.uid('cmt'),
+        const p = window.ShriradhakrishnaDB.getPrefs().profile;
+        await window.ShriradhakrishnaDB.put('comments', {
+          id: window.ShriradhakrishnaDB.uid('cmt'),
           targetType: 'video',
           targetId: video.id,
           parentId: null,
@@ -477,9 +477,9 @@ window.ShriVideos = (() => {
           ev.preventDefault();
           const val = form.querySelector('input').value.trim();
           if (!val) return;
-          const p = window.ShriDB.getPrefs().profile;
-          await window.ShriDB.put('comments', {
-            id: window.ShriDB.uid('cmt'),
+          const p = window.ShriradhakrishnaDB.getPrefs().profile;
+          await window.ShriradhakrishnaDB.put('comments', {
+            id: window.ShriradhakrishnaDB.uid('cmt'),
             targetType: 'video',
             targetId: video.id,
             parentId: pid,
@@ -498,9 +498,9 @@ window.ShriVideos = (() => {
   }
 
   async function openPlaylistModal(videoId) {
-    const t = window.ShriI18n.t;
-    const esc = window.ShriApp.esc;
-    const playlists = await window.ShriDB.getAll('playlists');
+    const t = window.ShriradhakrishnaI18n.t;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const playlists = await window.ShriradhakrishnaDB.getAll('playlists');
 
     const bodyHtml = `
       <div style="display:flex;flex-direction:column;gap:0.65rem;">
@@ -518,28 +518,28 @@ window.ShriVideos = (() => {
         </form>
       </div>`;
 
-    window.ShriApp.openModal({
+    window.ShriradhakrishnaApp.openModal({
       title: t('addToPlaylist'),
       bodyHtml,
       footerHtml: `<button type="button" class="btn btn-sm" id="modalPlDone">${esc(t('closeBtn'))}</button>`,
       onMount: (bodyEl, footerEl) => {
-        footerEl.querySelector('#modalPlDone').addEventListener('click', window.ShriApp.closeModal);
+        footerEl.querySelector('#modalPlDone').addEventListener('click', window.ShriradhakrishnaApp.closeModal);
         bodyEl.querySelectorAll('[data-pl-toggle]').forEach((cb) => {
           cb.addEventListener('change', async () => {
-            const pl = await window.ShriDB.get('playlists', cb.dataset.plToggle);
+            const pl = await window.ShriradhakrishnaDB.get('playlists', cb.dataset.plToggle);
             if (!pl) return;
             const ids = new Set(pl.videoIds || []);
             if (cb.checked) ids.add(videoId); else ids.delete(videoId);
             pl.videoIds = [...ids];
-            await window.ShriDB.put('playlists', pl);
+            await window.ShriradhakrishnaDB.put('playlists', pl);
           });
         });
         bodyEl.querySelector('#modalNewPlaylistForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const name = bodyEl.querySelector('#modalNewPlName').value.trim();
           if (!name) return;
-          await window.ShriDB.put('playlists', {
-            id: window.ShriDB.uid('pl'),
+          await window.ShriradhakrishnaDB.put('playlists', {
+            id: window.ShriradhakrishnaDB.uid('pl'),
             name,
             videoIds: [videoId],
             isDemo: false,
@@ -559,10 +559,10 @@ window.ShriVideos = (() => {
     if (opts.channelHandle) activeChannelHandle = opts.channelHandle;
 
     const [videos, channels, history, playlists] = await Promise.all([
-      window.ShriDB.getAll('videos'),
-      window.ShriDB.getAll('channels'),
-      window.ShriDB.getAll('history'),
-      window.ShriDB.getAll('playlists')
+      window.ShriradhakrishnaDB.getAll('videos'),
+      window.ShriradhakrishnaDB.getAll('channels'),
+      window.ShriradhakrishnaDB.getAll('history'),
+      window.ShriradhakrishnaDB.getAll('playlists')
     ]);
 
     videos.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -574,10 +574,10 @@ window.ShriVideos = (() => {
     }
 
     destroyActivePlayer();
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
 
     let bodyContent = '';
 
@@ -631,7 +631,7 @@ window.ShriVideos = (() => {
           <div style="margin-bottom:0.75rem;"><button type="button" class="btn btn-sm" id="backChannelsList">← ${esc(t('vidTabChannels'))}</button></div>
           <div class="channel-banner">
             <div style="display:flex;align-items:center;gap:0.85rem;">
-              ${window.ShriApp.avatarHtml(ch.name, ch.avatar, 'avatar-lg')}
+              ${window.ShriradhakrishnaApp.avatarHtml(ch.name, ch.avatar, 'avatar-lg')}
               <div>
                 <h2>${esc(ch.name)}</h2>
                 <div class="field-hint">${esc(ch.handle)} · ${chVids.length} ${esc(t('channelVideosCount'))}</div>
@@ -649,7 +649,7 @@ window.ShriVideos = (() => {
             const isFol = following.includes(ch.handle);
             return `<div class="app-card">
               <div class="app-card-top">
-                ${window.ShriApp.avatarHtml(ch.name, ch.avatar)}
+                ${window.ShriradhakrishnaApp.avatarHtml(ch.name, ch.avatar)}
                 <div class="app-card-title-wrap">
                   <div class="app-card-title">${esc(ch.name)}</div>
                   <div class="app-card-cat">${esc(ch.handle)} · ${cnt} ${esc(t('channelVideosCount'))}</div>
@@ -708,8 +708,8 @@ window.ShriVideos = (() => {
     }));
     panel.querySelectorAll('[data-follow-ch]').forEach((b) => b.addEventListener('click', () => {
       const h = b.dataset.followCh;
-      const cur = window.ShriDB.getPrefs().followingChannels || [];
-      window.ShriDB.savePrefs({
+      const cur = window.ShriradhakrishnaDB.getPrefs().followingChannels || [];
+      window.ShriradhakrishnaDB.savePrefs({
         followingChannels: cur.includes(h) ? cur.filter((x) => x !== h) : [...cur, h]
       });
       render();
@@ -718,13 +718,13 @@ window.ShriVideos = (() => {
     if (backCh) backCh.addEventListener('click', () => { activeChannelHandle = null; render(); });
 
     const topStudio = document.getElementById('vidTopStudioBtn');
-    if (topStudio) topStudio.addEventListener('click', () => window.ShriApp.navigate('studio', { tab: 'video' }));
+    if (topStudio) topStudio.addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'video' }));
     const emptyStudio = document.getElementById('vidEmptyStudioBtn');
-    if (emptyStudio) emptyStudio.addEventListener('click', () => window.ShriApp.navigate('studio', { tab: 'video' }));
+    if (emptyStudio) emptyStudio.addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'video' }));
 
     const clearHist = document.getElementById('clearVidHistoryBtn');
     if (clearHist) clearHist.addEventListener('click', async () => {
-      await window.ShriDB.clearStore('history');
+      await window.ShriradhakrishnaDB.clearStore('history');
       render();
     });
 
@@ -733,8 +733,8 @@ window.ShriVideos = (() => {
       e.preventDefault();
       const name = document.getElementById('newPlaylistName').value.trim();
       if (!name) return;
-      await window.ShriDB.put('playlists', {
-        id: window.ShriDB.uid('pl'),
+      await window.ShriradhakrishnaDB.put('playlists', {
+        id: window.ShriradhakrishnaDB.uid('pl'),
         name,
         videoIds: [],
         isDemo: false,
@@ -743,7 +743,7 @@ window.ShriVideos = (() => {
       render();
     });
     panel.querySelectorAll('[data-del-pl]').forEach((b) => b.addEventListener('click', async () => {
-      await window.ShriDB.remove('playlists', b.dataset.delPl);
+      await window.ShriradhakrishnaDB.remove('playlists', b.dataset.delPl);
       render();
     }));
   }

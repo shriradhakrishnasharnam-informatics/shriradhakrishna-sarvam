@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriDB = (() => {
+window.ShriradhakrishnaDB = (() => {
   const DB_NAME = 'SRK_Sarvam_DB';
   const DB_VERSION = 1;
   const PREFS_KEY = 'shri_sarvam_prefs_v1';

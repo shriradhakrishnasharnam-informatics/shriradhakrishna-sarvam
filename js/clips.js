@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-window.ShriClips = (() => {
+window.ShriradhakrishnaClips = (() => {
   const SPEED_STEPS = [1, 1.25, 1.5, 2, 0.75];
   let muted = true;
   let speedIdx = 0;
@@ -33,17 +33,17 @@ window.ShriClips = (() => {
   }
 
   function linkifyCaption(text) {
-    const esc = window.ShriApp.esc;
+    const esc = window.ShriradhakrishnaApp.esc;
     return esc(text).replace(/(#[\p{L}\p{N}_]+)/gu, (tag) =>
       `<button type="button" class="hashtag-link" data-clip-tag="${esc(tag)}">${esc(tag)}</button>`
     );
   }
 
   async function openClipComments(clip) {
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const all = (await window.ShriDB.getAll('comments'))
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const all = (await window.ShriradhakrishnaDB.getAll('comments'))
       .filter((c) => c.targetType === 'clip' && c.targetId === clip.id)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
@@ -55,13 +55,13 @@ window.ShriClips = (() => {
         </form>
         ${all.length ? all.map((c) => `
           <div class="comment-item">
-            <strong style="font-size:var(--fs-sm);">${esc(c.authorName)} <span class="field-hint">${esc(c.authorHandle)} · ${esc(window.ShriI18n.formatRelative(c.createdAt))}</span></strong>
+            <strong style="font-size:var(--fs-sm);">${esc(c.authorName)} <span class="field-hint">${esc(c.authorHandle)} · ${esc(window.ShriradhakrishnaI18n.formatRelative(c.createdAt))}</span></strong>
             <div style="font-size:var(--fs-sm);">${esc(pick(c.text))}</div>
           </div>
         `).join('') : `<p class="field-hint">${esc(t('searchNoResults'))}</p>`}
       </div>`;
 
-    window.ShriApp.openModal({
+    window.ShriradhakrishnaApp.openModal({
       title: `${t('clipCommentDrawer')} (${all.length})`,
       bodyHtml,
       onMount: (bodyEl) => {
@@ -69,9 +69,9 @@ window.ShriClips = (() => {
           e.preventDefault();
           const val = bodyEl.querySelector('#clipCmtInput').value.trim();
           if (!val) return;
-          const p = window.ShriDB.getPrefs().profile;
-          await window.ShriDB.put('comments', {
-            id: window.ShriDB.uid('cmt'),
+          const p = window.ShriradhakrishnaDB.getPrefs().profile;
+          await window.ShriradhakrishnaDB.put('comments', {
+            id: window.ShriradhakrishnaDB.uid('cmt'),
             targetType: 'clip',
             targetId: clip.id,
             parentId: null,
@@ -99,13 +99,13 @@ window.ShriClips = (() => {
     onLeave();
     const panel = document.getElementById('view-clips');
     if (!panel) return;
-    const t = window.ShriI18n.t;
-    const pick = window.ShriI18n.pick;
-    const esc = window.ShriApp.esc;
-    const prefs = window.ShriDB.getPrefs();
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const prefs = window.ShriradhakrishnaDB.getPrefs();
     const currentSpeed = SPEED_STEPS[speedIdx];
 
-    clipsList = (await window.ShriDB.getAll('clips'))
+    clipsList = (await window.ShriradhakrishnaDB.getAll('clips'))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     if (!clipsList.length) {
@@ -114,13 +114,13 @@ window.ShriClips = (() => {
           <h3>${esc(t('clipEmpty'))}</h3>
           <button type="button" class="btn btn-primary btn-sm" id="clipEmptyAddBtn">+ ${esc(t('clipAddBtn'))}</button>
         </div>`;
-      document.getElementById('clipEmptyAddBtn').addEventListener('click', () => window.ShriApp.navigate('studio', { tab: 'clip' }));
+      document.getElementById('clipEmptyAddBtn').addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'clip' }));
       return;
     }
 
     const likedSet = new Set(prefs.likedClips || []);
     const savedSet = new Set(prefs.bookmarkedClips || []);
-    const allComments = await window.ShriDB.getAll('comments');
+    const allComments = await window.ShriradhakrishnaDB.getAll('comments');
 
     // Prepare media sources
     const slidesHtml = [];
@@ -146,23 +146,23 @@ window.ShriClips = (() => {
             ? `<video class="clip-media" src="${esc(src)}" playsinline ${prefs.autoLoopClips !== false ? 'loop' : ''} ${muted ? 'muted' : ''}></video>`
             : `<canvas class="clip-media" width="540" height="960" data-clip-canvas="${esc(c.id)}"></canvas>`}
           <div class="clip-gradient-scrim"></div>
-          <div class="clip-pause-indicator">${window.ShriApp.ICONS.play}</div>
+          <div class="clip-pause-indicator">${window.ShriradhakrishnaApp.ICONS.play}</div>
 
           <div class="clip-action-rail">
             <button type="button" class="clip-rail-btn ${isLiked ? 'active' : ''}" data-clip-like="${esc(c.id)}" aria-label="${esc(t('like'))}">
-              <span class="clip-rail-circle">${window.ShriApp.ICONS.heart}</span>
+              <span class="clip-rail-circle">${window.ShriradhakrishnaApp.ICONS.heart}</span>
               <span>${(c.likes || 0) + (isLiked ? 1 : 0)}</span>
             </button>
             <button type="button" class="clip-rail-btn" data-clip-cmt="${esc(c.id)}" aria-label="${esc(t('clipComments'))}">
-              <span class="clip-rail-circle">${window.ShriApp.ICONS.comment}</span>
+              <span class="clip-rail-circle">${window.ShriradhakrishnaApp.ICONS.comment}</span>
               <span>${cmtCount}</span>
             </button>
             <button type="button" class="clip-rail-btn ${isSaved ? 'active' : ''}" data-clip-save="${esc(c.id)}" aria-label="${esc(t('clipBookmark'))}">
-              <span class="clip-rail-circle">${window.ShriApp.ICONS.bookmark}</span>
+              <span class="clip-rail-circle">${window.ShriradhakrishnaApp.ICONS.bookmark}</span>
               <span>${esc(t(isSaved ? 'clipSaved' : 'clipBookmark'))}</span>
             </button>
             <button type="button" class="clip-rail-btn" data-clip-mute="1" aria-label="${esc(t(muted ? 'clipUnmute' : 'clipMute'))}">
-              <span class="clip-rail-circle">${muted ? window.ShriApp.ICONS.volumeOff : window.ShriApp.ICONS.volumeOn}</span>
+              <span class="clip-rail-circle">${muted ? window.ShriradhakrishnaApp.ICONS.volumeOff : window.ShriradhakrishnaApp.ICONS.volumeOn}</span>
               <span>${esc(t(muted ? 'clipUnmute' : 'clipMute'))}</span>
             </button>
             <button type="button" class="clip-rail-btn" data-clip-speed="1" aria-label="${esc(t('clipSpeed'))}">
@@ -170,14 +170,14 @@ window.ShriClips = (() => {
               <span>${esc(t('clipSpeed'))}</span>
             </button>
             <button type="button" class="clip-rail-btn" data-clip-share="${esc(c.id)}" aria-label="${esc(t('clipShareCard'))}">
-              <span class="clip-rail-circle">${window.ShriApp.ICONS.share}</span>
+              <span class="clip-rail-circle">${window.ShriradhakrishnaApp.ICONS.share}</span>
               <span>${esc(t('clipShareCard'))}</span>
             </button>
           </div>
 
           <div class="clip-overlay-info">
             <div class="clip-creator-row">
-              ${window.ShriApp.avatarHtml(c.channelName, c.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
+              ${window.ShriradhakrishnaApp.avatarHtml(c.channelName, c.channelHandle === '@shri_informatics' ? './assets/icons/shriradhakrishnasharnam-informatics-logo.svg' : '', 'avatar-sm')}
               <span class="clip-handle">${esc(c.channelHandle)}</span>
             </div>
             <div class="clip-caption" title="${esc(t('clipExpandedHint'))}">${linkifyCaption(pick(c.caption))}</div>
@@ -211,7 +211,7 @@ window.ShriClips = (() => {
       </div>
     `;
 
-    document.getElementById('clipsAddStudioBtn').addEventListener('click', () => window.ShriApp.navigate('studio', { tab: 'clip' }));
+    document.getElementById('clipsAddStudioBtn').addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'clip' }));
     document.getElementById('clipPrevBtn').addEventListener('click', () => scrollToClip(activeIndex - 1));
     document.getElementById('clipNextBtn').addEventListener('click', () => scrollToClip(activeIndex + 1));
 
@@ -271,7 +271,7 @@ window.ShriClips = (() => {
       slide.querySelectorAll('[data-clip-tag]').forEach((tagBtn) => {
         tagBtn.addEventListener('click', (e) => {
           e.stopPropagation();
-          window.ShriApp.navigate('microblog', { tag: tagBtn.dataset.clipTag });
+          window.ShriradhakrishnaApp.navigate('microblog', { tag: tagBtn.dataset.clipTag });
         });
       });
 
@@ -292,9 +292,9 @@ window.ShriClips = (() => {
     panel.querySelectorAll('[data-clip-like]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.clipLike;
-        const cur = window.ShriDB.getPrefs().likedClips || [];
+        const cur = window.ShriradhakrishnaDB.getPrefs().likedClips || [];
         const has = cur.includes(id);
-        window.ShriDB.savePrefs({ likedClips: has ? cur.filter((x) => x !== id) : [...cur, id] });
+        window.ShriradhakrishnaDB.savePrefs({ likedClips: has ? cur.filter((x) => x !== id) : [...cur, id] });
         btn.classList.toggle('active', !has);
         const clip = clipsList.find((x) => x.id === id);
         btn.querySelector('span:last-child').textContent = (clip?.likes || 0) + (!has ? 1 : 0);
@@ -304,9 +304,9 @@ window.ShriClips = (() => {
     panel.querySelectorAll('[data-clip-save]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.clipSave;
-        const cur = window.ShriDB.getPrefs().bookmarkedClips || [];
+        const cur = window.ShriradhakrishnaDB.getPrefs().bookmarkedClips || [];
         const has = cur.includes(id);
-        window.ShriDB.savePrefs({ bookmarkedClips: has ? cur.filter((x) => x !== id) : [...cur, id] });
+        window.ShriradhakrishnaDB.savePrefs({ bookmarkedClips: has ? cur.filter((x) => x !== id) : [...cur, id] });
         btn.classList.toggle('active', !has);
         btn.querySelector('span:last-child').textContent = t(!has ? 'clipSaved' : 'clipBookmark');
       });
@@ -324,7 +324,7 @@ window.ShriClips = (() => {
         muted = !muted;
         panel.querySelectorAll('video').forEach((v) => { v.muted = muted; });
         panel.querySelectorAll('[data-clip-mute]').forEach((b) => {
-          b.querySelector('.clip-rail-circle').innerHTML = muted ? window.ShriApp.ICONS.volumeOff : window.ShriApp.ICONS.volumeOn;
+          b.querySelector('.clip-rail-circle').innerHTML = muted ? window.ShriradhakrishnaApp.ICONS.volumeOff : window.ShriradhakrishnaApp.ICONS.volumeOn;
           b.querySelector('span:last-child').textContent = t(muted ? 'clipUnmute' : 'clipMute');
         });
       });
@@ -346,7 +346,7 @@ window.ShriClips = (() => {
       btn.addEventListener('click', () => {
         const clip = clipsList.find((x) => x.id === btn.dataset.clipShare);
         if (!clip) return;
-        window.ShriApp.generateShareCardPng({
+        window.ShriradhakrishnaApp.generateShareCardPng({
           author: clip.channelName,
           handle: clip.channelHandle,
           body: pick(clip.caption),
@@ -385,7 +385,7 @@ window.ShriClips = (() => {
 
     // Keyboard Up/Down arrow navigation (tablet / desktop)
     keyHandler = (e) => {
-      if (window.ShriApp.getCurrentRoute() !== 'clips') return;
+      if (window.ShriradhakrishnaApp.getCurrentRoute() !== 'clips') return;
       if (e.target.matches('input, textarea, select')) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
