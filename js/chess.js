@@ -21,27 +21,27 @@
 
   const NAAM_LIST = [
     { sa: 'जय श्रीराधाकृष्णः', hi: 'जय श्रीराधाकृष्ण', en: 'Jai Shriradhakrishna' },
-    { sa: 'श्रीराधाकृष्णाय नमः', hi: 'श्रीराधाकृष्णाय नमः', en: 'Shriradhakrishna' },
-    { sa: 'राधे श्याम', hi: 'राधे श्याम', en: 'Radhe Shyam' },
-    { sa: 'श्रीराधावल्लभः', hi: 'श्रीराधावल्लभ', en: 'Shriradhavallabha' },
-    { sa: 'वृन्दावनविहारी', hi: 'वृन्दावनविहारी', en: 'Vrindavanavihari' },
-    { sa: 'श्यामा-श्याम', hi: 'श्यामा-श्याम', en: 'Shyama-Shyam' },
-    { sa: 'गोविन्द गोपाल', hi: 'गोविन्द गोपाल', en: 'Govinda Gopala' },
-    { sa: 'मुरलीमनोहरः', hi: 'मुरलीमनोहर', en: 'Muralimanohara' },
-    { sa: 'राधिका-रमणः', hi: 'राधिका-रमण', en: 'Radhikaramana' },
+    { sa: 'श्रीराधाकृष्णाय नमः', hi: 'श्रीराधाकृष्ण', en: 'Shriradhakrishna' },
     { sa: 'श्रीराधामाधवः', hi: 'श्रीराधामाधव', en: 'Shriradhamadhava' },
-    { sa: 'नन्दनन्दनः', hi: 'नन्दनन्दन', en: 'Nandanandana' },
-    { sa: 'बाँकेबिहारी', hi: 'बाँकेबिहारी', en: 'Bankebihari' },
-    { sa: 'किशोरीजी', hi: 'किशोरीजी', en: 'Kishoriji' },
-    { sa: 'गिरिधरगोपालः', hi: 'गिरिधरगोपाल', en: 'Giridharagopala' },
-    { sa: 'हरे कृष्ण हरे राम', hi: 'हरे कृष्ण हरे राम', en: 'Hare Krishna Hare Rama' },
-    { sa: 'श्रीराधा-शरणम्', hi: 'श्रीराधा-शरणम्', en: 'Shriradha Sharanam' }
+    { sa: 'श्रीराधागोविन्दः', hi: 'श्रीराधागोविन्द', en: 'Shriradhagovinda' },
+    { sa: 'श्रीराधाकेशवः', hi: 'श्रीराधाकेशव', en: 'Shriradhakeshava' },
+    { sa: 'श्रीराधामधुसूदनः', hi: 'श्रीराधामधुसूदन', en: 'Shriradhamadhusudana' },
+    { sa: 'श्रीराधाहरिः', hi: 'श्रीराधाहरि', en: 'Shriradhahari' },
+    { sa: 'श्रीराधानन्दनन्दनः', hi: 'श्रीराधानन्दनन्दन', en: 'Shriradhanandanandana' },
+    { sa: 'श्रीराधाश्यामसुन्दरः', hi: 'श्रीराधाश्यामसुन्दर', en: 'Shriradhashyamasundara' },
+    { sa: 'श्रीराधावल्लभः', hi: 'श्रीराधावल्लभ', en: 'Shriradhavallabha' },
+    { sa: 'श्रीराधारमणः', hi: 'श्रीराधारमण', en: 'Shriradharamana' },
+    { sa: 'श्रीराधादामोदरः', hi: 'श्रीराधादामोदर', en: 'Shriradhadamodara' },
+    { sa: 'श्रीराधामुरलीमनोहरः', hi: 'श्रीराधामुरलीमनोहर', en: 'Shriradhamuralimanohara' },
+    { sa: 'श्रीराधावृन्दावनविहारी', hi: 'श्रीराधावृन्दावनविहारी', en: 'Shriradhavrindavanavihari' },
+    { sa: 'श्रीराधागिरिधरगोपालः', hi: 'श्रीराधागिरिधरगोपाल', en: 'Shriradhagiridharagopala' },
+    { sa: 'श्रीराधावासुदेवः', hi: 'श्रीराधावासुदेव', en: 'Shriradhavasudeva' }
   ];
 
   const FLOAT_NAAMS = {
-    hi: ['राधे', 'श्याम', 'श्रीराधाकृष्ण', 'जय श्रीराधाकृष्ण', 'राधे श्याम', 'गोविन्द', 'माधव', 'श्यामा-श्याम', 'मुरलीमनोहर', 'वृन्दावनविहारी', 'राधावल्लभ', 'हरि बोल'],
-    sa: ['राधे', 'श्यामः', 'श्रीराधाकृष्णः', 'जय श्रीराधाकृष्णः', 'राधे श्याम', 'गोविन्दः', 'माधवः', 'श्यामा-श्याम', 'मुरलीमनोहरः', 'वृन्दावनविहारी', 'राधावल्लभः', 'हरिः ॐ'],
-    en: ['Radhe', 'Shyam', 'Shriradhakrishna', 'Jai Shriradhakrishna', 'Radhe Shyam', 'Govinda', 'Madhava', 'Shyama-Shyam', 'Muralimanohara', 'Vrindavanavihari', 'Radhavallabha', 'Hari Bol']
+    hi: ['श्रीराधाकृष्ण', 'जय श्रीराधाकृष्ण', 'राधामाधव', 'राधागोविन्द', 'राधाकेशव', 'राधामधुसूदन', 'राधाहरि', 'राधानन्दनन्दन', 'राधाश्याम', 'राधावल्लभ', 'राधारमण', 'राधादामोदर', 'राधागिरिधारी', 'राधामुरलीमनोहर', 'राधागोपाल', 'राधाबाँकेबिहारी'],
+    sa: ['श्रीराधाकृष्णः', 'जय श्रीराधाकृष्णः', 'राधामाधवः', 'राधागोविन्दः', 'राधाकेशवः', 'राधामधुसूदनः', 'राधाहरिः', 'राधानन्दनन्दनः', 'राधाश्यामः', 'राधावल्लभः', 'राधारमणः', 'राधादामोदरः', 'राधागिरिधारी', 'राधामुरलीमनोहरः', 'राधागोपालः', 'राधावासुदेवः'],
+    en: ['Shriradhakrishna', 'Jai Shriradhakrishna', 'Radhamadhava', 'Radhagovinda', 'Radhakeshava', 'Radhamadhusudana', 'Radhahari', 'Radhanandanandana', 'Radhashyama', 'Radhavallabha', 'Radharamana', 'Radhadamodara', 'Radhagiridhari', 'Radhamuralimanohara', 'Radhagopala', 'Radhavasudeva']
   };
 
   const SHLOKAS = [
@@ -149,7 +149,7 @@
       rulesSec3: '3. Victory, Draw & Equanimity',
       rulesSec4: '4. Sacred Focus & Play Tips',
       close: 'Close',
-      frameBorder: 'Shriradhakrishna · Radhe Shyam · Jai Shriradhakrishna ·',
+      frameBorder: 'Radhe Krishna Radhe Krishna, Krishna Krishna Radhe Radhe · Radhe Shyam Radhe Shyam, Shyam Shyam Radhe Radhe',
       checkTip: 'The King is in check! Move the King, block the attack, or capture the attacker.',
       checkmateTip: 'Checkmate concludes this game. Remember victory and defeat calmly — Jai Shriradhakrishna!',
       stalemateTip: 'Stalemate! No legal moves remain while the King is safe — a peaceful draw.',
@@ -258,7 +258,7 @@
       rulesSec3: '३. विजय, समता (ड्रॉ) एवं समभाव',
       rulesSec4: '४. एकाग्र क्रीड़ा के सूत्र',
       close: 'बंद करें',
-      frameBorder: 'श्रीराधाकृष्ण · राधे श्याम · जय श्रीराधाकृष्ण ·',
+      frameBorder: 'राधे कृष्ण राधे कृष्ण, कृष्ण कृष्ण राधे राधे । राधे श्याम राधे श्याम, श्याम श्याम राधे राधे ॥',
       checkTip: 'राजा पर शह है! राजा को सुरक्षित हटाएँ, मार्ग रोकें, या आक्रमणकारी को रोकें।',
       checkmateTip: 'शह-मात के साथ यह खेल सम्पन्न हुआ। जय-पराजय में समभाव रखें — जय श्रीराधाकृष्ण!',
       stalemateTip: 'अवरोध-समान (स्टेलमेट)! राजा सुरक्षित है पर कोई वैध चाल शेष नहीं।',
@@ -367,7 +367,7 @@
       rulesSec3: '३. विजयः साम्यं समभावश्च',
       rulesSec4: '४. एकाग्र-क्रीडा-सूत्राणि',
       close: 'पिदधातु',
-      frameBorder: 'श्रीराधाकृष्णः · राधे श्याम · जय श्रीराधाकृष्णः ·',
+      frameBorder: 'राधे कृष्ण राधे कृष्ण, कृष्ण कृष्ण राधे राधे । राधे श्याम राधे श्याम, श्याम श्याम राधे राधे ॥',
       checkTip: 'नृपः आसन्न-त्रासे अस्ति! नृपं रक्षतु, मार्गं अवरुणद्धु, आक्रामकं वा निवारयतु।',
       checkmateTip: 'क्रीडा समाप्ता। जय-पराजये समत्वं धारयतु — जय श्रीराधाकृष्णः!',
       stalemateTip: 'गति-रोधः! नृपः सुरक्षितः परं न किञ्चित् वैधं पदम्।',
@@ -2154,8 +2154,8 @@
               <span class="ch-corner-lotus br" aria-hidden="true">${UI_ICONS.lotus}</span>
               <span class="ch-frame-label ch-frame-top" aria-hidden="true">${esc(d.frameBorder)}</span>
               <span class="ch-frame-label ch-frame-bottom" aria-hidden="true">${esc(d.frameBorder)}</span>
-              <span class="ch-frame-label ch-frame-left" aria-hidden="true">${esc(d.greeting)}</span>
-              <span class="ch-frame-label ch-frame-right" aria-hidden="true">${esc(d.greeting)}</span>
+              <span class="ch-frame-label ch-frame-left" aria-hidden="true">${esc(d.frameBorder)}</span>
+              <span class="ch-frame-label ch-frame-right" aria-hidden="true">${esc(d.frameBorder)}</span>
 
               <div class="ch-board-wrapper">
                 <div class="ch-board" id="chBoard" role="grid" aria-label="${esc(d.title)}"></div>

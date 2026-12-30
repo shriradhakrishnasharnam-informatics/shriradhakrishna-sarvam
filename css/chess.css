@@ -488,48 +488,60 @@ body.ch-focus-mode .ch-board-col {
   width: 100%;
   position: relative;
   border-radius: 18px;
-  padding: 22px;
+  padding: 25px;
   background: var(--ch-frame-outer);
   border: 2px solid var(--ch-frame-ring);
   box-shadow: 0 22px 48px -14px rgba(10, 12, 22, 0.7), inset 0 0 0 1px rgba(255, 232, 168, 0.24);
+  overflow: hidden;
 }
 
 .ch-frame-label {
   position: absolute;
   font-family: var(--font-serif);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.46rem, 1.05vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
   color: var(--ch-filigree-color);
   pointer-events: none;
   white-space: nowrap;
   user-select: none;
-  line-height: 1;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
   z-index: 6;
 }
 
 .ch-frame-top {
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 4px;
+  left: 22px;
+  right: 22px;
+  height: 17px;
 }
 
 .ch-frame-bottom {
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 4px;
+  left: 22px;
+  right: 22px;
+  height: 17px;
 }
 
 .ch-frame-left {
-  left: 11px;
+  left: 12px;
   top: 50%;
+  width: calc(100% - 44px);
+  height: 17px;
   transform: translate(-50%, -50%) rotate(-90deg);
   transform-origin: center;
 }
 
 .ch-frame-right {
-  right: 11px;
+  right: 12px;
   top: 50%;
+  width: calc(100% - 44px);
+  height: 17px;
   transform: translate(50%, -50%) rotate(90deg);
   transform-origin: center;
 }
@@ -1391,14 +1403,16 @@ body.ch-focus-mode .ch-board-col {
 
 @media (max-width: 520px) {
   .ch-board-frame {
-    padding: 18px;
+    padding: 20px;
   }
   .ch-frame-label {
-    font-size: 0.56rem;
-    letter-spacing: 0.04em;
+    font-size: 0.42rem;
+    letter-spacing: 0.01em;
+    height: 15px;
   }
-  .ch-frame-left { left: 9px; }
-  .ch-frame-right { right: 9px; }
+  .ch-frame-top, .ch-frame-bottom { left: 19px; right: 19px; }
+  .ch-frame-left { left: 10px; width: calc(100% - 38px); }
+  .ch-frame-right { right: 10px; width: calc(100% - 38px); }
   .ch-theme-row {
     grid-template-columns: repeat(2, 1fr);
   }

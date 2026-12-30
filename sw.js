@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v10-connect';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v10-c20261230';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -136,7 +136,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(request).then((cached) => {
+          caches.match(request, { ignoreSearch: true }).then((cached) => {
             if (cached) return cached;
             if (request.mode === 'navigate') return caches.match('./index.html');
             return undefined;
@@ -148,7 +148,7 @@ self.addEventListener('fetch', (event) => {
 
   // Cache-First for immutable icons / images / static media
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
