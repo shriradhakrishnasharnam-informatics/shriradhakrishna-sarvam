@@ -7,7 +7,7 @@
  */
 
 window.ShriApp = (() => {
-  const ROUTES = ['home', 'videos', 'clips', 'microblog', 'studio', 'vault'];
+  const ROUTES = ['home', 'videos', 'clips', 'microblog', 'chess', 'studio', 'vault'];
   const THEMES = ['light', 'dark', 'grayscale'];
   let currentRoute = 'home';
   let deferredInstallPrompt = null;
@@ -276,8 +276,13 @@ window.ShriApp = (() => {
     if (!window.ShriMiniApps) return;
     if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.onLeave();
     if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.onLeave();
+    if (currentRoute === 'chess' && window.ShriChess) window.ShriChess.onLeave();
 
     const foundApp = window.ShriEcosystem && window.ShriEcosystem.APPS.find((a) => a.id === appId);
+    if (foundApp && foundApp.nativeRoute) {
+      navigate(foundApp.nativeRoute, opts);
+      return;
+    }
     if (foundApp && foundApp.externalOnly) {
       window.open(foundApp.url, '_blank', 'noopener,noreferrer');
       return;
@@ -321,6 +326,9 @@ window.ShriApp = (() => {
     if (currentRoute === 'videos' && target !== 'videos' && window.ShriVideos) {
       window.ShriVideos.onLeave();
     }
+    if (currentRoute === 'chess' && target !== 'chess' && window.ShriChess) {
+      window.ShriChess.onLeave();
+    }
     currentRoute = target;
     pushedMiniAppHistory = false;
     if (!opts.skipHistory && window.location.hash !== `#${target}`) {
@@ -338,6 +346,7 @@ window.ShriApp = (() => {
     if (target === 'videos' && window.ShriVideos) window.ShriVideos.render(opts);
     if (target === 'clips' && window.ShriClips) window.ShriClips.render(opts);
     if (target === 'microblog' && window.ShriMicroblog) window.ShriMicroblog.render(opts);
+    if (target === 'chess' && window.ShriChess) window.ShriChess.render();
     if (target === 'studio' && window.ShriStudio) window.ShriStudio.render(opts);
     if (target === 'vault' && window.ShriVault) window.ShriVault.render();
 
@@ -355,6 +364,7 @@ window.ShriApp = (() => {
     if (currentRoute === 'videos' && window.ShriVideos) window.ShriVideos.render();
     if (currentRoute === 'clips' && window.ShriClips) window.ShriClips.render();
     if (currentRoute === 'microblog' && window.ShriMicroblog) window.ShriMicroblog.render();
+    if (currentRoute === 'chess' && window.ShriChess) window.ShriChess.render();
     if (currentRoute === 'studio' && window.ShriStudio) window.ShriStudio.render();
     if (currentRoute === 'vault' && window.ShriVault) window.ShriVault.render();
   }

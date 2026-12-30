@@ -6,7 +6,7 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v8-all11-themeorg';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v9-divya-chaturanga';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './favicon.svg',
   './assets/icons/shriradhakrishna-sarvam-icon.svg',
   './assets/icons/shriradhakrishna-sarvam-logo.svg',
+  './assets/icons/shriradhakrishna-chaturanga-icon.svg',
   './assets/icons/shriradhakrishna-panchangam-icon.svg',
   './assets/icons/shriradhakrishna-pratispardha-icon.svg',
   './assets/icons/shriradhakrishna-karyalaya-icon.svg',
@@ -34,6 +35,7 @@ const CORE_ASSETS = [
   './css/theme.css',
   './css/layout.css',
   './css/modules.css',
+  './css/chess.css',
   './js/i18n.js',
   './js/db.js',
   './js/backend-adapter.js',
@@ -45,7 +47,8 @@ const CORE_ASSETS = [
   './js/clips.js',
   './js/microblog.js',
   './js/studio.js',
-  './js/vault.js'
+  './js/vault.js',
+  './js/chess.js'
 ];
 
 function isNetworkFirstAsset(request, url) {

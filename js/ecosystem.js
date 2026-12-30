@@ -145,6 +145,25 @@ window.ShriEcosystem = (() => {
         hi: 'ऑफ़लाइन नाम जप गणक, माला ट्रैकर, संकल्प लक्ष्य एवं शांत दैनिक भक्ति साधना।',
         sa: 'ऑफ़लाइन नामजपगणकम्, माला-अभिलेखः, सङ्कल्पलक्ष्यं च शान्तदैनिकभक्तिसाधनायै।'
       }
+    },
+    {
+      id: 'shriradhakrishna-chaturanga',
+      glyph: 'चतु',
+      color: '#1E4D57',
+      category: 'culture',
+      nativeRoute: 'chess',
+      url: './index.html#chess',
+      repoUrl: 'https://github.com/Shriradhakrishnasharnam-Informatics/shriradhakrishna-sarvam',
+      name: {
+        en: 'Shriradhakrishna Divya Chaturanga',
+        hi: 'श्रीराधाकृष्ण दिव्य चतुरङ्गम्',
+        sa: 'श्रीराधाकृष्ण-दिव्य-चतुरङ्गम्'
+      },
+      desc: {
+        en: 'Sacred offline interactive chess with Shriradhakrishna Naam Smarana aura, temple audio, AI levels & Chaturanga guide.',
+        hi: 'श्रीराधाकृष्ण नाम-स्मरण आभा, तानपूरा नाद, AI स्तर एवं चतुरङ्ग बोध सहित पावन ऑफ़लाइन शतरञ्ज।',
+        sa: 'श्रीराधाकृष्ण-नाम-स्मरण-आभया, तानपूरा-नादेन, AI-स्तरैश्च सह पवित्रं ऑफ़लाइन-चतुरङ्गम्।'
+      }
     }
   ];
 
@@ -164,6 +183,11 @@ window.ShriEcosystem = (() => {
   const statusMap = {}; // { appId: 'checking' | 'online' | 'offline' }
 
   async function pingApp(app) {
+    if (app && app.nativeRoute) {
+      statusMap[app.id] = 'online';
+      updateStatusDom(app.id);
+      return;
+    }
     statusMap[app.id] = 'checking';
     updateStatusDom(app.id);
     if (!navigator.onLine) {
@@ -204,6 +228,7 @@ window.ShriEcosystem = (() => {
 
   const STAGED_APP_ICONS = new Set([
     'shriradhakrishna-sarvam',
+    'shriradhakrishna-chaturanga',
     'shriradhakrishna-panchangam',
     'shriradhakrishna-naam-jaap-sadhana',
     'shriradhakrishna-srishti-kalachakra',

@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./css/theme.css">
   <link rel="stylesheet" href="./css/layout.css">
   <link rel="stylesheet" href="./css/modules.css">
+  <link rel="stylesheet" href="./css/chess.css">
 </head>
 <body>
   <div class="app-shell">
@@ -98,6 +99,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <span class="nav-label" data-i18n="navMicroblog">विचार मंच</span>
           </button>
+          <button type="button" class="nav-item" data-route="chess">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l1-7-4.2 3.2L12 6.5 8.2 13.2 4 10l1 7z"/><path d="M5 19.5h14"/><circle cx="12" cy="4.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="nav-label" data-i18n="navChess">दिव्य चतुरङ्गम्</span>
+          </button>
 
           <div class="sidebar-section-label" data-i18n="navSectionTools">सृजन एवं गोपनीयता</div>
           <button type="button" class="nav-item" data-route="studio">
@@ -129,6 +134,7 @@
         <section id="view-videos" class="view-panel" aria-label="Video Channels"></section>
         <section id="view-clips" class="view-panel clips-panel" aria-label="Short Clips"></section>
         <section id="view-microblog" class="view-panel" aria-label="Microblog"></section>
+        <section id="view-chess" class="view-panel" aria-label="Shriradhakrishna Divya Chaturanga"></section>
         <section id="view-studio" class="view-panel" aria-label="Creator Studio and Community Feeds"></section>
         <section id="view-vault" class="view-panel" aria-label="Backup and Privacy Vault"></section>
         <section id="miniapp-stage" class="miniapp-stage" aria-label="Embedded Shriradhakrishna application workspace"></section>
@@ -168,6 +174,10 @@
         <button type="button" class="bottom-nav-item" data-route="microblog">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span data-i18n="navMicroblogShort">विचार</span>
+        </button>
+        <button type="button" class="bottom-nav-item" data-route="chess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l1-7-4.2 3.2L12 6.5 8.2 13.2 4 10l1 7z"/><path d="M5 19.5h14"/><circle cx="12" cy="4.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="navChessShort">चतुरङ्ग</span>
         </button>
         <button type="button" class="bottom-nav-item" data-route="studio">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
@@ -211,6 +221,7 @@
   <script src="./js/microblog.js"></script>
   <script src="./js/studio.js"></script>
   <script src="./js/vault.js"></script>
+  <script src="./js/chess.js"></script>
 
 <script>
   (function () {

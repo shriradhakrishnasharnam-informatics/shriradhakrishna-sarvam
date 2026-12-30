@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="shriradhakrishna-chaturanga">
+<!--
+  Shriradhakrishnasharnam Informatics — Shriradhakrishna Software Ecosystem
+  Copyright (C) 2026 Shriradhakrishnasharnam Informatics
+  Founder: B. R. Shriradhakrishnasharnam
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+  <defs>
+    <linearGradient id="badge-bg-chaturanga" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E4D57"/>
+      <stop offset="52%" stop-color="#17344E"/>
+      <stop offset="100%" stop-color="#281F4A"/>
+    </linearGradient>
+    <radialGradient id="badge-glow-chaturanga" cx="30%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#FFD54F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#badge-bg-chaturanga)" stroke="#FFD54F" stroke-opacity="0.72" stroke-width="6"/>
+  <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#badge-glow-chaturanga)"/>
+  <g id="portal-card-icon" transform="translate(112.00,112.00) scale(12.0000)" fill="none" stroke="#FFF8E1" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 17h14l1-7-4.2 3.2L12 6.5 8.2 13.2 4 10l1 7z" fill="#FFD54F" fill-opacity="0.22"/>
+    <path d="M5 19.5h14"/>
+    <circle cx="12" cy="4.8" r="1.2" fill="#FFD54F" stroke="#FFD54F"/>
+    <circle cx="4" cy="8.5" r="0.95" fill="#FFF8E1" stroke="none"/>
+    <circle cx="20" cy="8.5" r="0.95" fill="#FFF8E1" stroke="none"/>
+    <rect x="7.5" y="17" width="4.5" height="2.5" rx="0.4" fill="#FFD54F" fill-opacity="0.6" stroke="none"/>
+    <rect x="12" y="17" width="4.5" height="2.5" rx="0.4" fill="#FFF8E1" fill-opacity="0.2" stroke="none"/>
+  </g>
+</svg>
