@@ -8,9 +8,14 @@
 
 window.ShriradhakrishnaClips = (() => {
   const SPEED_STEPS = [1, 1.25, 1.5, 2, 0.75];
+  let clipMode = 'official'; // official | local
   let muted = true;
   let speedIdx = 0;
   let clipsList = [];
+  let officialShorts = [];
+  let activeOfficialIdx = 0;
+  let officialPlaylistMode = false;
+  let cachedFeeds = null;
   let players = new Map(); // clipId -> canvasPlayer
   let blobUrls = [];
   let observer = null;
@@ -30,6 +35,8 @@ window.ShriradhakrishnaClips = (() => {
       document.removeEventListener('keydown', keyHandler);
       keyHandler = null;
     }
+    const iframe = document.getElementById('officialShortIframe');
+    if (iframe) iframe.src = 'about:blank';
   }
 
   function linkifyCaption(text) {
@@ -37,6 +44,234 @@ window.ShriradhakrishnaClips = (() => {
     return esc(text).replace(/(#[\p{L}\p{N}_]+)/gu, (tag) =>
       `<button type="button" class="hashtag-link" data-clip-tag="${esc(tag)}">${esc(tag)}</button>`
     );
+  }
+
+  function selectOfficialClipByIndex(idx) {
+    if (!officialShorts.length) return -1;
+    const clamped = Math.max(0, Math.min(officialShorts.length - 1, Number(idx) || 0));
+    activeOfficialIdx = clamped;
+    officialPlaylistMode = false;
+    return clamped;
+  }
+
+  function getOfficialClipState() {
+    return {
+      clipMode,
+      activeOfficialIdx,
+      activeClipId: officialShorts[activeOfficialIdx]?.id || '',
+      officialPlaylistMode
+    };
+  }
+
+  async function renderOfficialShorts(panel, forceRefresh = false) {
+    onLeave();
+    const OM = window.ShriradhakrishnaOfficialMedia;
+    const t = window.ShriradhakrishnaI18n.t;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const formatDate = window.ShriradhakrishnaI18n.formatDate;
+
+    if (!cachedFeeds || forceRefresh) {
+      cachedFeeds = OM ? await OM.loadOfficialMediaFeeds(forceRefresh) : { channels: { shorts: { items: [] } } };
+    }
+    const ch = (cachedFeeds && cachedFeeds.channels && cachedFeeds.channels.shorts)
+      ? cachedFeeds.channels.shorts
+      : (OM ? OM.OFFICIAL_CHANNELS.shorts : { name: 'Shriradhakrishnasharnam Shorts', handle: '@ShriradhakrishnasharnamShorts', items: [] });
+    officialShorts = Array.isArray(ch.items) ? ch.items : [];
+    if (activeOfficialIdx >= officialShorts.length) activeOfficialIdx = 0;
+
+    const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+    const activeClip = officialShorts[activeOfficialIdx] || null;
+    const usePlaylist = officialPlaylistMode || !activeClip;
+    const embedUrl = OM
+      ? (usePlaylist
+          ? OM.buildYouTubePlaylistEmbedUrl(ch.uploadsPlaylistId || ch.shortsPlaylistId)
+          : OM.buildYouTubeEmbedUrl(activeClip.id, { loop: true }))
+      : '';
+    const watchUrl = activeClip && OM ? OM.buildYouTubeWatchUrl(activeClip.id, true) : (ch.channelUrl || 'https://www.youtube.com/@ShriradhakrishnasharnamShorts');
+    const subscribeUrl = ch.subscribeUrl || 'https://www.youtube.com/@ShriradhakrishnasharnamShorts?sub_confirmation=1';
+
+    const stageContent = !online
+      ? `<div class="offline-embed-card">
+           ${activeClip?.thumbnailUrl ? `<img class="offline-thumb-bg" src="${esc(activeClip.thumbnailUrl)}" alt="" loading="lazy">` : ''}
+           ${OM ? OM.ICONS.wifiOff : ''}
+           <strong>${esc(t('offlineEmbedTitle'))}</strong>
+           <p class="field-hint">${esc(t('offlineEmbedDesc'))}</p>
+           ${activeClip ? `<strong style="font-size:var(--fs-sm);">${esc(activeClip.title)}</strong>` : ''}
+         </div>`
+      : (embedUrl
+          ? `<iframe id="officialShortIframe" src="${esc(embedUrl)}" title="${esc(activeClip ? activeClip.title : ch.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+          : `<div class="offline-embed-card"><strong>${esc(t('clipEmpty'))}</strong></div>`);
+
+    panel.innerHTML = `
+      <div class="view-header" style="width:100%;max-width:1120px;margin:0 auto 0.75rem;">
+        <div>
+          <h1 style="font-size:var(--fs-lg);">${esc(t('clipsTitle'))}</h1>
+          <p class="view-subtitle">${esc(t('clipsSubtitle'))}</p>
+        </div>
+        <div class="view-header-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="clipsAddStudioBtn">+ ${esc(t('clipAddBtn'))}</button>
+        </div>
+      </div>
+
+      <div class="video-subtabs" role="tablist" style="width:100%;max-width:1120px;margin:0 auto 0.85rem;">
+        <button type="button" class="chip active" data-clip-mode="official">${esc(t('clipTabOfficial'))}</button>
+        <button type="button" class="chip" data-clip-mode="local">${esc(t('clipTabLocal'))}</button>
+      </div>
+
+      <div class="official-channel-header" style="width:100%;max-width:1120px;margin:0 auto 0.9rem;">
+        <div class="official-channel-id">
+          <span class="official-brand-badge shorts-badge">${OM ? OM.ICONS.shortsMark : ''}</span>
+          <div class="official-channel-meta">
+            <h2>
+              <span>${esc(ch.name || t('officialShortsName'))}</span>
+              <span class="official-verified-icon" title="Official">${OM ? OM.ICONS.verified : ''}</span>
+            </h2>
+            <p>${esc(ch.handle || '@ShriradhakrishnasharnamShorts')} · ${officialShorts.length} ${esc(t('clipsCountSuffix'))}</p>
+          </div>
+        </div>
+        <div class="official-channel-actions">
+          <button type="button" class="btn btn-sm ${usePlaylist && officialShorts.length ? 'btn-primary' : ''}" id="shortsTogglePlaylistBtn" style="min-height:44px;">
+            ${OM ? OM.ICONS.playlist : ''} <span>${esc(t(usePlaylist && officialShorts.length ? 'allClipsGrid' : 'continuousShortsPlaylist'))}</span>
+          </button>
+          <a class="social-cta-btn social-cta-outline ${!online ? 'is-offline' : ''}" href="${esc(ch.channelUrl || 'https://www.youtube.com/@ShriradhakrishnasharnamShorts')}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+            ${window.ShriradhakrishnaApp.ICONS.external} <span>${esc(t('openOnYouTube'))}</span>
+          </a>
+          <a class="social-cta-btn social-cta-yt ${!online ? 'is-offline' : ''}" href="${esc(subscribeUrl)}" target="_blank" rel="noopener noreferrer" data-outbound-social="1" aria-label="${esc(t('subscribeShortsBtn'))} — ${esc(ch.handle)}">
+            ${OM ? OM.ICONS.ytBell : ''} <span>${esc(t('subscribeShortsBtn'))}</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="in-app-note-line" style="width:100%;max-width:1120px;margin:0 auto 0.75rem;">${esc(t('inAppPlaybackNote'))}</p>
+
+      <div class="official-shorts-layout" style="max-width:1120px;margin:0 auto;">
+        <div class="official-shorts-stage-col">
+          <div class="official-shorts-frame-wrap" id="officialShortsStage">
+            ${stageContent}
+          </div>
+
+          <div class="official-shorts-controls">
+            <div class="official-shorts-nav">
+              <button type="button" class="btn btn-sm btn-icon" id="shortPrevBtn" ${officialShorts.length <= 1 || activeOfficialIdx === 0 ? 'disabled' : ''} title="${esc(t('clipPrev'))}" aria-label="${esc(t('clipPrev'))}">
+                ${OM ? OM.ICONS.arrowUp : '↑'}
+              </button>
+              <button type="button" class="btn btn-sm btn-icon" id="shortNextBtn" ${officialShorts.length <= 1 || activeOfficialIdx >= officialShorts.length - 1 ? 'disabled' : ''} title="${esc(t('clipNext'))}" aria-label="${esc(t('clipNext'))}">
+                ${OM ? OM.ICONS.arrowDown : '↓'}
+              </button>
+              <span class="field-hint" style="font-variant-numeric:tabular-nums;margin-left:0.25rem;">
+                ${officialShorts.length ? `${activeOfficialIdx + 1} / ${officialShorts.length}` : '—'}
+              </span>
+            </div>
+            <a class="social-cta-btn social-cta-yt ${!online ? 'is-offline' : ''}" href="${esc(subscribeUrl)}" target="_blank" rel="noopener noreferrer" data-outbound-social="1" style="padding:0.4rem 0.9rem;font-size:var(--fs-xs);">
+              ${OM ? OM.ICONS.ytBell : ''} <span>${esc(t('subscribeBtn'))}</span>
+            </a>
+          </div>
+
+          ${activeClip && !usePlaylist ? `
+            <div class="official-shorts-meta">
+              <div style="font-weight:700;font-size:var(--fs-sm);line-height:1.4;">${esc(activeClip.title)}</div>
+              <div class="field-hint" style="margin-top:0.25rem;">
+                ${esc(formatDate(activeClip.publishedAt))}
+                ${activeClip.views ? ` · ${window.ShriradhakrishnaI18n.formatCount(activeClip.views)} ${esc(t('views'))}` : ''}
+              </div>
+              ${activeClip.descriptionExcerpt ? `<p class="field-hint" style="margin-top:0.45rem;line-height:1.5;">${esc(activeClip.descriptionExcerpt)}</p>` : ''}
+              <div style="margin-top:0.55rem;">
+                <a class="btn btn-sm" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+                  ${window.ShriradhakrishnaApp.ICONS.external} <span>${esc(t('openOnYouTube'))}</span>
+                </a>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div>
+          <h2 style="font-size:var(--fs-md);margin-bottom:0.65rem;display:flex;align-items:center;gap:0.4rem;">
+            ${OM ? OM.ICONS.grid : ''} <span>${esc(t('allClipsGrid'))} (${officialShorts.length})</span>
+          </h2>
+          ${officialShorts.length ? `
+            <div class="official-shorts-grid">
+              ${officialShorts.map((item, idx) => {
+                const isActive = !usePlaylist && idx === activeOfficialIdx;
+                return `
+                  <button type="button" class="short-thumb-card ${isActive ? 'is-playing' : ''}" data-official-short-idx="${idx}" aria-pressed="${isActive ? 'true' : 'false'}">
+                    <div class="short-thumb-media">
+                      <img src="${esc(item.thumbnailUrl || (OM ? OM.buildThumbnailUrl(item.id) : ''))}" alt="${esc(item.title)}" loading="lazy">
+                      <div class="video-play-overlay"><span class="video-play-circle">${window.ShriradhakrishnaApp.ICONS.play}</span></div>
+                    </div>
+                    <div class="short-thumb-title">${esc(item.title)}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+          ` : `<div class="empty-state"><p>${esc(t('clipEmpty'))}</p></div>`}
+        </div>
+      </div>
+    `;
+
+    if (OM) OM.bindOutboundOfflineGuard(panel);
+
+    panel.querySelectorAll('[data-clip-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        clipMode = b.dataset.clipMode;
+        render();
+      });
+    });
+
+    const addBtn = document.getElementById('clipsAddStudioBtn');
+    if (addBtn) addBtn.addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'clip' }));
+
+    const plBtn = document.getElementById('shortsTogglePlaylistBtn');
+    if (plBtn) {
+      plBtn.addEventListener('click', () => {
+        if (!officialShorts.length) return;
+        officialPlaylistMode = !officialPlaylistMode;
+        renderOfficialShorts(panel);
+      });
+    }
+
+    const prevBtn = document.getElementById('shortPrevBtn');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (activeOfficialIdx > 0) {
+          selectOfficialClipByIndex(activeOfficialIdx - 1);
+          renderOfficialShorts(panel);
+        }
+      });
+    }
+
+    const nextBtn = document.getElementById('shortNextBtn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (activeOfficialIdx < officialShorts.length - 1) {
+          selectOfficialClipByIndex(activeOfficialIdx + 1);
+          renderOfficialShorts(panel);
+        }
+      });
+    }
+
+    panel.querySelectorAll('[data-official-short-idx]').forEach((card) => {
+      card.addEventListener('click', () => {
+        selectOfficialClipByIndex(Number(card.dataset.officialShortIdx));
+        renderOfficialShorts(panel).then(() => {
+          const stEl = document.getElementById('officialShortsStage');
+          if (stEl) stEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+    });
+
+    keyHandler = (e) => {
+      if (window.ShriradhakrishnaApp.getCurrentRoute() !== 'clips' || clipMode !== 'official') return;
+      if (e.target.matches('input, textarea, select')) return;
+      if (e.key === 'ArrowDown' && activeOfficialIdx < officialShorts.length - 1) {
+        e.preventDefault();
+        selectOfficialClipByIndex(activeOfficialIdx + 1);
+        renderOfficialShorts(panel);
+      } else if (e.key === 'ArrowUp' && activeOfficialIdx > 0) {
+        e.preventDefault();
+        selectOfficialClipByIndex(activeOfficialIdx - 1);
+        renderOfficialShorts(panel);
+      }
+    };
+    document.addEventListener('keydown', keyHandler);
   }
 
   async function openClipComments(clip) {
@@ -95,10 +330,8 @@ window.ShriradhakrishnaClips = (() => {
     scroller.scrollTo({ top: clamped * scroller.clientHeight, behavior: 'smooth' });
   }
 
-  async function render(opts = {}) {
+  async function renderLocalClips(panel, opts = {}) {
     onLeave();
-    const panel = document.getElementById('view-clips');
-    if (!panel) return;
     const t = window.ShriradhakrishnaI18n.t;
     const pick = window.ShriradhakrishnaI18n.pick;
     const esc = window.ShriradhakrishnaApp.esc;
@@ -108,12 +341,22 @@ window.ShriradhakrishnaClips = (() => {
     clipsList = (await window.ShriradhakrishnaDB.getAll('clips'))
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
+    const tabsHtml = `
+      <div class="video-subtabs" role="tablist" style="width:100%;max-width:440px;margin-bottom:0.55rem;">
+        <button type="button" class="chip" data-clip-mode="official">${esc(t('clipTabOfficial'))}</button>
+        <button type="button" class="chip active" data-clip-mode="local">${esc(t('clipTabLocal'))}</button>
+      </div>`;
+
     if (!clipsList.length) {
       panel.innerHTML = `
-        <div class="empty-state" style="margin:2rem auto;max-width:520px;">
-          <h3>${esc(t('clipEmpty'))}</h3>
-          <button type="button" class="btn btn-primary btn-sm" id="clipEmptyAddBtn">+ ${esc(t('clipAddBtn'))}</button>
+        <div class="clips-shell">
+          ${tabsHtml}
+          <div class="empty-state" style="margin:2rem auto;max-width:520px;">
+            <h3>${esc(t('clipEmpty'))}</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="clipEmptyAddBtn">+ ${esc(t('clipAddBtn'))}</button>
+          </div>
         </div>`;
+      panel.querySelectorAll('[data-clip-mode]').forEach((b) => b.addEventListener('click', () => { clipMode = b.dataset.clipMode; render(); }));
       document.getElementById('clipEmptyAddBtn').addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'clip' }));
       return;
     }
@@ -122,9 +365,7 @@ window.ShriradhakrishnaClips = (() => {
     const savedSet = new Set(prefs.bookmarkedClips || []);
     const allComments = await window.ShriradhakrishnaDB.getAll('comments');
 
-    // Prepare media sources
     const slidesHtml = [];
-    const blobLookup = {};
     for (const c of clipsList) {
       let src = c.mediaUrl || '';
       if (!src && c.blobId) {
@@ -134,7 +375,6 @@ window.ShriradhakrishnaClips = (() => {
           src = u;
         }
       }
-      blobLookup[c.id] = src;
 
       const isLiked = likedSet.has(c.id);
       const isSaved = savedSet.has(c.id);
@@ -192,6 +432,7 @@ window.ShriradhakrishnaClips = (() => {
 
     panel.innerHTML = `
       <div class="clips-shell">
+        ${tabsHtml}
         <div class="clips-toolbar">
           <div style="display:flex;align-items:center;gap:0.5rem;">
             <h1 style="font-size:var(--fs-lg);">${esc(t('clipsTitle'))}</h1>
@@ -211,11 +452,17 @@ window.ShriradhakrishnaClips = (() => {
       </div>
     `;
 
+    panel.querySelectorAll('[data-clip-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        clipMode = b.dataset.clipMode;
+        render();
+      });
+    });
+
     document.getElementById('clipsAddStudioBtn').addEventListener('click', () => window.ShriradhakrishnaApp.navigate('studio', { tab: 'clip' }));
     document.getElementById('clipPrevBtn').addEventListener('click', () => scrollToClip(activeIndex - 1));
     document.getElementById('clipNextBtn').addEventListener('click', () => scrollToClip(activeIndex + 1));
 
-    // Initialize canvas players & video controls
     clipsList.forEach((c) => {
       const slide = panel.querySelector(`[data-clip-id="${c.id}"]`);
       const fill = document.getElementById(`clipFill-${c.id}`);
@@ -244,7 +491,6 @@ window.ShriradhakrishnaClips = (() => {
         });
       }
 
-      // Tap-to-pause/play on media area
       slide.addEventListener('click', (e) => {
         if (e.target.closest('.clip-action-rail, .clip-caption, .clip-scrubber, button')) return;
         if (videoEl) {
@@ -261,13 +507,11 @@ window.ShriradhakrishnaClips = (() => {
         }
       });
 
-      // Expandable caption
       slide.querySelector('.clip-caption').addEventListener('click', (e) => {
         if (e.target.closest('[data-clip-tag]')) return;
         e.currentTarget.classList.toggle('expanded');
       });
 
-      // Hashtag jump to Microblog filtered by tag
       slide.querySelectorAll('[data-clip-tag]').forEach((tagBtn) => {
         tagBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -275,7 +519,6 @@ window.ShriradhakrishnaClips = (() => {
         });
       });
 
-      // Scrubber seek
       slide.querySelector('[data-clip-scrub]').addEventListener('click', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -288,7 +531,6 @@ window.ShriradhakrishnaClips = (() => {
       });
     });
 
-    // Rail Actions
     panel.querySelectorAll('[data-clip-like]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.clipLike;
@@ -351,12 +593,11 @@ window.ShriradhakrishnaClips = (() => {
           handle: clip.channelHandle,
           body: pick(clip.caption),
           subtitle: t('clipsTitle'),
-          filename: `shri-clip-${clip.id}.png`
+          filename: `shriradhakrishna-clip-${clip.id}.png`
         });
       });
     });
 
-    // IntersectionObserver auto-plays only the visible vertical clip
     const scroller = document.getElementById('clipsScroller');
     observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -377,15 +618,13 @@ window.ShriradhakrishnaClips = (() => {
 
     panel.querySelectorAll('.clip-slide').forEach((sl) => observer.observe(sl));
 
-    // Focus requested clip if navigated from global search
     if (opts.focusClipId) {
       const idx = clipsList.findIndex((c) => c.id === opts.focusClipId);
       if (idx >= 0) setTimeout(() => scrollToClip(idx), 80);
     }
 
-    // Keyboard Up/Down arrow navigation (tablet / desktop)
     keyHandler = (e) => {
-      if (window.ShriradhakrishnaApp.getCurrentRoute() !== 'clips') return;
+      if (window.ShriradhakrishnaApp.getCurrentRoute() !== 'clips' || clipMode !== 'local') return;
       if (e.target.matches('input, textarea, select')) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -398,5 +637,16 @@ window.ShriradhakrishnaClips = (() => {
     document.addEventListener('keydown', keyHandler);
   }
 
-  return { render, onLeave };
+  async function render(opts = {}) {
+    const panel = document.getElementById('view-clips');
+    if (!panel) return;
+    if (opts.focusClipId) clipMode = 'local';
+    if (opts.mode === 'official' || opts.mode === 'local') clipMode = opts.mode;
+    if (clipMode === 'official') {
+      return renderOfficialShorts(panel, Boolean(opts.forceRefresh));
+    }
+    return renderLocalClips(panel, opts);
+  }
+
+  return { render, onLeave, selectOfficialClipByIndex, getOfficialClipState };
 })();

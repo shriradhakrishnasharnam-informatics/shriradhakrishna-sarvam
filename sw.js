@@ -6,12 +6,14 @@
  * See LICENSE for full AGPLv3 terms and NOTICE for trademark & commercial licensing.
  */
 
-const CACHE_NAME = 'shriradhakrishna-sarvam-v11-c20261230';
+const CACHE_NAME = 'shriradhakrishna-sarvam-v12-c20261231';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './favicon.svg',
+  './data/official-media-feeds.json',
+  './data/microblog-feed.json',
   './assets/icons/shriradhakrishna-sarvam-icon.svg',
   './assets/icons/shriradhakrishna-sarvam-logo.svg',
   './assets/icons/shriradhakrishna-chaturanga-icon.svg',
@@ -40,6 +42,7 @@ const CORE_ASSETS = [
   './js/db.js',
   './js/backend-adapter.js',
   './js/demo-seed.js',
+  './js/official-media.js',
   './js/app.js',
   './js/miniapps.js',
   './js/ecosystem.js',

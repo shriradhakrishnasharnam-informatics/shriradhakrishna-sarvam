@@ -1,0 +1,107 @@
+{
+  "schema": "shriradhakrishna-microblog-feed/v1",
+  "profile": {
+    "name": "B. R. Shriradhakrishnasharnam",
+    "handle": "@Shriradhakrsna",
+    "affiliation": "Shriradhakrishnasharnam Informatics",
+    "profileUrl": "https://x.com/Shriradhakrsna",
+    "followUrl": "https://x.com/intent/follow?screen_name=Shriradhakrsna",
+    "bio": {
+      "en": "Founder & Principal Architect, Shriradhakrishnasharnam Informatics. Open-source sovereign systems, offline-first software, custom browsers, and Indic computational research.",
+      "hi": "संस्थापक एवं प्रमुख वास्तुकार, श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स। मुक्त-स्रोत, ऑफ़लाइन-प्रथम सॉफ्टवेयर, निजी ब्राउज़र एवं भारतीय संगणना अनुसंधान।",
+      "sa": "संस्थापकः प्रमुखवास्तुकारश्च, श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स। मुक्तस्रोत-अन्तर्जालरहित-तन्त्रांशः, निजीब्राउज़रः भारतीयसङ्गणनानुसन्धानं च।"
+    }
+  },
+  "posts": [
+    {
+      "id": "srk-x-sarvam-media",
+      "pinned": true,
+      "createdAt": "2026-12-31T00:00:00Z",
+      "url": "https://x.com/Shriradhakrsna",
+      "text": {
+        "en": "Watch Shriradhakrishnasharnam Records (#videos) and Shriradhakrishnasharnam Shorts (#clips) natively inside Shriradhakrishna Sarvam — privacy-enhanced embeds, zero ad clutter, offline-first shell.",
+        "hi": "श्रीराधाकृष्ण सर्वम् के भीतर ही श्रीराधाकृष्णशरणम् रिकॉर्ड्स (#videos) और शॉर्ट्स (#clips) सीधे देखें — गोपनीयता-अनुकूल एम्बेड, शून्य विज्ञापन और ऑफ़लाइन-प्रथम अनुभव।",
+        "sa": "श्रीराधाकृष्ण सर्वम् मध्ये एव श्रीराधाकृष्णशरणम् रिकॉर्ड्स (#videos) शॉर्ट्स (#clips) च साक्षात् पश्यतु — गोपनीयतायुक्तम्, विज्ञापनरहितम्, अन्तर्जालरहितञ्च।"
+      },
+      "linkUrl": "https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-sarvam/",
+      "linkLabel": {
+        "en": "Open Shriradhakrishna Sarvam",
+        "hi": "श्रीराधाकृष्ण सर्वम् खोलें",
+        "sa": "श्रीराधाकृष्ण सर्वम् उद्घाटयतु"
+      },
+      "tags": ["#ShriradhakrishnaSarvam", "#OpenSource", "#OfflineFirst"]
+    },
+    {
+      "id": "srk-x-panchangam-muhurta",
+      "pinned": false,
+      "createdAt": "2026-12-30T18:00:00Z",
+      "url": "https://x.com/Shriradhakrsna",
+      "text": {
+        "en": "Shriradhakrishna Panchangam now computes the next auspicious date and 7-day, 1-month, 6-month, and 1-year frequencies across Kshaur Karma, Vidyarambh, Vivah, Griha Pravesh, Yatra, and Purchase — 100% offline.",
+        "hi": "श्रीराधाकृष्ण पञ्चाङ्गम् में अब क्षौर कर्म, विद्यारम्भ, विवाह, गृहप्रवेश, यात्रा और क्रय-विक्रय हेतु अगली शुभ तिथि तथा ७ दिन, १ माह, ६ माह और १ वर्ष की गणना पूर्णतः ऑफ़लाइन उपलब्ध है।",
+        "sa": "श्रीराधाकृष्ण पञ्चाङ्गम् मध्ये क्षौर-विद्यारम्भ-विवाह-गृहप्रवेश-यात्रा-क्रयाणाम् अग्रिमशुभतिथिः ७-दिवस-१-मास-६-मास-१-वर्ष-आवृत्तिश्च पूर्णतः अन्तर्जालरहिता उपलब्धा।"
+      },
+      "linkUrl": "https://shriradhakrishnasharnam-informatics.github.io/shriradhakrishna-panchangam/",
+      "linkLabel": {
+        "en": "Launch Shriradhakrishna Panchangam",
+        "hi": "श्रीराधाकृष्ण पञ्चाङ्गम् खोलें",
+        "sa": "श्रीराधाकृष्ण पञ्चाङ्गम् उद्घाटयतु"
+      },
+      "tags": ["#ShriradhakrishnaPanchangam", "#Jyotish", "#OfflineFirst"]
+    },
+    {
+      "id": "srk-x-records-channel",
+      "pinned": false,
+      "createdAt": "2026-12-29T12:00:00Z",
+      "url": "https://www.youtube.com/@ShriradhakrishnasharnamRecords",
+      "text": {
+        "en": "Explore devotional kirtans, educational videos, and full-length recordings on @ShriradhakrishnasharnamRecords — subscribe on YouTube or stream directly inside #videos.",
+        "hi": "@ShriradhakrishnasharnamRecords पर भजन, कीर्तन, शैक्षिक वीडियो और दीर्घ रिकॉर्डिंग देखें — YouTube पर सब्सक्राइब करें या सीधे #videos में सुनें।",
+        "sa": "@ShriradhakrishnasharnamRecords मध्ये कीर्तनानि, शैक्षिकचलचित्राणि दीर्घध्वनिमुद्रणानि च पश्यतु — YouTube मध्ये सदस्यः भवतु वा #videos मध्ये शृणोतु।"
+      },
+      "linkUrl": "https://www.youtube.com/@ShriradhakrishnasharnamRecords?sub_confirmation=1",
+      "linkLabel": {
+        "en": "Subscribe to Records",
+        "hi": "रिकॉर्ड्स सब्सक्राइब करें",
+        "sa": "रिकॉर्ड्स सदस्यः भवतु"
+      },
+      "tags": ["#ShriradhakrishnasharnamRecords", "#YouTube"]
+    },
+    {
+      "id": "srk-x-shorts-channel",
+      "pinned": false,
+      "createdAt": "2026-12-28T12:00:00Z",
+      "url": "https://www.youtube.com/@ShriradhakrishnasharnamShorts",
+      "text": {
+        "en": "Bite-sized science explainers, investor awareness, and quick insights on @ShriradhakrishnasharnamShorts — watch vertically in #clips or subscribe on YouTube.",
+        "hi": "@ShriradhakrishnasharnamShorts पर विज्ञान, जागरूकता और ज्ञानवर्धक लघु वीडियो देखें — #clips में ऊर्ध्वाधर देखें या YouTube पर सब्सक्राइब करें।",
+        "sa": "@ShriradhakrishnasharnamShorts मध्ये विज्ञान-जागरूकता-लघुचलचित्राणि पश्यतु — #clips मध्ये ऊर्ध्वाधरं पश्यतु वा सदस्यः भवतु।"
+      },
+      "linkUrl": "https://www.youtube.com/@ShriradhakrishnasharnamShorts?sub_confirmation=1",
+      "linkLabel": {
+        "en": "Subscribe to Shorts",
+        "hi": "शॉर्ट्स सब्सक्राइब करें",
+        "sa": "शॉर्ट्स सदस्यः भवतु"
+      },
+      "tags": ["#ShriradhakrishnasharnamShorts", "#Shorts"]
+    },
+    {
+      "id": "srk-x-ecosystem-portal",
+      "pinned": false,
+      "createdAt": "2026-12-27T10:00:00Z",
+      "url": "https://shriradhakrishnasharnam-informatics.github.io/",
+      "text": {
+        "en": "All Shriradhakrishnasharnam Informatics apps are free, ad-free, open-source under GNU AGPLv3, with commercial licensing and custom engineering available for teams.",
+        "hi": "श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स के सभी ऐप निःशुल्क, विज्ञापन-रहित एवं GNU AGPLv3 के अंतर्गत मुक्त-स्रोत हैं। संस्थाओं हेतु वाणिज्यिक लाइसेंस एवं कस्टम इंजीनियरिंग उपलब्ध है।",
+        "sa": "श्रीराधाकृष्णशरणम् इन्फॉर्मेटिक्स इत्यस्य सर्वे अनुप्रयोगाः निःशुल्काः, विज्ञापनरहिताः GNU AGPLv3 अन्तर्गत-मुक्तस्रोताश्च सन्ति। संस्थाभ्यः वाणिज्यिकानुज्ञापत्रम् उपलब्धम्।"
+      },
+      "linkUrl": "https://shriradhakrishnasharnam-informatics.github.io/#work-with-us",
+      "linkLabel": {
+        "en": "Explore Portal & Services",
+        "hi": "पोर्टल व सेवाएँ देखें",
+        "sa": "जालपुटं सेवाश्च पश्यतु"
+      },
+      "tags": ["#ShriradhakrishnasharnamInformatics", "#AGPLv3"]
+    }
+  ]
+}

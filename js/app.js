@@ -223,6 +223,9 @@ window.ShriradhakrishnaApp = (() => {
       metaTheme.content = valid === 'dark' ? '#12100E' : (valid === 'grayscale' ? '#000000' : '#D84315');
     }
     if (window.ShriMiniApps) window.ShriMiniApps.broadcastSync();
+    if (currentRoute === 'microblog' && window.ShriMicroblog && window.ShriMicroblog.syncTheme) {
+      window.ShriMicroblog.syncTheme(valid);
+    }
   }
 
   function applyFontScale(scale) {
@@ -241,6 +244,9 @@ window.ShriradhakrishnaApp = (() => {
     if (txt) {
       txt.textContent = window.ShriradhakrishnaI18n.t(online ? 'onlineStatus' : 'offlineStatus');
     }
+    if (currentRoute === 'videos' && window.ShriradhakrishnaVideos) window.ShriradhakrishnaVideos.render();
+    if (currentRoute === 'clips' && window.ShriradhakrishnaClips) window.ShriradhakrishnaClips.render();
+    if (currentRoute === 'microblog' && window.ShriMicroblog) window.ShriMicroblog.render();
   }
 
   function updateSidebarDate() {
@@ -276,6 +282,7 @@ window.ShriradhakrishnaApp = (() => {
     if (!window.ShriMiniApps) return;
     if (currentRoute === 'clips' && window.ShriradhakrishnaClips) window.ShriradhakrishnaClips.onLeave();
     if (currentRoute === 'videos' && window.ShriradhakrishnaVideos) window.ShriradhakrishnaVideos.onLeave();
+    if (currentRoute === 'microblog' && window.ShriMicroblog && window.ShriMicroblog.onLeave) window.ShriMicroblog.onLeave();
     if (currentRoute === 'chess' && window.ShriradhakrishnaChess) window.ShriradhakrishnaChess.onLeave();
 
     const foundApp = window.ShriradhakrishnaEcosystem && window.ShriradhakrishnaEcosystem.APPS.find((a) => a.id === appId);
@@ -325,6 +332,9 @@ window.ShriradhakrishnaApp = (() => {
     }
     if (currentRoute === 'videos' && target !== 'videos' && window.ShriradhakrishnaVideos) {
       window.ShriradhakrishnaVideos.onLeave();
+    }
+    if (currentRoute === 'microblog' && target !== 'microblog' && window.ShriMicroblog && window.ShriMicroblog.onLeave) {
+      window.ShriMicroblog.onLeave();
     }
     if (currentRoute === 'chess' && target !== 'chess' && window.ShriradhakrishnaChess) {
       window.ShriradhakrishnaChess.onLeave();

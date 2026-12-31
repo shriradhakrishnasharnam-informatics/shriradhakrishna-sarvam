@@ -8,13 +8,281 @@
 
 window.ShriMicroblog = (() => {
   const MAX_CHARS = 500;
+  let sectionMode = 'official'; // official | local
   let activeTab = 'latest'; // latest | following | bookmarks | tag
   let activeTag = '';
   let composerImage = '';
   let showPollBuilder = false;
   let showLinkBuilder = false;
   let pollOptionCount = 2;
+  let xMonitorTimer = null;
+  let xScriptPromise = null;
+  let cachedXFeed = null;
   const openThreads = new Set();
+
+  function clearXMonitor() {
+    if (xMonitorTimer) {
+      clearTimeout(xMonitorTimer);
+      xMonitorTimer = null;
+    }
+  }
+
+  function onLeave() {
+    clearXMonitor();
+  }
+
+  function getXThemeName(appTheme) {
+    const raw = appTheme || (typeof document !== 'undefined' ? document.documentElement.dataset.theme : 'light');
+    return raw === 'dark' ? 'dark' : 'light';
+  }
+
+  function loadXWidgetsScript() {
+    if (typeof document === 'undefined') return Promise.reject(new Error('no-dom'));
+    if (window.twttr && window.twttr.widgets) return Promise.resolve(window.twttr);
+    if (xScriptPromise) return xScriptPromise;
+    xScriptPromise = new Promise((resolve, reject) => {
+      const existing = document.getElementById('srk-x-widgets-js');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(window.twttr));
+        existing.addEventListener('error', () => reject(new Error('x-widgets-failed')));
+        return;
+      }
+      const script = document.createElement('script');
+      script.id = 'srk-x-widgets-js';
+      script.async = true;
+      script.charset = 'utf-8';
+      script.src = 'https://platform.twitter.com/widgets.js';
+      script.onload = () => resolve(window.twttr);
+      script.onerror = () => {
+        xScriptPromise = null;
+        reject(new Error('x-widgets-blocked'));
+      };
+      document.head.appendChild(script);
+    });
+    return xScriptPromise;
+  }
+
+  function renderCuratedXCards(feed, online) {
+    const OM = window.ShriradhakrishnaOfficialMedia;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const formatDate = window.ShriradhakrishnaI18n.formatDate;
+    const profile = (feed && feed.profile) || (OM ? OM.OFFICIAL_CHANNELS.x : { name: 'B. R. Shriradhakrishnasharnam', handle: '@Shriradhakrsna', followUrl: 'https://x.com/intent/follow?screen_name=Shriradhakrsna' });
+    const posts = (feed && Array.isArray(feed.posts)) ? feed.posts : [];
+
+    if (!posts.length) {
+      return `<div class="empty-state">
+        <p>${esc(t('xFeedEmpty'))}</p>
+        <a class="social-cta-btn social-cta-x ${!online ? 'is-offline' : ''}" href="${esc(profile.followUrl)}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+          ${OM ? OM.ICONS.xMark : ''} <span>${esc(t('followXBtn'))}</span>
+        </a>
+      </div>`;
+    }
+
+    return posts.map((p) => {
+      const txt = pick(p.text);
+      const linkLabel = p.linkLabel ? pick(p.linkLabel) : (p.linkUrl || '');
+      return `
+        <article class="x-curated-post ${p.pinned ? 'is-pinned' : ''}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;min-width:0;">
+              <span class="official-brand-badge x-badge" style="width:36px;height:36px;border-radius:10px;">${OM ? OM.ICONS.xMark : ''}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:var(--fs-sm);display:flex;align-items:center;gap:0.35rem;">
+                  <span>${esc(profile.name)}</span>
+                  <span class="official-verified-icon">${OM ? OM.ICONS.verified : ''}</span>
+                </div>
+                <div class="field-hint">${esc(profile.handle)} · ${esc(formatDate(p.createdAt))}</div>
+              </div>
+            </div>
+            ${p.pinned ? `<span class="badge badge-brand">${esc(t('xPinnedBadge'))}</span>` : ''}
+          </div>
+          <div style="font-size:var(--fs-sm);line-height:1.6;color:var(--text-primary);">${esc(txt)}</div>
+          ${p.linkUrl ? `
+            <a class="x-post-link-card" href="${esc(p.linkUrl)}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+              <span>${esc(linkLabel)}</span>
+              ${window.ShriradhakrishnaApp.ICONS.external}
+            </a>` : ''}
+          <div class="x-post-footer">
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+              ${(p.tags || []).map((tg) => `<span class="badge">${esc(tg)}</span>`).join('')}
+            </div>
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <button type="button" class="btn btn-sm" data-x-copy-id="${esc(p.id)}" style="min-height:36px;">
+                ${window.ShriradhakrishnaApp.ICONS.copy} <span>${esc(t('xCopyPost'))}</span>
+              </button>
+              <a class="btn btn-sm" href="${esc(p.url || profile.profileUrl || 'https://x.com/Shriradhakrsna')}" target="_blank" rel="noopener noreferrer" data-outbound-social="1" style="min-height:36px;">
+                <span>${esc(t('xViewLiveThread'))}</span> ${window.ShriradhakrishnaApp.ICONS.arrowRight}
+              </a>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  function applyXStateView(panel, stateObj) {
+    const embedShell = panel.querySelector('#xEmbedShell');
+    const fallbackWrap = panel.querySelector('#xFallbackWrap');
+    const statusLine = panel.querySelector('#xStatusLine');
+    const t = window.ShriradhakrishnaI18n.t;
+    if (!embedShell || !fallbackWrap) return;
+
+    embedShell.hidden = !stateObj.showEmbed;
+    fallbackWrap.hidden = !stateObj.showFallback;
+    if (statusLine) {
+      if (stateObj.mode === 'loading') {
+        statusLine.textContent = t('xLoadingEmbed');
+        statusLine.hidden = false;
+      } else if (stateObj.mode === 'fallback') {
+        statusLine.textContent = t('xFallbackNotice');
+        statusLine.hidden = false;
+      } else {
+        statusLine.hidden = true;
+      }
+    }
+  }
+
+  async function mountXTimeline(panel) {
+    clearXMonitor();
+    const OM = window.ShriradhakrishnaOfficialMedia;
+    const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+    const hasFallbackPosts = Boolean(cachedXFeed && Array.isArray(cachedXFeed.posts) && cachedXFeed.posts.length > 0);
+    const host = panel.querySelector('#xTimelineHost');
+    if (!host) return;
+
+    if (!online) {
+      applyXStateView(panel, OM.resolveMicroblogState({ online: false, embedLoaded: false, embedBlocked: true, hasFallbackPosts }));
+      return;
+    }
+
+    const theme = getXThemeName();
+    host.innerHTML = `<a class="twitter-timeline" data-theme="${theme}" data-dnt="true" data-chrome="noheader nofooter transparent" data-height="560" href="https://twitter.com/Shriradhakrsna">Posts by @Shriradhakrsna</a>`;
+    applyXStateView(panel, OM.resolveMicroblogState({ online: true, embedLoaded: false, embedBlocked: false, hasFallbackPosts }));
+
+    try {
+      const twttr = await loadXWidgetsScript();
+      if (twttr && twttr.widgets && typeof twttr.widgets.load === 'function') {
+        twttr.widgets.load(host);
+      }
+    } catch (_) {
+      applyXStateView(panel, OM.resolveMicroblogState({ online: true, embedLoaded: false, embedBlocked: true, hasFallbackPosts }));
+      return;
+    }
+
+    // Monitor 4.5s for blocked iframe, rate-limit, or empty logged-out wall
+    xMonitorTimer = setTimeout(() => {
+      const iframe = host.querySelector('iframe');
+      const renderedOk = Boolean(iframe && iframe.offsetHeight >= 140);
+      if (renderedOk) {
+        applyXStateView(panel, OM.resolveMicroblogState({ online: true, embedLoaded: true, embedBlocked: false, hasFallbackPosts }));
+      } else {
+        applyXStateView(panel, OM.resolveMicroblogState({ online: true, embedLoaded: false, embedBlocked: true, hasFallbackPosts }));
+      }
+    }, 4500);
+  }
+
+  function syncTheme() {
+    const panel = document.getElementById('view-microblog');
+    if (!panel || sectionMode !== 'official') return;
+    mountXTimeline(panel);
+  }
+
+  async function renderOfficialXPanel(panel, forceRefresh = false) {
+    clearXMonitor();
+    const OM = window.ShriradhakrishnaOfficialMedia;
+    const t = window.ShriradhakrishnaI18n.t;
+    const pick = window.ShriradhakrishnaI18n.pick;
+    const esc = window.ShriradhakrishnaApp.esc;
+    const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+
+    if (!cachedXFeed || forceRefresh) {
+      cachedXFeed = OM ? await OM.loadMicroblogFeed(forceRefresh) : { profile: {}, posts: [] };
+    }
+    const profile = (cachedXFeed && cachedXFeed.profile) || (OM ? OM.OFFICIAL_CHANNELS.x : { name: 'B. R. Shriradhakrishnasharnam', handle: '@Shriradhakrsna', followUrl: 'https://x.com/intent/follow?screen_name=Shriradhakrsna', profileUrl: 'https://x.com/Shriradhakrsna' });
+
+    panel.innerHTML = `
+      <div class="view-header">
+        <div>
+          <h1>${esc(t('microTitle'))}</h1>
+          <p class="view-subtitle">${esc(t('microSubtitle'))}</p>
+        </div>
+      </div>
+
+      <div class="video-subtabs" role="tablist">
+        <button type="button" class="chip active" data-mb-section="official">${esc(t('mbTabOfficial'))}</button>
+        <button type="button" class="chip" data-mb-section="local">${esc(t('mbTabLocalNotes'))}</button>
+      </div>
+
+      <div class="x-official-wrap">
+        <div class="official-channel-header" style="margin-bottom:0;">
+          <div class="official-channel-id">
+            <span class="official-brand-badge x-badge">${OM ? OM.ICONS.xMark : ''}</span>
+            <div class="official-channel-meta">
+              <h2>
+                <span>${esc(profile.name || 'B. R. Shriradhakrishnasharnam')}</span>
+                <span class="official-verified-icon" title="Official">${OM ? OM.ICONS.verified : ''}</span>
+              </h2>
+              <p>${esc(profile.handle || '@Shriradhakrsna')} · ${esc(profile.affiliation || 'Shriradhakrishnasharnam Informatics')}</p>
+              ${profile.bio ? `<p style="margin-top:0.35rem;color:var(--text-secondary);line-height:1.45;">${esc(pick(profile.bio))}</p>` : ''}
+            </div>
+          </div>
+          <div class="official-channel-actions">
+            <button type="button" class="btn btn-sm" id="xRefreshBtn" style="min-height:44px;">
+              ${OM ? OM.ICONS.refresh : ''} <span>${esc(t('xRefreshBtn'))}</span>
+            </button>
+            <a class="social-cta-btn social-cta-outline ${!online ? 'is-offline' : ''}" href="${esc(profile.profileUrl || 'https://x.com/Shriradhakrsna')}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+              ${window.ShriradhakrishnaApp.ICONS.external} <span>${esc(t('openOnX'))}</span>
+            </a>
+            <a class="social-cta-btn social-cta-x ${!online ? 'is-offline' : ''}" href="${esc(profile.followUrl || 'https://x.com/intent/follow?screen_name=Shriradhakrsna')}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+              ${OM ? OM.ICONS.xMark : ''} <span>${esc(t('followXBtn'))}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="x-fallback-banner" id="xStatusLine">${esc(online ? t('xLoadingEmbed') : t('xFallbackNotice'))}</div>
+
+        <div class="x-timeline-shell" id="xEmbedShell" ${!online ? 'hidden' : ''}>
+          <div id="xTimelineHost"></div>
+        </div>
+
+        <div id="xFallbackWrap" style="display:flex;flex-direction:column;gap:0.85rem;">
+          ${renderCuratedXCards(cachedXFeed, online)}
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.75rem 0.9rem;border-radius:var(--radius-sm);background:var(--bg-surface);border:1.5px solid var(--border-subtle);">
+            <span class="field-hint">${esc(profile.handle || '@Shriradhakrsna')}</span>
+            <a class="social-cta-btn social-cta-x ${!online ? 'is-offline' : ''}" href="${esc(profile.followUrl || 'https://x.com/intent/follow?screen_name=Shriradhakrsna')}" target="_blank" rel="noopener noreferrer" data-outbound-social="1">
+              ${OM ? OM.ICONS.xMark : ''} <span>${esc(t('followXBtn'))}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (OM) OM.bindOutboundOfflineGuard(panel);
+
+    panel.querySelectorAll('[data-mb-section]').forEach((b) => {
+      b.addEventListener('click', () => {
+        sectionMode = b.dataset.mbSection;
+        render();
+      });
+    });
+    const refreshBtn = document.getElementById('xRefreshBtn');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => renderOfficialXPanel(panel, true));
+    }
+    panel.querySelectorAll('[data-x-copy-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const post = (cachedXFeed?.posts || []).find((x) => x.id === btn.dataset.xCopyId);
+        if (!post) return;
+        try {
+          await navigator.clipboard.writeText(`${profile.name} (${profile.handle}):\n${pick(post.text)}\n${post.linkUrl || profile.profileUrl}`);
+          window.ShriradhakrishnaApp.toast(t('mbCopied'), 'success');
+        } catch (_) {}
+      });
+    });
+
+    await mountXTimeline(panel);
+  }
 
   function extractTags(text) {
     const matches = String(text || '').match(/#[\p{L}\p{N}_]+/gu) || [];
@@ -230,6 +498,16 @@ window.ShriMicroblog = (() => {
   async function render(opts = {}) {
     const panel = document.getElementById('view-microblog');
     if (!panel) return;
+    if (opts.tag || opts.highlightPostId) {
+      sectionMode = 'local';
+    }
+    if (opts.section === 'official' || opts.section === 'local') {
+      sectionMode = opts.section;
+    }
+    if (sectionMode === 'official') {
+      return renderOfficialXPanel(panel, Boolean(opts.forceRefresh));
+    }
+    clearXMonitor();
     if (opts.tag) {
       activeTag = opts.tag;
       activeTab = 'tag';
@@ -287,6 +565,11 @@ window.ShriMicroblog = (() => {
           <h1>${esc(t('microTitle'))}</h1>
           <p class="view-subtitle">${esc(t('microSubtitle'))}</p>
         </div>
+      </div>
+
+      <div class="video-subtabs" role="tablist">
+        <button type="button" class="chip" data-mb-section="official">${esc(t('mbTabOfficial'))}</button>
+        <button type="button" class="chip active" data-mb-section="local">${esc(t('mbTabLocalNotes'))}</button>
       </div>
 
       <div class="microblog-layout">
@@ -663,7 +946,12 @@ window.ShriMicroblog = (() => {
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 60);
     }
+
+    panel.querySelectorAll('[data-mb-section]').forEach((b) => b.addEventListener('click', () => {
+      sectionMode = b.dataset.mbSection;
+      render();
+    }));
   }
 
-  return { render };
+  return { render, onLeave, syncTheme };
 })();

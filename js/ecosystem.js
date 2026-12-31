@@ -69,7 +69,7 @@ window.ShriradhakrishnaEcosystem = (() => {
       name: { en: 'Shriradhakrishna Aarogyam', hi: 'श्रीराधाकृष्ण आरोग्यम्', sa: 'श्रीराधाकृष्ण आरोग्यम्' },
       desc: {
         en: 'Family vitals, medication schedules, diet planning & private clinical vault.',
-        hi: 'पारिवारिक स्वास्थ्य संकेतक, औषधि समय-सारणी, आहार एवं नैदानिक तिजोरी।',
+        hi: 'पारिवारिक स्वास्थ्य संकेतक, औषधि समय-सारणी, आहार एवं नैदानिक सुरक्षित कोष।',
         sa: 'पारिवारिक-स्वास्थ्य-सूचकाः, औषधि-क्रमः, आहारः तथा नैदानिक-कोशः।'
       }
     },
